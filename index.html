@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101320">
+<meta name="robots" content="noindex,nofollow">
+<title>접월당 오피스</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23101320'/%3E%3Crect x='4' y='5' width='8' height='7' fill='%23f0cf85'/%3E%3Crect x='6' y='3' width='6' height='2' fill='%23f0cf85'/%3E%3Crect x='9' y='5' width='3' height='4' fill='%23101320'/%3E%3Crect x='11' y='11' width='2' height='2' fill='%23d59ad6'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Galmuri11";src:url("fonts/Galmuri11.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Galmuri11";src:url("fonts/Galmuri11-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Galmuri9";src:url("fonts/Galmuri9.woff2") format("woff2");font-display:swap}
+
+:root{
+  --ink:#241e2c; --ink2:#3b3346; --line:#171320;
+  --paper:#fff6e3; --paper2:#f4e2c2;
+  --gold:#d9ac56; --gold-l:#f0cf85; --gold-d:#a97f2f;
+  --night:#101320; --night2:#1a1f31;
+  --green:#79c08a; --amber:#e8b75e; --slate:#9aa3b8;
+}
+*{box-sizing:border-box}
+figure{margin:0}
+html{-webkit-text-size-adjust:100%; background:#0d0f19}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family:"Galmuri11","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:13px; line-height:1.4; letter-spacing:-.1px;
+  background:
+    radial-gradient(1100px 560px at 50% -12%, #2b3350 0%, #1a2033 48%, #0d0f19 100%) fixed;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.32;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18px 24px,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 128px 96px,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 66px 158px,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 206px 44px,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 168px 206px,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 92px 62px,#fff 50%,transparent 51%);
+  background-size:240px 240px;
+  animation:twinkle 5.5s steps(2,end) infinite;
+}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:.12}}
+
+.wrap{position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:16px 14px calc(30px + env(safe-area-inset-bottom))}
+.top{display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--paper); margin-bottom:12px}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+#logo{width:46px; height:46px; image-rendering:pixelated; flex:none; filter:drop-shadow(0 2px 0 #0007)}
+.brand h1{margin:0; font-size:21px; line-height:1.1; letter-spacing:-.4px; text-shadow:2px 2px 0 #05060a}
+.brand p{margin:3px 0 0; font-family:"Galmuri9"; font-size:9.5px; color:#a9a4bc; letter-spacing:.4px}
+.clock{
+  flex:none; text-align:right; font-family:"Galmuri9"; font-size:9.5px; color:#b7b2c6;
+  background:#0c0e17; border:2px solid #000; padding:5px 8px; line-height:1.5;
+  box-shadow:inset 0 0 0 2px #20263a, 3px 3px 0 #00000066;
+}
+.clock b{display:block; font-family:"Galmuri11"; font-size:17px; color:var(--gold-l); letter-spacing:1.5px}
+
+.tabs{display:flex; gap:6px; overflow-x:auto; padding:0 0 10px; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  appearance:none; flex:none; font:inherit; font-size:11.5px; line-height:1; color:#e9e3f2;
+  background:#2b3248; border:2px solid #0a0b12; padding:9px 10px 8px; cursor:pointer;
+  box-shadow:inset -2px -2px 0 #1b2032, inset 2px 2px 0 #3d475f, 3px 3px 0 #0006;
+  display:flex; align-items:center; gap:5px; transition:background .1s;
+}
+.tab .n{font-family:"Galmuri9"; font-size:9px; background:#00000038; padding:1px 3px; color:#cfc9dd}
+.tab[aria-pressed="true"]{background:var(--gold); color:#2a2011; box-shadow:inset -2px -2px 0 #a97f2f, inset 2px 2px 0 #f6dc9c, 3px 3px 0 #0006}
+.tab[aria-pressed="true"] .n{background:#00000022; color:#4a3818}
+.tab:active{transform:translate(1px,1px); box-shadow:inset -2px -2px 0 #1b2032, inset 2px 2px 0 #3d475f, 1px 1px 0 #0006}
+
+.subbar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 2px 8px; font-family:"Galmuri9"; font-size:9.5px; color:#918ca6}
+.subbar .live{display:inline-flex; align-items:center; gap:5px}
+.subbar .live i{width:6px; height:6px; background:var(--green); box-shadow:0 0 0 1px #000, 0 0 0 3px #79c08a30; animation:pulse 1.8s steps(2) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.office{display:grid; gap:12px; grid-template-columns:repeat(12,1fr);
+  grid-template-areas:
+    "ceo ceo ceo ceo chief chief chief chief lounge lounge lounge lounge"
+    "mkt mkt mkt mkt mkt mkt mkt mkt mkt mkt mkt mkt"
+    "con con con con con con make make make make make make";
+}
+#room-ceo{grid-area:ceo}
+#room-chief{grid-area:chief}
+#room-lounge{grid-area:lounge}
+#room-mkt{grid-area:mkt}
+#room-con{grid-area:con}
+#room-make{grid-area:make}
+.office.filtered{display:block}
+.office.filtered .room{margin-bottom:12px}
+
+.room{position:relative; min-width:0; background:var(--paper); border:3px solid var(--line); box-shadow:6px 6px 0 #05060a80; animation:roomIn .3s ease both}
+.room[hidden]{display:none}
+@keyframes roomIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.room-head{display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--accent,#e5c37a); border-bottom:3px solid var(--line); padding:6px 9px; min-height:37px}
+.room-head h2{margin:0; font-size:13.5px; display:flex; align-items:center; gap:6px; letter-spacing:-.3px; white-space:nowrap}
+.room-head .ico{font-size:15px; line-height:1}
+.room-tag{font-family:"Galmuri9"; font-size:9px; background:#ffffff9c; border:1.5px solid #00000045; padding:2px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.floor{position:relative; padding:14px 9px 16px;
+  background-color:#f5e7cd;
+  background-image:
+    linear-gradient(45deg,#eedcbd 25%,transparent 25%,transparent 75%,#eedcbd 75%),
+    linear-gradient(45deg,#eedcbd 25%,transparent 25%,transparent 75%,#eedcbd 75%);
+  background-size:16px 16px; background-position:0 0,8px 8px;
+  box-shadow:inset 0 10px 0 -7px #00000014;
+}
+.floor.has-decor{display:flex; align-items:flex-end; justify-content:center; gap:14px; padding:14px 8px 16px}
+.floor.has-decor .staff-grid{margin:0}
+
+.prop-wrap{margin:0; display:flex; flex-direction:column; align-items:center; gap:1px}
+.prop-wrap.side{flex:none; margin-bottom:10px}
+.prop-wrap figcaption{font-family:"Galmuri9"; font-size:8px; color:#7d6c58; background:#fff9ecb8; padding:0 3px; line-height:1.3}
+.prop{image-rendering:pixelated; display:block; filter:drop-shadow(1px 2px 0 #00000018)}
+.staff-grid{flex:0 1 auto}
+@media(max-width:720px){.prop-wrap.side{display:none}}
+
+.staff-grid{display:grid; gap:4px 6px; justify-content:center; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:660px; margin:0 auto}
+.office.filtered .staff-grid{grid-template-columns:repeat(auto-fit,minmax(118px,132px)); max-width:1100px}
+
+.station{--s:3; position:relative; display:flex; flex-direction:column; align-items:center; gap:4px;
+  background:none; border:0; padding:3px 2px 5px; font:inherit; color:var(--ink); cursor:pointer;
+  transition:transform .1s steps(2); -webkit-tap-highlight-color:transparent}
+.station:hover{transform:translateY(-2px)}
+.station:active{transform:translateY(0)}
+.station:focus-visible{outline:3px dashed var(--gold-d); outline-offset:2px}
+.station .plate{display:flex; align-items:center; justify-content:center; gap:3px; background:#fffdf5;
+  border:2px solid var(--line); box-shadow:2px 2px 0 #00000038; padding:2px 4px; font-size:9.5px;
+  line-height:1.2; max-width:calc(34px * var(--s)); text-align:center; word-break:keep-all;
+  min-height:30px; box-sizing:border-box}
+.station .plate .dot{width:6px; height:6px; flex:none; background:var(--c,#79c08a); border:1px solid var(--line)}
+.station canvas.sprite{width:calc(34px * var(--s)); height:calc(40px * var(--s)); image-rendering:pixelated; display:block}
+.station .tag{font-family:"Galmuri9"; font-size:8px; color:#fff8ea; background:var(--ink2); padding:1px 4px; border:1.5px solid var(--line); line-height:1.3}
+#slot-ceo .station, #slot-luna .station{--s:4}
+.station .hover-hint{position:absolute; top:-2px; right:-2px; width:7px; height:7px; background:var(--gold); border:1.5px solid var(--line); opacity:0; transition:opacity .15s}
+.station:hover .hover-hint,.station:focus-visible .hover-hint{opacity:1}
+
+/* 대표실 */
+.floor-ceo{position:relative; display:flex; align-items:flex-end; justify-content:center; gap:12px; min-height:200px; padding-top:18px}
+.ceo-main{display:flex; align-items:flex-end; justify-content:center; flex:1; min-width:0}
+.ceo-side{display:flex; flex-direction:column; align-items:center; gap:4px; flex:none; padding-bottom:6px}
+.ceo-window{position:absolute; top:6px; right:8px; width:80px; height:60px; image-rendering:pixelated; display:block}
+.cats{display:flex; gap:3px; align-items:flex-end}
+.cat{width:54px; height:36px; image-rendering:pixelated; display:block}
+.cat-label{font-family:"Galmuri9"; font-size:8px; color:#7d6c58; margin-top:1px; text-align:center; display:block}
+/* 총괄실 */
+.floor-chief{display:flex; align-items:flex-end; justify-content:center; gap:6px; min-height:200px}
+.chief-side{display:flex; flex-direction:column; align-items:center; gap:8px; flex:none; padding-bottom:6px}
+.sticky{font-family:"Galmuri9"; font-size:8.5px; line-height:1.45; background:#f7e08c; border:1.5px solid #b99b47;
+  padding:4px 5px; color:#5d4a1f; transform:rotate(-2deg); box-shadow:2px 2px 0 #0000001f; text-align:center; white-space:nowrap}
+/* 휴게실 */
+.floor-lounge{display:grid; grid-template-columns:repeat(4,auto); justify-content:center; align-items:end; gap:10px; min-height:206px; padding:34px 6px 18px}
+.lounge-row{display:flex; align-items:flex-end; justify-content:center; gap:16px}
+.lounge-item{display:flex; flex-direction:column; align-items:center; gap:2px; position:relative}
+.lounge-item figcaption{font-family:"Galmuri9"; font-size:9px; color:#6d5c49; background:#fff9ecb8; padding:1px 4px}
+.mail-bubble{position:absolute; bottom:calc(100% + 2px); left:50%; transform:translateX(-50%); white-space:nowrap;
+  font-family:"Galmuri9"; font-size:8.5px; color:#3b2a2a; background:#fffdf5; border:2px solid var(--line);
+  padding:3px 5px; box-shadow:2px 2px 0 #00000033}
+.mail-bubble::after{content:""; position:absolute; left:50%; bottom:-5px; width:6px; height:6px; margin-left:-3px;
+  background:#fffdf5; border-right:2px solid var(--line); border-bottom:2px solid var(--line); transform:rotate(45deg)}
+.mail-bubble i{display:inline-block; width:6px; height:6px; background:#e2604f; margin-right:3px; vertical-align:0;
+  box-shadow:0 0 0 1px #00000040; animation:pulse 1.4s steps(2) infinite}
+
+.foot{margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;
+  font-family:"Galmuri9"; font-size:9.5px; color:#9c97ae; padding:10px 2px 0}
+.foot .k{display:inline-flex; align-items:center; gap:5px}
+.foot .k i{width:6px; height:6px; background:var(--green); border:1px solid #000}
+.foot .k.f i{background:var(--amber)}
+.foot .k.a i{background:var(--slate)}
+.foot .sep{opacity:.4}
+
+/* 모달 */
+.modal{position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:16px;
+  background:#08070dcc; animation:fade .16s ease}
+.modal[hidden]{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:min(520px,100%); max-height:min(86vh,780px); overflow:auto; overscroll-behavior:contain;
+  background:var(--paper); border:3px solid var(--line); box-shadow:9px 9px 0 #000000a6; position:relative;
+  animation:pop .16s steps(3)}
+@keyframes pop{from{transform:translateY(8px)}to{transform:none}}
+.sheet-top{display:flex; gap:12px; align-items:flex-start; padding:14px 14px 12px;
+  background:var(--accent,#e5c37a); border-bottom:3px solid var(--line); position:relative}
+.sheet-avatar{width:68px; height:52px; image-rendering:pixelated; flex:none; margin-top:2px;
+  background:#ffffff55; border:2px solid #00000035; padding:3px}
+.sheet-id{min-width:0; flex:1}
+.sheet-dept{font-family:"Galmuri9"; font-size:9.5px; color:#4a3d2a; display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+.sheet-dept .chip{background:#ffffffb0; border:1.5px solid #00000035; padding:1px 4px}
+.sheet h3{margin:4px 0 5px; font-size:19px; line-height:1.15; letter-spacing:-.4px; word-break:keep-all}
+.sheet-status{font-family:"Galmuri9"; font-size:10px; display:flex; align-items:center; gap:5px; color:#40372c}
+.sheet-status i{width:7px; height:7px; background:var(--green); border:1px solid #000}
+.x{position:absolute; top:8px; right:8px; width:30px; height:30px; font:inherit; font-size:16px; line-height:1;
+  background:#fffdf5; border:2px solid var(--line); box-shadow:2px 2px 0 #00000055; cursor:pointer; color:var(--ink)}
+.x:active{transform:translate(1px,1px); box-shadow:none}
+.sheet-body{padding:12px 14px 14px}
+.sec{margin:0 0 13px}
+.sec h4{margin:0 0 5px; font-size:11px; letter-spacing:.2px; display:flex; align-items:center; gap:5px}
+.sec h4::before{content:""; width:8px; height:8px; background:var(--gold); border:1.5px solid var(--line)}
+.sec ul{margin:0; padding:0; list-style:none; display:grid; gap:3px}
+.sec ul li{position:relative; padding-left:11px; font-size:12px; color:#3c3345; word-break:keep-all}
+.sec ul li::before{content:""; position:absolute; left:2px; top:6px; width:4px; height:4px; background:#8a7f9c}
+.sec ol{margin:0; padding:0; list-style:none; counter-reset:r; display:grid; gap:4px}
+.sec ol li{counter-increment:r; position:relative; padding-left:20px; font-size:12px; color:#3c3345; word-break:keep-all}
+.sec ol li::before{content:counter(r); position:absolute; left:0; top:1px; width:14px; height:14px; font-family:"Galmuri9";
+  font-size:8.5px; line-height:13px; text-align:center; background:var(--ink2); color:#fff6e3; border:1px solid var(--line)}
+.call{background:#efe0c4; border:2px solid #00000022; padding:8px 9px 9px; margin-bottom:0}
+.call .code{display:flex; gap:7px; align-items:stretch}
+.call .code p{margin:0; flex:1; background:#241f2e; color:#f6efdd; border:2px solid #0c0a12; padding:8px 9px;
+  font-size:11.5px; line-height:1.5; word-break:keep-all; white-space:pre-wrap}
+.copy{flex:none; font:inherit; font-size:10px; padding:0 9px; background:var(--gold); border:2px solid var(--line);
+  box-shadow:2px 2px 0 #00000066; cursor:pointer; color:#2a2011; min-width:48px}
+.copy:active{transform:translate(1px,1px); box-shadow:none}
+.copy.done{background:var(--green)}
+.sheet-foot{font-family:"Galmuri9"; font-size:8.5px; color:#8a7f6d; padding:0 14px 12px; display:flex; justify-content:space-between; gap:8px}
+
+.toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%,12px);
+  background:#241f2e; color:#fff6e3; border:2px solid #000; box-shadow:4px 4px 0 #00000066; padding:7px 12px;
+  font-family:"Galmuri9"; font-size:11px; opacity:0; pointer-events:none; transition:opacity .15s, transform .15s; z-index:200}
+.toast.on{opacity:1; transform:translate(-50%,0)}
+
+
+@media(max-width:1120px){
+  .office{grid-template-columns:repeat(6,1fr);
+    grid-template-areas:"ceo ceo ceo chief chief chief" "mkt mkt mkt mkt mkt mkt" "con con con make make make" "lounge lounge lounge lounge lounge lounge"}
+  .staff-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  #grid-con, #grid-make{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #grid-con > .station:last-child:nth-child(3n+1),
+  #grid-make > .station:last-child:nth-child(3n+1){grid-column:1 / -1; justify-self:center}
+}
+@media(max-width:720px){
+  .wrap{padding:12px 10px calc(26px + env(safe-area-inset-bottom))}
+  .brand h1{font-size:18px}
+  #logo{width:38px; height:38px}
+  .clock b{font-size:15px}
+  .office{grid-template-columns:1fr; gap:10px;
+    grid-template-areas:"ceo" "chief" "mkt" "con" "make" "lounge"}
+  .tabs{display:grid; grid-template-columns:1fr 1fr; gap:5px; overflow:visible; padding-bottom:9px}
+  .tab{font-size:11px; padding:9px 6px 8px; gap:5px; justify-content:center}
+  .tab .n{font-size:8.5px}
+  .subbar > span:last-child{display:none}
+  .room-head h2{font-size:12.5px}
+  .room-tag{font-size:8px}
+  .floor{padding:12px 6px 14px}
+  .floor.has-decor{padding-top:44px}
+  .staff-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 4px}
+  #grid-con, #grid-make{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .staff-grid > .station:last-child:nth-child(odd){grid-column:1 / -1; justify-self:center}
+  .office.filtered .staff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .station{--s:4}
+  .station .plate{font-size:10px; max-width:132px}
+  .floor-ceo{min-height:0; gap:2px}
+  .ceo-window{width:56px; height:42px}
+  .cat{width:30px; height:20px}
+  .floor-chief{min-height:0}
+  .floor-lounge{min-height:0; gap:6px; padding:28px 4px 12px; grid-template-columns:repeat(4,auto)}
+  .sheet{width:100%; max-height:90vh; border-left:0; border-right:0; border-bottom:0; box-shadow:0 -7px 0 #00000066}
+  .modal{place-items:end stretch; padding:0}
+  @keyframes pop{from{transform:translateY(24px)}to{transform:none}}
+  .foot{gap:5px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <canvas id="logo" width="23" height="23" aria-hidden="true"></canvas>
+      <div>
+        <h1>접월당 오피스</h1>
+        <p>2D AI STAFF OFFICE · 내부용</p>
+      </div>
+    </div>
+    <div class="clock" aria-hidden="true">
+      <b id="clock">--:--</b>
+      <span id="today">불러오는 중</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="부서 필터">
+    <button class="tab" data-filter="all" aria-pressed="true">🏢 전체 <span class="n">21</span></button>
+    <button class="tab" data-filter="mkt" aria-pressed="false">📣 마케팅팀 <span class="n">4</span></button>
+    <button class="tab" data-filter="con" aria-pressed="false">🔮 상담실 <span class="n">7</span></button>
+    <button class="tab" data-filter="make" aria-pressed="false">🏷️ 작명·제작실 <span class="n">8</span></button>
+  </nav>
+
+  <div class="subbar">
+    <span class="live"><i></i><span id="filterNote">전체 오피스 · 21명 출근</span></span>
+    <span>직원을 탭하면 설명서가 열려요</span>
+  </div>
+
+  <main class="office" id="office">
+    <!-- 대표실 -->
+    <section class="room" id="room-ceo" data-dept="ceo" style="--accent:#e7c47c">
+      <div class="room-head">
+        <h2><span class="ico">👑</span> 대표실</h2>
+        <span class="room-tag">대표 1 · 고양이 3</span>
+      </div>
+      <div class="floor floor-ceo">
+        <canvas class="ceo-window" data-prop="window" width="32" height="24" aria-hidden="true"></canvas>
+        <div class="ceo-main" id="slot-ceo"></div>
+        <div class="ceo-side">
+          <div class="cats" aria-label="반려묘 3마리">
+            <canvas class="cat" data-cat="0" width="18" height="12" aria-hidden="true"></canvas>
+            <canvas class="cat" data-cat="1" width="18" height="12" aria-hidden="true"></canvas>
+            <canvas class="cat" data-cat="2" width="18" height="12" aria-hidden="true"></canvas>
+          </div>
+          <span class="cat-label">🐾 반려묘 3</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 총괄실 -->
+    <section class="room" id="room-chief" data-dept="chief" style="--accent:#a9cfb0">
+      <div class="room-head">
+        <h2><span class="ico">🟢</span> 총괄실</h2>
+        <span class="room-tag">피클 비서</span>
+      </div>
+      <div class="floor floor-chief">
+        <div class="chief-side">
+          <div class="sticky">메일 3함<br>예약 · 자사몰</div>
+          <canvas class="prop" data-prop="plant" width="16" height="22" aria-hidden="true"></canvas>
+        </div>
+        <div id="slot-luna"></div>
+      </div>
+    </section>
+
+    <!-- 휴게실 -->
+    <section class="room" id="room-lounge" data-dept="lounge" style="--accent:#a9d3c8">
+      <div class="room-head">
+        <h2><span class="ico">☕</span> 휴게실 &amp; 우체통</h2>
+        <span class="room-tag">쉬는 시간</span>
+      </div>
+      <div class="floor floor-lounge">
+        <figure class="lounge-item">
+          <canvas class="prop" data-prop="coffee" data-scale="2" width="16" height="20" aria-hidden="true"></canvas>
+          <figcaption>커피</figcaption>
+        </figure>
+        <figure class="lounge-item">
+          <canvas class="prop" data-prop="sofa" data-scale="3" width="32" height="16" aria-hidden="true"></canvas>
+          <figcaption>소파</figcaption>
+        </figure>
+        <figure class="lounge-item">
+          <span class="mail-bubble"><i></i>체험단 회신 확인 중</span>
+          <canvas class="prop" data-prop="mailbox" data-scale="2" width="18" height="24" aria-hidden="true"></canvas>
+          <figcaption>우체통</figcaption>
+        </figure>
+        <figure class="lounge-item">
+          <canvas class="prop" data-prop="plant" data-scale="2" width="16" height="22" aria-hidden="true"></canvas>
+          <figcaption>화분</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 마케팅팀 -->
+    <section class="room" id="room-mkt" data-dept="mkt" style="--accent:#f2a68f">
+      <div class="room-head">
+        <h2><span class="ico">📣</span> 마케팅팀</h2>
+        <span class="room-tag">오늘 신설 · 4명</span>
+      </div>
+      <div class="floor has-decor">
+        <figure class="prop-wrap side"><canvas class="prop" data-prop="whiteboard" width="28" height="20" aria-hidden="true"></canvas><figcaption>이번 주 릴스</figcaption></figure>
+        <div class="staff-grid" id="grid-mkt"></div>
+        <figure class="prop-wrap side"><canvas class="prop" data-prop="plant" width="16" height="22" aria-hidden="true"></canvas><figcaption>화분</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 상담실 -->
+    <section class="room" id="room-con" data-dept="con" style="--accent:#c0a6d8">
+      <div class="room-head">
+        <h2><span class="ico">🔮</span> 사주·타로·상담실</h2>
+        <span class="room-tag">클로드 Max · 7명</span>
+      </div>
+      <div class="floor has-decor">
+        <figure class="prop-wrap side"><canvas class="prop" data-prop="bookshelf" width="20" height="26" aria-hidden="true"></canvas><figcaption>사주책</figcaption></figure>
+        <div class="staff-grid" id="grid-con"></div>
+        <figure class="prop-wrap side"><canvas class="prop" data-prop="plant" width="16" height="22" aria-hidden="true"></canvas><figcaption>화분</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 작명·제작실 -->
+    <section class="room" id="room-make" data-dept="make" style="--accent:#ddbd78">
+      <div class="room-head">
+        <h2><span class="ico">🏷️</span> 작명·택일·제작실</h2>
+        <span class="room-tag">클로드 Max · 8명</span>
+      </div>
+      <div class="floor has-decor">
+        <figure class="prop-wrap side"><canvas class="prop" data-prop="easel" width="18" height="24" aria-hidden="true"></canvas><figcaption>작명서</figcaption></figure>
+        <div class="staff-grid" id="grid-make"></div>
+        <figure class="prop-wrap side"><canvas class="prop" data-prop="plant" width="16" height="22" aria-hidden="true"></canvas><figcaption>화분</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="k"><i></i>근무 중</span>
+    <span class="k f"><i></i>집중</span>
+    <span class="k a"><i></i>대기</span>
+    <span class="sep">·</span>
+    <span>직원을 탭하면 설명서가 열립니다</span>
+    <span class="sep">·</span>
+    <span>접월당 내부용</span>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <div class="sheet-top" id="sheetTop">
+      <canvas class="sheet-avatar" id="mAvatar" width="34" height="26" aria-hidden="true"></canvas>
+      <div class="sheet-id">
+        <div class="sheet-dept"><span class="chip" id="mKind">Claude 프로젝트</span><span id="mDept">부서</span></div>
+        <h3 id="mName">이름</h3>
+        <div class="sheet-status"><i id="mDot"></i><span id="mStatus">근무 중</span></div>
+      </div>
+      <button class="x" id="mClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sec"><h4>하는 일</h4><ul id="mDuties"></ul></div>
+      <div class="sec"><h4>지킬 규칙 3줄</h4><ol id="mRules"></ol></div>
+      <div class="sec call">
+        <h4 id="mCallTitle">호출 예시</h4>
+        <div class="code">
+          <p id="mCall"></p>
+          <button class="copy" id="mCopy">복사</button>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot"><span>바깥을 탭하거나 Esc 로 닫기</span><span>접월당 오피스</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- 데이터 ---------------- */
+  var DEPTS = {
+    ceo:   { label: "대표실", accent: "#e7c47c", grid: null },
+    chief: { label: "총괄실", accent: "#a9cfb0", grid: null },
+    mkt:   { label: "마케팅팀", accent: "#f2a68f", grid: "grid-mkt" },
+    con:   { label: "사주·타로·상담실", accent: "#c0a6d8", grid: "grid-con" },
+    make:  { label: "작명·택일·제작실", accent: "#ddbd78", grid: "grid-make" }
+  };
+  var STATUS = {
+    work:  { label: "근무 중", color: "#79c08a" },
+    focus: { label: "집중",    color: "#e8b75e" },
+    ready: { label: "대기",    color: "#9aa3b8" }
+  };
+  var KIND = {
+    claude: { label: "Claude Max 프로젝트" },
+    aside:  { label: "지식iN · PDF" },
+    luna:   { label: "피클 비서" },
+    owner:  { label: "대표" }
+  };
+
+  // s: 스프라이트 설정 / hair: long,bob,bun,short,pony,cap,hanbok,wavy,hat
+  var STAFF = [
+    { id:"ceo", name:"접월당 쥔님", tag:"대표", dept:"ceo", kind:"owner", status:"work",
+      s:{hair:"long", hairColor:"#2b2430", skin:"#f4cead", outfit:"#4b3b63", accent:"#e3bd6b", chair:"#8d7f9e", item:"crystal", pin:"gold"},
+      duties:["전체 방향·가격·일정 최종 결정","상담 답변 최종 감수","작명·택일 대표 승인"],
+      rules:["결제·발행·삭제는 확인을 받은 뒤에만 진행","AI 초안은 반드시 쥔님이 마지막에 확인","고객 신상은 공개 댓글로 받지 않기"],
+      callLabel:"루나에게 이렇게 말하세요", call:"루나, 오늘 상담 일정이랑 체험단 회신부터 정리해줘." },
+
+    { id:"luna", name:"루나", tag:"총괄 비서", dept:"chief", kind:"luna", status:"work", pickle:true,
+      s:{skin:"#8ccf72", outfit:"#5f9c4f", accent:"#e3bd6b", chair:"#6f6a86", item:"laptop"},
+      duties:["총괄·일정·예약 관리","자사몰 주문·문의 확인","메일 3계정 요약 (매일 10시)","체험단 발송·회신 추적"],
+      rules:["발행·결제·전화는 쥔님 확인 후에만","협찬 메일은 광고로 치우지 말고 따로 보고","막히면 오래 붙잡지 않고 바로 알리기"],
+      callLabel:"루나에게 이렇게 말하세요", call:"루나, 8차 블로거 메일 발송 상태랑 온 회신 정리해줘." },
+
+    { id:"reels", name:"릴스·인스타 담당", tag:"릴스", dept:"mkt", kind:"claude", status:"work",
+      s:{hair:"bob", hairColor:"#3a2a2a", skin:"#f6d2b2", outfit:"#e2795f", accent:"#ffd166", chair:"#bd8f83", item:"laptop", accessory:"headphones", streak:"#f19ab0"},
+      duties:["릴스 대본·자막·캡션","첫 3초 훅 3안","카드뉴스 6장 기획","스레드 짧은 글"],
+      rules:["첫 3초 훅 → 전개 → 반전 → 저장 유도, 장면표로 정리","카드뉴스 표지 15자, 2~5장은 3줄 이내","본문 해시태그 남발 금지, 맨 아래 3~5개만"],
+      callLabel:"클로드 호출 예시", call:"릴스 담당, 2027 신년운세 30초 대본. 3초 훅 3안이랑 장면표로." },
+
+    { id:"blog", name:"블로그 작가", tag:"블로그", dept:"mkt", kind:"claude", status:"focus",
+      s:{hair:"bun", hairColor:"#4a3527", skin:"#f3cba9", outfit:"#7fa87f", accent:"#e9dfa6", chair:"#9aa88a", item:"laptop", accessory:"glasses"},
+      duties:["네이버 블로그 SEO 글","공백 제외 1,500자·소제목 4개","사진 자리 6곳 표시","FAQ 3개와 답"],
+      rules:["제목 앞쪽에 핵심 키워드, 30자 안팎","첫 문단에 검색자가 궁금한 답부터","확인 안 된 수치·후기는 [확인 필요]로"],
+      callLabel:"클로드 호출 예시", call:"블로그 작가, '온라인 사주 잘 보는 곳'으로 1,500자 글 써줘." },
+
+    { id:"youtube", name:"유튜브 담당", tag:"유튜브", dept:"mkt", kind:"claude", status:"work",
+      s:{hair:"cap", hairColor:"#2e2a33", capColor:"#e0b05a", skin:"#eec39c", outfit:"#41537a", accent:"#8fb6d9", chair:"#7f8aa6", item:"laptop"},
+      duties:["쇼츠 60초 대본","롱폼 기획·타임스탬프","제목·썸네일 문구 3안"],
+      rules:["쇼츠는 첫 3초 이탈 방지 + 인사이트 하나","롱폼은 목차별 타임스탬프 대본으로","낚시성 제목 금지, 설명란에 상담 안내 고정"],
+      callLabel:"클로드 호출 예시", call:"유튜브 담당, '자미두수 5분 요약' 롱폼 대본 타임스탬프로." },
+
+    { id:"aside", name:"어사이드", tag:"지식iN", dept:"mkt", kind:"aside", status:"ready",
+      s:{hair:"wavy", hairColor:"#b9a7d6", skin:"#f6d2b2", outfit:"#88c4b4", accent:"#f0cf85", chair:"#8fada2", item:"tablet", accessory:"glasses"},
+      duties:["지식iN 답변 (감명·택일)","PDF 조판 보조","접월당 양식·로고 입히기"],
+      rules:["지식iN은 감명·택일만, 개인정보 공개 요구 금지","클로드가 뽑은 본문을 받아 양식 PDF로","확장 한자 폰트 고정, 이름 없으면 '고객님'"],
+      callLabel:"어사이드 호출 예시", call:"어사이드, 이 감명서 본문으로 접월당 양식 PDF 만들어줘." },
+
+    { id:"call", name:"사주 전화·채팅", tag:"사주 실시간", dept:"con", kind:"claude", status:"work",
+      s:{hair:"long", hairColor:"#332b3a", skin:"#f4cead", outfit:"#8a6fa8", accent:"#e3bd6b", chair:"#8d7f9e", item:"laptop", accessory:"headset"},
+      duties:["전화·채팅 즉답용 단문","결론 → 이유 → 한 줄 조언","150~200자"],
+      rules:["결론(시기·가능성)부터 말하기","AI 인사·'원하시면~' 꼬리말 금지","원국 근거 없이 단정하지 않기"],
+      callLabel:"클로드 호출 예시", call:"사주 전화상담, 1990.2.4 여성, 이직 시기. 바로 말할 180자로." },
+
+    { id:"precise", name:"사주 정밀해석", tag:"사주 정밀", dept:"con", kind:"claude", status:"focus",
+      s:{hair:"bob", hairColor:"#2c2a38", skin:"#f3cba9", outfit:"#4a5a7a", accent:"#cbd6ea", chair:"#7f8aa6", item:"laptop", accessory:"glasses"},
+      duties:["고객에게 보낼 300~500자 답변","3문단: 결론·시기 / 근거·주의 / 현실 조언","소제목 없는 서술형"],
+      rules:["공백 포함 300~500자 지키기","첫 문단에 결론과 시기를 먼저","원국·오행·대운 근거를 한글로 풀어 쓰기"],
+      callLabel:"클로드 호출 예시", call:"사주 정밀, 아래 원국과 질문으로 300~500자 답변 써줘." },
+
+    { id:"match", name:"사주 궁합", tag:"궁합", dept:"con", kind:"claude", status:"work",
+      s:{hair:"pony", hairColor:"#4b2f36", skin:"#f6d2b2", outfit:"#d98b8b", accent:"#ffd9c7", chair:"#bd8f83", item:"laptop", pin:"heart"},
+      duties:["궁합 100점 평가","결별 위험·경제권 판단","시기별 흐름"],
+      rules:["100점의 기준과 근거를 같이 쓰기","결별 위험은 시기까지 짚기","상대를 비방하거나 단정하지 않기"],
+      callLabel:"클로드 호출 예시", call:"사주 궁합, 두 사람 원국으로 100점 평가랑 결별 위험 시기." },
+
+    { id:"zw_call", name:"자미두수 전화·채팅", tag:"자미두수", dept:"con", kind:"claude", status:"work",
+      s:{hair:"bun", hairColor:"#2a2f3f", skin:"#eec39c", outfit:"#55607f", accent:"#b8c6e8", chair:"#7f8aa6", item:"star", accessory:"headset"},
+      duties:["명반·질문으로 150~250자 즉답","결론 → 근거 → 현실 행동"],
+      rules:["삼합파·생년사화 기준으로","사주 용어 섞지 않기","150~250자 안으로 짧게"],
+      callLabel:"클로드 호출 예시", call:"자미두수 채팅, 명반이랑 질문 넣었어. 200자로 답해줘." },
+
+    { id:"zw_precise", name:"자미두수 정밀", tag:"자미두수", dept:"con", kind:"claude", status:"focus",
+      s:{hair:"long", hairColor:"#3a2b45", skin:"#f3cba9", outfit:"#7a5f9e", accent:"#f0cf85", chair:"#8d7f9e", item:"star", accessory:"glasses"},
+      duties:["추가질문 정밀 해석","4단: 결론 → 삼방사정·사화 → 시기 흐름 → 조언"],
+      rules:["4단 구조 그대로 지키기","근거가 되는 궁·성을 짚어 주기","미신적 공포 조장 금지"],
+      callLabel:"클로드 호출 예시", call:"자미두수 정밀, 재물운 추가질문. 4단으로 정리해줘." },
+
+    { id:"tarot", name:"타로 상담", tag:"타로", dept:"con", kind:"claude", status:"work",
+      s:{hair:"long", hairColor:"#2b2430", skin:"#f6d2b2", outfit:"#a5504f", accent:"#f0cf85", chair:"#a8887f", item:"cards", pin:"moon"},
+      duties:["무료 간결 리딩","유료 7단 흐름","펫타로"],
+      rules:["공감 → 카드 3장 → 7단 흐름 → 현실 조언","카드 이름과 정·역방향 명시","무료는 3문장 이내"],
+      callLabel:"클로드 호출 예시", call:"타로 유료상담, 연애 질문. 카드 3장 뽑아서 7단으로." },
+
+    { id:"face", name:"마의관상 상담", tag:"관상", dept:"con", kind:"claude", status:"work",
+      s:{hair:"hanbok", hairColor:"#2f2a30", skin:"#f3cba9", outfit:"#5f8a78", accent:"#e3bd6b", chair:"#8f9a86", item:"mirror"},
+      duties:["마의상법 삼정·오관·십이궁","200~320자 구어체","핑퐁 질문"],
+      rules:["사주·타로 용어 섞지 않기","외모 평가가 아니라 기질·흐름 중심","200~320자, 질문은 한 번에 하나"],
+      callLabel:"클로드 호출 예시", call:"관상 상담, 얼굴 특징 설명할게. 마의상법으로 300자." },
+
+    { id:"rename", name:"개명감명", tag:"감명", dept:"make", kind:"claude", status:"work",
+      s:{hair:"bun", hairColor:"#3a2d26", skin:"#f4cead", outfit:"#4f9c96", accent:"#e3bd6b", chair:"#8fada2", item:"brush"},
+      duties:["현재 이름 감명","81수리·음령·자원오행","유지 / 부분 보완 / 개명 검토"],
+      rules:["첫 문단에 유지·보완·개명 검토 결론","개명을 강요하지 않기","불용문자·인명용 한자 확인"],
+      callLabel:"클로드 호출 예시", call:"개명감명, 현재 이름 한글·한자랑 생년월일시로 감명해줘." },
+
+    { id:"baby", name:"작명·신생아", tag:"작명", dept:"make", kind:"claude", status:"work",
+      s:{hair:"bob", hairColor:"#5a3b2e", skin:"#f6d2b2", outfit:"#e8a9b8", accent:"#fff1d0", chair:"#c094a3", item:"book", pin:"heart"},
+      duties:["추천 이름 3~5안","사주 보완 이유·획수","사격수리 4운"],
+      rules:["초년·청년·장년·말년 4운까지 보기","본관·형제순위·동명이인 확인","확인 안 된 획수는 [확인 필요]로"],
+      callLabel:"클로드 호출 예시", call:"작명, 2026년생 남아. 성씨 김, 용신 화. 이름 5안 부탁해." },
+
+    { id:"brand", name:"상호·브랜드", tag:"상호", dept:"make", kind:"claude", status:"ready",
+      s:{hair:"short", hairColor:"#2e2a33", skin:"#eec39c", outfit:"#c9a24b", accent:"#fff1d0", chair:"#a89a6f", item:"sign"},
+      duties:["상호 3안","수리·발음 이유","업종 검색 충돌 확인"],
+      rules:["대표 사주와 업종을 같이 보기","3안마다 이유를 한 줄씩","상표 등록 가능성은 단정하지 않기"],
+      callLabel:"클로드 호출 예시", call:"상호, 카페 업종이고 대표 생년월일시는 이거야. 3안 뽑아줘." },
+
+    { id:"taekil", name:"길일 택일", tag:"택일", dept:"make", kind:"claude", status:"work",
+      s:{hair:"bun", hairColor:"#3b3327", skin:"#f3cba9", outfit:"#8a9a5b", accent:"#fff1d0", chair:"#9aa88a", item:"calendar"},
+      duties:["개업·계약·이사·결혼 길일","1~3순위","피할 날·시간대"],
+      rules:["생기복덕·황도일·삼살방 기준","좋은 날만 말고 피할 날도 같이","출산택일은 다루지 않기"],
+      callLabel:"클로드 호출 예시", call:"택일, 12월 개업일 1~3순위랑 피할 날·시간 알려줘." },
+
+    { id:"fungsui", name:"풍수지리", tag:"풍수", dept:"make", kind:"claude", status:"work",
+      s:{hair:"short", hairColor:"#4a3b2e", skin:"#eec39c", outfit:"#8a6a52", accent:"#d9c39a", chair:"#9a8a76", item:"compass"},
+      duties:["용신·기신 방위","주거·사무실 배치","색·소품 제안"],
+      rules:["양택 풍수 기준, 실천 가능한 것만","동선을 먼저 보고 배치 제안","미신적 공포 조장 금지"],
+      callLabel:"클로드 호출 예시", call:"풍수, 원룸 책상 방향이랑 침대 위치 봐줘. 용신은 수." },
+
+    { id:"shorts", name:"운세쇼츠 멘트", tag:"숏폼", dept:"make", kind:"claude", status:"work",
+      s:{hair:"cap", hairColor:"#2e2a33", capColor:"#e08a4f", skin:"#f6d2b2", outfit:"#e39a5f", accent:"#ffe3a8", chair:"#b0906f", item:"clapper"},
+      duties:["50~70초 6단 대본","경고·반전·사례","댓글·프로필 유도"],
+      rules:["첫 3초 후킹 → 반전 → 사례 → 근거 → 댓글 → 프로필","6단 구조 고정","과장·공포 표현 금지"],
+      callLabel:"클로드 호출 예시", call:"운세쇼츠, 2027 정미년 뱀띠 재물운 60초 대본 6단으로." },
+
+    { id:"cardnews", name:"카드뉴스 생성", tag:"카드뉴스", dept:"make", kind:"claude", status:"focus",
+      s:{hair:"pony", hairColor:"#332b3a", skin:"#f4cead", outfit:"#6f7fc4", accent:"#f3c7e0", chair:"#8a86a8", item:"tablet"},
+      duties:["12별자리 운세","3:4 파스텔 카드뉴스 HTML","행운 아이템·색·숫자"],
+      rules:["표지 → 핵심 4장 → 마무리 6장","그림은 직접 못 그리니 이미지 자리 표시","행운 아이템·색·숫자 꼭 넣기"],
+      callLabel:"클로드 호출 예시", call:"카드뉴스, 12월 물병자리 운세 6장 HTML로 만들어줘." },
+
+    { id:"ebook", name:"사주 전자책 제작기", tag:"전자책", dept:"make", kind:"claude", status:"work",
+      s:{hair:"bun", hairColor:"#2b2430", skin:"#f3cba9", outfit:"#4a4650", accent:"#e3bd6b", chair:"#8a8694", item:"book"},
+      duties:["전자책 목차·본문","60p 구성","조판·표지 지시"],
+      rules:["목차부터 잡고 본문 쓰기","장마다 실제 사례 하나","저작권·면책 문구 고정"],
+      callLabel:"클로드 호출 예시", call:"전자책, '2027 정미년 신년운세' 60p 목차부터 잡아줘." }
+  ];
+
+  var byId = {};
+  STAFF.forEach(function (s) { byId[s.id] = s; });
+
+  /* ---------------- 픽셀 그리기 도구 ---------------- */
+  var INK = "#241e2c";
+  function shade(hex, amt) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    function f(v) { v = v + amt; return v < 0 ? 0 : (v > 255 ? 255 : v); }
+    return "#" + [f(r), f(g), f(b)].map(function (v) { return v.toString(16).padStart(2, "0"); }).join("");
+  }
+  function paint(g, rects, outline) {
+    var i, q;
+    if (outline) {
+      g.fillStyle = outline;
+      for (i = 0; i < rects.length; i++) { q = rects[i]; g.fillRect(q[0] - 1, q[1] - 1, q[2] + 2, q[3] + 2); }
+    }
+    for (i = 0; i < rects.length; i++) { q = rects[i]; g.fillStyle = q[4]; g.fillRect(q[0], q[1], q[2], q[3]); }
+  }
+
+  function drawPerson(g, st, t, opts) {
+    opts = opts || {};
+    var avatar = !!opts.avatar;
+    var s = st.s;
+    var tphase = Math.floor(t / 0.28) % 2;
+    var bob = (Math.floor(t / 1.0) + st.name.length) % 2;
+    var hy = bob ? 0 : 1;
+    var blink = (Math.floor(t / 0.12) + st.id.length * 7) % 46 === 0;
+    var sy = s.skin, hair = s.hairColor;
+
+    // 의자
+    paint(g, [
+      [7, 2 + hy, 20, 19, s.chair],
+      [8, 1 + hy, 18, 2, shade(s.chair, 22)],
+      [6, 6 + hy, 2, 13, shade(s.chair, -16)],
+      [26, 6 + hy, 2, 13, shade(s.chair, -16)]
+    ], INK);
+
+    // 뒤로 흐르는 머리
+    if (s.hair === "long" || s.hair === "hanbok") {
+      paint(g, [
+        [8, 8 + hy, 4, 17, hair],
+        [22, 8 + hy, 4, 17, hair],
+        [9, 12 + hy, 1, 10, shade(hair, 18)],
+        [24, 12 + hy, 1, 10, shade(hair, 18)]
+      ], INK);
+    }
+    if (s.hair === "pony") {
+      paint(g, [[23, 8 + hy, 5, 3, hair], [26, 11 + hy, 2, 10, hair], [27, 16 + hy, 1, 4, shade(hair, 18)]], INK);
+    }
+
+    // 몸통
+    paint(g, [
+      [9, 17 + hy, 16, 14, s.outfit],
+      [9, 17 + hy, 16, 2, shade(s.outfit, 16)],
+      [14, 17 + hy, 6, 2, shade(s.outfit, -14)]
+    ], INK);
+
+    // 사원증
+    g.fillStyle = "#fffdf5"; g.fillRect(21, 21 + hy, 3, 4);
+    g.fillStyle = s.accent; g.fillRect(21, 20 + hy, 3, 1);
+    // 핀
+    if (s.pin === "gold") { g.fillStyle = s.accent; g.fillRect(12, 21 + hy, 2, 2); }
+    if (s.pin === "heart") { g.fillStyle = "#ffe0e8"; g.fillRect(11, 20 + hy, 3, 2); g.fillRect(12, 19 + hy, 1, 1); }
+    if (s.pin === "moon") { g.fillStyle = s.accent; g.fillRect(11, 20 + hy, 3, 3); g.fillStyle = s.outfit; g.fillRect(12, 20 + hy, 2, 2); }
+
+    // 팔
+    paint(g, [
+      [6, 20 + hy, 3, 9, s.outfit],
+      [25, 20 + hy, 3, 9, s.outfit],
+      [6, 28 + hy + tphase, 3, 2, sy],
+      [25, 28 + hy + (1 - tphase), 3, 2, sy]
+    ], INK);
+
+    // 목
+    g.fillStyle = shade(sy, -16); g.fillRect(15, 15 + hy, 4, 3);
+
+    // 머리
+    paint(g, [
+      [11, 4 + hy, 13, 13, sy],
+      [10, 8 + hy, 1, 4, sy],
+      [24, 8 + hy, 1, 4, sy],
+      [12, 3 + hy, 10, 1, sy]
+    ], INK);
+
+    // 헤어스타일
+    if (s.hair === "cap") {
+      var cap = s.capColor || "#e0b05a";
+      paint(g, [
+        [10, 1 + hy, 15, 5, cap],
+        [9, 6 + hy, 17, 2, shade(cap, -26)],
+        [10, 1 + hy, 15, 1, shade(cap, 26)],
+        [10, 8 + hy, 2, 4, hair],
+        [23, 8 + hy, 2, 4, hair]
+      ], INK);
+    } else if (s.hair === "bun") {
+      paint(g, [
+        [13, -1 + hy, 7, 5, hair],
+        [14, 3 + hy, 5, 1, s.accent],
+        [10, 2 + hy, 15, 4, hair],
+        [10, 6 + hy, 3, 3, hair],
+        [21, 6 + hy, 3, 3, hair],
+        [11, 3 + hy, 4, 1, shade(hair, 22)]
+      ], INK);
+    } else if (s.hair === "bob") {
+      paint(g, [
+        [10, 2 + hy, 15, 4, hair],
+        [9, 5 + hy, 3, 10, hair],
+        [23, 5 + hy, 3, 10, hair],
+        [11, 6 + hy, 3, 3, hair],
+        [20, 6 + hy, 3, 3, hair],
+        [12, 3 + hy, 4, 1, shade(hair, 22)],
+        [19, 3 + hy, 4, 1, shade(hair, 22)]
+      ], INK);
+      if (s.streak) { paint(g, [[12, 3 + hy, 2, 3, s.streak], [20, 3 + hy, 2, 2, s.streak]], INK); }
+    } else if (s.hair === "short") {
+      paint(g, [
+        [10, 2 + hy, 15, 4, hair],
+        [10, 6 + hy, 3, 3, hair],
+        [21, 6 + hy, 3, 3, hair],
+        [10, 7 + hy, 1, 6, hair],
+        [24, 7 + hy, 1, 6, hair],
+        [12, 3 + hy, 4, 1, shade(hair, 22)]
+      ], INK);
+    } else if (s.hair === "pony") {
+      paint(g, [
+        [10, 2 + hy, 15, 4, hair],
+        [10, 6 + hy, 3, 3, hair],
+        [21, 6 + hy, 3, 3, hair],
+        [10, 7 + hy, 1, 5, hair],
+        [12, 3 + hy, 4, 1, shade(hair, 20)]
+      ], INK);
+    } else if (s.hair === "hanbok") {
+      paint(g, [
+        [10, 2 + hy, 15, 4, hair],
+        [10, 6 + hy, 3, 5, hair],
+        [21, 6 + hy, 3, 5, hair],
+        [13, 14 + hy, 9, 4, hair],
+        [21, 14 + hy, 2, 1, s.accent],
+        [12, 3 + hy, 4, 1, shade(hair, 20)]
+      ], INK);
+    } else if (s.hair === "wavy") {
+      paint(g, [
+        [10, 2 + hy, 15, 4, hair],
+        [9, 5 + hy, 3, 4, hair],
+        [8, 8 + hy, 2, 4, hair],
+        [22, 5 + hy, 3, 4, hair],
+        [24, 8 + hy, 2, 4, hair],
+        [11, 6 + hy, 2, 2, shade(hair, -20)]
+      ], INK);
+    } else {
+      paint(g, [
+        [10, 2 + hy, 15, 4, hair],
+        [10, 6 + hy, 4, 4, hair],
+        [21, 6 + hy, 4, 4, hair],
+        [11, 3 + hy, 4, 1, shade(hair, 24)],
+        [20, 3 + hy, 3, 1, shade(hair, 22)],
+        [10, 8 + hy, 1, 8, hair],
+        [24, 8 + hy, 1, 8, hair]
+      ], INK);
+    }
+
+    // 얼굴
+    var ey = 10 + hy;
+    if (blink) {
+      g.fillStyle = "#2b2433"; g.fillRect(13, ey + 1, 2, 1); g.fillRect(20, ey + 1, 2, 1);
+    } else {
+      g.fillStyle = "#2b2433"; g.fillRect(13, ey, 2, 2); g.fillRect(20, ey, 2, 2);
+      g.fillStyle = "#ffffff"; g.fillRect(13, ey, 1, 1); g.fillRect(20, ey, 1, 1);
+    }
+    g.fillStyle = "#eaa7a0"; g.fillRect(11, ey + 3, 2, 1); g.fillRect(21, ey + 3, 2, 1);
+    g.fillStyle = "#9a5f57"; g.fillRect(16, ey + 4, 2, 1);
+
+    // 안경
+    if (s.accessory === "glasses") {
+      g.fillStyle = "#2c2633";
+      g.fillRect(12, ey - 1, 4, 1); g.fillRect(12, ey - 1, 1, 4); g.fillRect(15, ey - 1, 1, 4);
+      g.fillRect(19, ey - 1, 4, 1); g.fillRect(19, ey - 1, 1, 4); g.fillRect(22, ey - 1, 1, 4);
+      g.fillRect(16, ey, 3, 1);
+    }
+    // 헤드셋
+    if (s.accessory === "headset") {
+      g.fillStyle = "#2c2633";
+      g.fillRect(10, 2 + hy, 15, 1);
+      g.fillRect(8, 8 + hy, 2, 6);
+      g.fillRect(8, 13 + hy, 6, 1);
+      g.fillStyle = s.accent; g.fillRect(12, 13 + hy, 1, 1);
+    }
+    // 헤드폰
+    if (s.accessory === "headphones") {
+      g.fillStyle = "#2c2633";
+      g.fillRect(10, 1 + hy, 15, 1);
+      g.fillRect(7, 7 + hy, 3, 8);
+      g.fillRect(24, 7 + hy, 3, 8);
+      g.fillStyle = s.accent; g.fillRect(8, 9 + hy, 1, 3); g.fillRect(25, 9 + hy, 1, 3);
+    }
+
+    if (avatar) return;
+
+    // 책상
+    paint(g, [
+      [0, 30, 34, 5, "#d9a96f"],
+      [0, 30, 34, 1, "#f2c992"],
+      [0, 34, 34, 1, "#a97a48"],
+      [0, 35, 34, 5, "#c08c55"],
+      [0, 35, 34, 1, "#8f6438"]
+    ], INK);
+    g.fillStyle = "#b17c48"; g.fillRect(3, 36, 28, 3);
+    g.fillStyle = "#8f6438"; g.fillRect(3, 36, 28, 1);
+    g.fillStyle = "#e9c99a"; g.fillRect(15, 37, 4, 1);
+
+    // 책상 위 소품
+    var item = s.item || "laptop";
+    var glow = s.accent;
+    if (item === "laptop" || item === "tablet") {
+      g.fillStyle = "#3a3346"; g.fillRect(2, 28, 9, 2);
+      paint(g, [[3, 23, 7, 6, "#2b2735"], [4, 24, 5, 4, glow]], INK);
+      g.fillStyle = shade(glow, 40); g.fillRect(4, 24, 5, 1);
+      if (item === "tablet") { g.fillStyle = "#f6e7c8"; g.fillRect(5, 26, 3, 2); }
+    } else if (item === "cards") {
+      paint(g, [[2, 25, 3, 5, "#fffdf5"], [4, 24, 3, 5, "#f3e2c2"], [6, 25, 3, 5, "#fffdf5"]], INK);
+      g.fillStyle = "#a5504f"; g.fillRect(4, 26, 1, 1); g.fillRect(6, 27, 1, 1);
+    } else if (item === "star") {
+      paint(g, [[5, 23, 1, 7, "#e3bd6b"], [3, 25, 5, 1, "#e3bd6b"], [4, 24, 3, 3, "#ffe6a8"]], INK);
+    } else if (item === "mirror") {
+      paint(g, [[3, 24, 5, 5, "#d9c39a"], [4, 25, 3, 3, "#bfe0e6"], [5, 29, 1, 1, "#8a6a52"]], INK);
+    } else if (item === "brush") {
+      paint(g, [[5, 23, 2, 6, "#b07a4a"], [6, 29, 1, 1, "#f3e2c2"], [5, 21, 2, 2, "#2b2433"]], INK);
+    } else if (item === "sign") {
+      paint(g, [[3, 23, 7, 4, "#e7c47c"], [6, 27, 1, 3, "#8a6a52"]], INK);
+      g.fillStyle = "#5d4a1f"; g.fillRect(4, 24, 5, 1); g.fillRect(4, 25, 3, 1);
+    } else if (item === "calendar") {
+      paint(g, [[2, 23, 7, 6, "#fffdf5"], [2, 23, 7, 1, "#d98b8b"]], INK);
+      g.fillStyle = "#8a7f9c"; g.fillRect(3, 25, 1, 1); g.fillRect(5, 25, 1, 1);
+      g.fillStyle = "#d98b8b"; g.fillRect(7, 27, 1, 1);
+    } else if (item === "compass") {
+      paint(g, [[3, 23, 6, 6, "#d9c39a"], [4, 24, 4, 4, "#fffdf5"]], INK);
+      g.fillStyle = "#c0504a"; g.fillRect(5, 25, 1, 2); g.fillStyle = "#3b4a6b"; g.fillRect(6, 24, 1, 2);
+    } else if (item === "clapper") {
+      paint(g, [[2, 23, 7, 3, "#2b2433"], [2, 26, 7, 4, "#fffdf5"]], INK);
+      g.fillStyle = "#fffdf5"; g.fillRect(3, 23, 1, 2); g.fillRect(5, 23, 1, 2); g.fillRect(7, 23, 1, 2);
+    } else if (item === "book") {
+      paint(g, [[2, 27, 7, 2, "#4f6a8a"], [2, 25, 7, 2, "#7fae8b"], [2, 23, 7, 2, "#c9a24b"]], INK);
+    } else if (item === "crystal") {
+      paint(g, [[3, 27, 2, 3, "#8a6a52"], [1, 22, 6, 4, "#f0cf85"], [2, 23, 4, 2, "#fff3c8"]], INK);
+      g.fillStyle = "#ffffff"; g.fillRect(3, 23, 1, 1);
+    }
+
+    // 머그 · 서류
+    paint(g, [[28, 26, 4, 4, "#fff7e8"], [32, 27, 1, 2, "#fff7e8"]], INK);
+    g.fillStyle = "#8a5f4a"; g.fillRect(29, 27, 2, 1);
+    g.fillStyle = "#fffdf5"; g.fillRect(14, 28, 5, 2);
+    g.fillStyle = "#c9bda6"; g.fillRect(15, 28, 3, 1);
+  }
+
+  function drawLunaAvatar(g) {
+    g.clearRect(0, 0, 34, 26);
+    var g1 = "#8ccf72", g2 = "#63a54c", g3 = "#b3e79c";
+    paint(g, [
+      [4, 5, 22, 10, g1],
+      [23, 12, 3, 8, g1],
+      [5, 6, 8, 1, g3],
+      [10, 13, 5, 1, g3]
+    ], INK);
+    g.fillStyle = g2; g.fillRect(12, 14, 2, 1); g.fillRect(20, 14, 2, 1);
+    // 얼굴
+    g.fillStyle = "#2b2433";
+    g.fillRect(9, 8, 3, 3); g.fillRect(18, 8, 3, 3);
+    g.fillStyle = "#ffffff"; g.fillRect(9, 8, 1, 1); g.fillRect(18, 8, 1, 1);
+    g.fillStyle = "#eaa7a0"; g.fillRect(6, 11, 2, 1); g.fillRect(22, 11, 2, 1);
+    g.fillStyle = "#2f5a28"; g.fillRect(13, 12, 4, 1);
+    // 새싹
+    paint(g, [[14, 1, 2, 4, g2], [16, 1, 3, 1, g3], [14, 3, 2, 1, g3]], INK);
+  }
+
+  function drawLuna(g, st, t) {
+    var bob = Math.floor(t / 1.0) % 2;
+    var typing = Math.floor(t / 0.28) % 2;
+    var g1 = "#8ccf72", g2 = "#63a54c", g3 = "#b3e79c";
+    var hy = bob ? 0 : 1;
+    // ㄹ자 피클 몸통 (의자 없음)
+    paint(g, [
+      [9, 1 + hy, 15, 6, g1],
+      [19, 5 + hy, 5, 9, g1],
+      [11, 12 + hy, 13, 6, g1],
+      [11, 16 + hy, 5, 8, g1],
+      [11, 22 + hy, 14, 8, g1],
+      [10, 2 + hy, 4, 1, g3],
+      [13, 13 + hy, 5, 1, g3],
+      [12, 23 + hy, 4, 1, g3]
+    ], INK);
+    // 피클 돌기
+    g.fillStyle = g2;
+    g.fillRect(16, 5 + hy, 2, 1); g.fillRect(16, 14 + hy, 2, 1);
+    g.fillRect(19, 27 + hy, 2, 1); g.fillRect(12, 27 + hy, 1, 1);
+    // 얼굴
+    g.fillStyle = "#2b2433";
+    if ((Math.floor(t / 0.12)) % 46 === 0) {
+      g.fillRect(12, 3 + hy, 2, 1); g.fillRect(17, 3 + hy, 2, 1);
+    } else {
+      g.fillRect(12, 2 + hy, 2, 2); g.fillRect(17, 2 + hy, 2, 2);
+      g.fillStyle = "#ffffff"; g.fillRect(12, 2 + hy, 1, 1); g.fillRect(17, 2 + hy, 1, 1);
+    }
+    g.fillStyle = "#eaa7a0"; g.fillRect(10, 4 + hy, 1, 1); g.fillRect(19, 4 + hy, 1, 1);
+    g.fillStyle = "#2f5a28"; g.fillRect(14, 4 + hy, 3, 1);
+    // 새싹
+    paint(g, [[16, -2 + hy, 2, 3, g2], [18, -2 + hy, 2, 1, g3]], INK);
+    // 팔
+    g.fillStyle = g1; g.fillRect(24, 7 + hy, 3, 5);
+    g.fillStyle = "#e8c39c"; g.fillRect(24, 11 + hy + typing, 3, 2);
+
+    // 책상
+    paint(g, [
+      [0, 30, 34, 5, "#d9a96f"], [0, 30, 34, 1, "#f2c992"], [0, 34, 34, 1, "#a97a48"],
+      [0, 35, 34, 5, "#c08c55"], [0, 35, 34, 1, "#8f6438"]
+    ], INK);
+    g.fillStyle = "#b17c48"; g.fillRect(3, 36, 28, 3);
+    g.fillStyle = "#8f6438"; g.fillRect(3, 36, 28, 1);
+    g.fillStyle = "#e9c99a"; g.fillRect(15, 37, 4, 1);
+    paint(g, [[3, 23, 7, 6, "#2b2735"], [4, 24, 5, 4, "#a7e08f"]], INK);
+    g.fillStyle = "#e6ffd9"; g.fillRect(4, 24, 5, 1);
+    g.fillStyle = "#3a3346"; g.fillRect(2, 28, 9, 2);
+    paint(g, [[28, 26, 4, 4, "#fff7e8"], [32, 27, 1, 2, "#fff7e8"]], INK);
+    g.fillStyle = "#8a5f4a"; g.fillRect(29, 27, 2, 1);
+  }
+
+  /* ---------------- 소품 ---------------- */
+  function r(g, x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+
+  var PROPS = {
+    plant: function (g) {
+      paint(g, [
+        [4, 14, 8, 7, "#b9714f"], [4, 14, 8, 1, "#d8906c"], [5, 13, 6, 1, "#7a4a34"],
+        [7, 8, 2, 6, "#5f8f4f"],
+        [3, 3, 6, 5, "#6fae5c"], [7, 2, 6, 5, "#7fbf6a"],
+        [1, 7, 5, 4, "#5f9c52"], [10, 6, 5, 4, "#6fae5c"],
+        [4, 4, 1, 1, "#b8e69c"], [8, 3, 2, 1, "#b8e69c"], [11, 7, 1, 1, "#a8d98c"]
+      ], INK);
+    },
+    bookshelf: function (g) {
+      paint(g, [[2, 2, 16, 24, "#a3764e"], [2, 2, 16, 1, "#c79b6c"]], INK);
+      var rows = [4, 10, 16];
+      rows.forEach(function (y, i) {
+        r(g, 4, y, 12, 4, "#f3e2c8");
+        r(g, 4, y, 2, 4, ["#8a6fa8", "#7fa87f", "#c0504a"][i]);
+        r(g, 6, y + 1, 2, 3, ["#d98b8b", "#c9a24b", "#4f6a8a"][i]);
+        r(g, 9, y, 2, 4, ["#7fae8b", "#b98ac9", "#e0b05a"][i]);
+        r(g, 12, y + 1, 3, 3, ["#e0b05a", "#4f6a8a", "#8a6fa8"][i]);
+      });
+      r(g, 4, 22, 12, 1, "#8a6440");
+    },
+    whiteboard: function (g) {
+      paint(g, [[1, 2, 26, 16, "#ffffff"], [1, 2, 26, 2, "#d8d2c4"]], INK);
+      r(g, 4, 6, 9, 1, "#c0504a"); r(g, 4, 9, 13, 1, "#5b6a8c"); r(g, 4, 12, 7, 1, "#5b6a8c");
+      paint(g, [[18, 5, 5, 5, "#f7e08c"], [19, 11, 5, 5, "#a8d9c4"]], INK);
+      r(g, 2, 17, 24, 1, "#a8a097");
+    },
+    coffee: function (g) {
+      paint(g, [[2, 3, 12, 12, "#4b4652"], [3, 4, 10, 4, "#6f6a7a"], [6, 8, 4, 3, "#2b2733"]], INK);
+      r(g, 4, 12, 2, 2, "#e2604f"); r(g, 11, 12, 1, 2, "#79c08a");
+      paint(g, [[5, 16, 6, 4, "#fffdf5"], [11, 17, 1, 2, "#fffdf5"]], INK);
+      r(g, 6, 14, 1, 2, "#e8b75e");
+    },
+    sofa: function (g) {
+      paint(g, [
+        [2, 2, 28, 6, "#8a7f9c"],
+        [2, 2, 28, 2, "#a89bbd"],
+        [1, 7, 30, 6, "#9a8fae"],
+        [0, 4, 3, 9, "#7f7492"],
+        [29, 4, 3, 9, "#7f7492"],
+        [4, 8, 11, 4, "#b9acce"],
+        [17, 8, 11, 4, "#b9acce"]
+      ], INK);
+      r(g, 4, 13, 2, 2, "#5f5768"); r(g, 26, 13, 2, 2, "#5f5768");
+      r(g, 14, 9, 3, 3, "#8a7f9c");
+    },
+    mailbox: function (g) {
+      paint(g, [
+        [6, 17, 3, 7, "#8a6a52"],
+        [1, 3, 16, 14, "#d96b52"],
+        [1, 3, 16, 3, "#e8876d"],
+        [3, 7, 12, 7, "#f3e2c8"],
+        [2, 17, 14, 1, "#8f4a36"]
+      ], INK);
+      r(g, 5, 9, 8, 3, "#ffffff");
+      r(g, 6, 9, 6, 1, "#c9bda6");
+      paint(g, [[14, 1, 2, 6, "#5b8f6b"]], INK);
+      r(g, 15, 1, 3, 2, "#79c08a");
+    },
+    window: function (g) {
+      paint(g, [[0, 0, 32, 24, "#3a3346"], [2, 2, 28, 20, "#182238"], [2, 2, 28, 20, "#1d2a44"]], INK);
+      r(g, 6, 5, 6, 6, "#f0cf85"); r(g, 6, 5, 6, 6, "#f6dc9c");
+      r(g, 10, 5, 3, 6, "#1d2a44");
+      r(g, 22, 7, 1, 1, "#fff6e3"); r(g, 18, 15, 1, 1, "#fff6e3"); r(g, 26, 17, 1, 1, "#cfe3ff");
+      r(g, 8, 16, 1, 1, "#fff6e3");
+      r(g, 15, 2, 1, 20, "#3a3346"); r(g, 2, 11, 28, 1, "#3a3346");
+      r(g, 1, 21, 30, 2, "#7a5f46");
+    },
+    easel: function (g) {
+      paint(g, [[2, 1, 14, 14, "#fffdf5"], [2, 1, 14, 1, "#e7d8bd"], [4, 16, 2, 7, "#a3764e"], [12, 16, 2, 7, "#a3764e"]], INK);
+      r(g, 5, 4, 8, 1, "#5b6a8c"); r(g, 5, 7, 6, 1, "#c0504a"); r(g, 5, 10, 8, 1, "#8a9a5b");
+    }
+  };
+
+  function drawProp(canvas, type, t) {
+    var g = canvas.getContext("2d");
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    var fn = PROPS[type];
+    if (!fn) return;
+    fn(g, t);
+  }
+
+  /* ---------------- 고양이 ---------------- */
+  var CATS = [
+    { body: "#f2e0c8", patch: "#d98d5f", patch2: "#3a3346", style: "sleep", cushion: "#c9a6b8" },
+    { body: "#a8a6b2", patch: "#8a8896", patch2: "#6f6d7c", style: "walk", cushion: "#a8c4b2" },
+    { body: "#3b3540", patch: "#4e4756", patch2: "#2b2633", style: "sit", cushion: "#d9c39a" }
+  ];
+
+  function drawCat(g, i, t, canvas) {
+    var c = CATS[i];
+    var W = canvas.width, H = canvas.height;
+    g.clearRect(0, 0, W, H);
+    var step = Math.floor(t / 0.4) % 2;
+    var flick = Math.floor(t / 0.55) % 2;
+    if (c.style !== "walk") {
+      paint(g, [[1, 9, 16, 3, c.cushion], [2, 9, 14, 1, shade(c.cushion, 26)]], INK);
+    } else {
+      g.fillStyle = "#00000018"; g.fillRect(2, 10, 14, 1);
+    }
+    if (c.style === "sleep") {
+      paint(g, [
+        [3, 5, 11, 4, c.body],
+        [3, 4, 5, 4, c.body],
+        [3, 3, 1, 2, c.body], [6, 3, 1, 2, c.body],
+        [13, 6, 3, 1, c.body], [15, 4, 1, 2, c.body]
+      ], INK);
+      g.fillStyle = c.patch; g.fillRect(7, 5, 3, 2);
+      g.fillStyle = c.patch2; g.fillRect(11, 6, 2, 1);
+      g.fillStyle = "#2b2433"; g.fillRect(4, 6, 1, 1); g.fillRect(6, 6, 1, 1);
+      g.fillStyle = "#fff6e3";
+      g.fillRect(14, 1 + flick, 2, 1); g.fillRect(15, 2 + flick, 1, 1); g.fillRect(14, 3 + flick, 2, 1);
+    } else if (c.style === "walk") {
+      var x = step;
+      paint(g, [
+        [x + 2, 5, 9, 4, c.body],
+        [x + 10, 3, 5, 4, c.body],
+        [x + 10, 2, 1, 2, c.body], [x + 13, 2, 1, 2, c.body],
+        [x + 3, 9, 1, 2, c.body], [x + 9, 9, 1, 2, c.body],
+        [x, 4, 2, 1, c.body], [x - 1, 2, 1, 2, c.body]
+      ], INK);
+      g.fillStyle = c.patch2; g.fillRect(x + 4, 5, 3, 2);
+      g.fillStyle = "#2b2433"; g.fillRect(x + 11, 4, 1, 1); g.fillRect(x + 13, 4, 1, 1);
+      g.fillStyle = "#eaa7a0"; g.fillRect(x + 12, 5, 1, 1);
+    } else {
+      paint(g, [
+        [5, 5, 8, 5, c.body],
+        [5, 1, 8, 5, c.body],
+        [5, 0, 1, 2, c.body], [12, 0, 1, 2, c.body],
+        [13, 7, 3, 1, c.body], [15, 5, 1, 2, c.body]
+      ], INK);
+      g.fillStyle = c.patch; g.fillRect(6, 5, 3, 2);
+      g.fillStyle = "#f6e7c8"; g.fillRect(6, 3, 1, 1); g.fillRect(11, 3, 1, 1);
+      g.fillStyle = "#eaa7a0"; g.fillRect(8, 5, 1, 1);
+    }
+  }
+
+  /* ---------------- 화면 구성 ---------------- */
+  function makeStation(st) {
+    var b = document.createElement("button");
+    b.className = "station";
+    b.type = "button";
+    b.dataset.id = st.id;
+    var c = document.createElement("canvas");
+    c.className = "sprite";
+    c.width = 34; c.height = 40;
+    var status = STATUS[st.status];
+    var plate = document.createElement("span");
+    plate.className = "plate";
+    plate.innerHTML = '<i class="dot" style="--c:' + status.color + '"></i><span>' + st.name + "</span>";
+    var tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = st.tag;
+    var hint = document.createElement("span");
+    hint.className = "hover-hint";
+    b.appendChild(plate);
+    b.appendChild(c);
+    b.appendChild(tag);
+    b.appendChild(hint);
+    b.setAttribute("aria-label", st.name + " 설명서 열기");
+    b.addEventListener("click", function () { openCard(st.id, b); });
+    return b;
+  }
+
+  var spriteCanvases = [];
+  function build() {
+    STAFF.forEach(function (st) {
+      var station = makeStation(st);
+      var host;
+      if (st.dept === "ceo") host = document.getElementById("slot-ceo");
+      else if (st.dept === "chief") host = document.getElementById("slot-luna");
+      else host = document.getElementById(DEPTS[st.dept].grid);
+      if (host) host.appendChild(station);
+      spriteCanvases.push({ el: station.querySelector("canvas"), st: st, station: station });
+    });
+    // 소품
+    document.querySelectorAll("canvas[data-prop]").forEach(function (cv) {
+      var type = cv.dataset.prop;
+      var baseW = cv.width, baseH = cv.height;
+      var sc = +(cv.dataset.scale || 2);
+      cv.style.width = (baseW * sc) + "px";
+      cv.style.height = (baseH * sc) + "px";
+      drawProp(cv, type, 0);
+      propCanvases.push({ el: cv, type: type });
+    });
+    document.querySelectorAll("canvas[data-cat]").forEach(function (cv) {
+      catCanvases.push({ el: cv, i: +cv.dataset.cat });
+    });
+  }
+
+  var propCanvases = [], catCanvases = [];
+
+  /* ---------------- 모달 ---------------- */
+  var modal = document.getElementById("modal");
+  var lastFocus = null;
+  function openCard(id, from) {
+    var st = byId[id];
+    if (!st) return;
+    var status = STATUS[st.status];
+    document.getElementById("sheetTop").style.setProperty("--accent", DEPTS[st.dept].accent);
+    document.getElementById("mKind").textContent = KIND[st.kind].label;
+    document.getElementById("mDept").textContent = DEPTS[st.dept].label;
+    document.getElementById("mName").textContent = st.name;
+    document.getElementById("mStatus").textContent = status.label + " · " + st.tag;
+    document.getElementById("mDot").style.background = status.color;
+    var ul = document.getElementById("mDuties");
+    ul.innerHTML = "";
+    st.duties.forEach(function (d) { var li = document.createElement("li"); li.textContent = d; ul.appendChild(li); });
+    var ol = document.getElementById("mRules");
+    ol.innerHTML = "";
+    st.rules.forEach(function (d) { var li = document.createElement("li"); li.textContent = d; ol.appendChild(li); });
+    document.getElementById("mCallTitle").textContent = st.callLabel;
+    document.getElementById("mCall").textContent = st.call;
+    var copy = document.getElementById("mCopy");
+    copy.textContent = "복사";
+    copy.classList.remove("done");
+    // 아바타
+    var av = document.getElementById("mAvatar");
+    var g = av.getContext("2d");
+    g.clearRect(0, 0, av.width, av.height);
+    if (st.pickle) drawLunaAvatar(g); else drawPerson(g, st, 0.4, { avatar: true });
+    lastFocus = from || null;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("mClose").focus({ preventScroll: true });
+  }
+  function closeCard() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  document.getElementById("mClose").addEventListener("click", closeCard);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeCard(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) closeCard();
+  });
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 1600);
+  }
+  document.getElementById("mCopy").addEventListener("click", function () {
+    var btn = this;
+    var txt = document.getElementById("mCall").textContent;
+    function done() {
+      btn.textContent = "복사됨";
+      btn.classList.add("done");
+      toast("복사했어요");
+      setTimeout(function () { btn.textContent = "복사"; btn.classList.remove("done"); }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+    } else { fallbackCopy(txt, done); }
+  });
+  function fallbackCopy(txt, cb) {
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    cb();
+  }
+
+  /* ---------------- 필터 ---------------- */
+  var NOTES = { all: "전체 오피스 · 21명 출근", mkt: "마케팅팀만 보기 · 4명", con: "상담실만 보기 · 7명", make: "작명·제작실만 보기 · 8명" };
+  var ROOMS = { ceo: "room-ceo", chief: "room-chief", lounge: "room-lounge", mkt: "room-mkt", con: "room-con", make: "room-make" };
+  function applyFilter(key) {
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.setAttribute("aria-pressed", String(t.dataset.filter === key));
+    });
+    var office = document.getElementById("office");
+    office.classList.toggle("filtered", key !== "all");
+    Object.keys(ROOMS).forEach(function (k) {
+      var room = document.getElementById(ROOMS[k]);
+      room.hidden = key !== "all" && k !== key;
+    });
+    document.getElementById("filterNote").textContent = NOTES[key] || NOTES.all;
+    if (key !== "all") window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.getElementById("tabs").addEventListener("click", function (e) {
+    var btn = e.target.closest(".tab");
+    if (!btn) return;
+    applyFilter(btn.dataset.filter);
+  });
+
+  /* ---------------- 시계 ---------------- */
+  function tickClock() {
+    var d = new Date();
+    var hh = String(d.getHours()).padStart(2, "0");
+    var mm = String(d.getMinutes()).padStart(2, "0");
+    document.getElementById("clock").textContent = hh + ":" + mm;
+    var days = ["일", "월", "화", "수", "목", "금", "토"];
+    document.getElementById("today").textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + days[d.getDay()] + "요일";
+  }
+
+  /* ---------------- 애니메이션 루프 ---------------- */
+  var start = performance.now();
+  var lastDraw = 0;
+  function loop(now) {
+    var t = (now - start) / 1000;
+    if (now - lastDraw > 110) {
+      lastDraw = now;
+      for (var i = 0; i < spriteCanvases.length; i++) {
+        var item = spriteCanvases[i];
+        if (!item.el.offsetParent) continue;
+        var g = item.el.getContext("2d");
+        g.clearRect(0, 0, 34, 40);
+        if (item.st.pickle) drawLuna(g, item.st, t); else drawPerson(g, item.st, t);
+      }
+      for (var j = 0; j < catCanvases.length; j++) {
+        var cc = catCanvases[j];
+        if (!cc.el.offsetParent) continue;
+        drawCat(cc.el.getContext("2d"), cc.i, t, cc.el);
+      }
+      for (var k = 0; k < propCanvases.length; k++) {
+        var pp = propCanvases[k];
+        if (!pp.el.offsetParent) continue;
+        if (pp.type === "coffee" || pp.type === "mailbox" || pp.type === "window" || pp.type === "whiteboard") drawProp(pp.el, pp.type, t);
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------- 로고 ---------------- */
+  function drawLogo() {
+    var cv = document.getElementById("logo");
+    var g = cv.getContext("2d");
+    g.clearRect(0, 0, 23, 23);
+    // 달
+    g.fillStyle = "#f0cf85";
+    g.fillRect(5, 3, 12, 12); g.fillRect(3, 6, 16, 6);
+    g.fillStyle = "#101320";
+    g.fillRect(10, 3, 7, 9); g.fillRect(8, 6, 9, 3);
+    // 나비
+    g.fillStyle = "#d59ad6"; g.fillRect(16, 15, 3, 3); g.fillRect(19, 13, 2, 2);
+    g.fillStyle = "#9fd8c4"; g.fillRect(13, 16, 2, 2);
+    // 별
+    g.fillStyle = "#fff6e3"; g.fillRect(18, 3, 1, 1); g.fillRect(3, 2, 1, 1); g.fillRect(20, 9, 1, 1);
+  }
+
+  /* ---------------- 시작 ---------------- */
+  build();
+  drawLogo();
+  tickClock();
+  setInterval(tickClock, 15000);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
