@@ -93,14 +93,14 @@ body::before{
 .office.filtered{display:block}
 .office.filtered .room{margin-bottom:12px}
 
-.room{position:relative; min-width:0; background:#fffaf0; border:3px solid #9a7048; border-radius:12px; overflow:hidden; box-shadow:5px 6px 0 #d3ab7c66; animation:roomIn .3s ease both}
+.room{position:relative; min-width:0; display:flex; flex-direction:column; background:#fffaf0; border:3px solid #9a7048; border-radius:12px; overflow:hidden; box-shadow:5px 6px 0 #d3ab7c66; animation:roomIn .3s ease both}
 .room[hidden]{display:none}
 @keyframes roomIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
 .room-head{display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--accent,#e5c37a); border-bottom:3px solid #9a7048; padding:6px 9px; min-height:37px}
 .room-head h2{margin:0; font-size:13.5px; display:flex; align-items:center; gap:6px; letter-spacing:-.3px; white-space:nowrap}
 .room-head .ico{font-size:15px; line-height:1}
 .room-tag{font-family:"Galmuri9"; font-size:9px; background:#fffbefcc; border:1.5px solid #00000022; padding:2px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.floor{position:relative; padding:14px 9px 16px;
+.floor{position:relative; flex:1 1 auto; padding:14px 9px 16px;
   background-color:#eccda6;
   background-image:
     repeating-linear-gradient(90deg, #f1d6b3 0 34px, #e7c69f 34px 37px),
