@@ -124,7 +124,7 @@ body::before{
 @media(max-width:720px){.prop-wrap.side{display:none}}
 
 /* ── 무대 · 방 안을 걸어 다니는 직원 ── */
-.stage{position:relative; flex:1 1 auto; min-width:0; --s:2.1; min-height:252px; overflow:hidden; contain:layout paint}
+.stage{position:relative; flex:1 1 auto; min-width:0; max-width:780px; margin:0 auto; --s:2.1; min-height:252px; overflow:hidden; contain:layout paint}
 #room-ceo .stage{--s:2.7; min-height:216px}
 #room-chief .stage{--s:2.9; min-height:208px}
 #room-mkt .stage{min-height:266px}
@@ -261,8 +261,8 @@ body::before{
   .stage{--s:1.6; min-height:238px}
   #room-ceo .stage{--s:2.1; min-height:182px}
   #room-chief .stage{--s:2.2; min-height:178px}
-  #room-mkt .stage{min-height:238px}
-  #room-con .stage, #room-make .stage{min-height:274px}
+  #room-mkt .stage{min-height:244px}
+  #room-con .stage, #room-make .stage{--s:1.42; min-height:302px}
   .actor .lbl{font-size:7px; padding:0 2px}
   .actor .say{font-size:8px; padding:1px 3px}
   .desk{width:calc(34px * 1.35); height:calc(16px * 1.35)}
@@ -1388,6 +1388,20 @@ body::before{
     if (Math.random() < 0.55) say(a, lines[(Math.random() * lines.length) | 0]);
   }
 
+  function freeSpot(a, tx, ty) {
+    var s = stages[a.dept];
+    if (!s) return true;
+    var W = Math.max(1, s.w - a.w), H = Math.max(1, s.h - a.h - 10);
+    for (var i = 0; i < s.actors.length; i++) {
+      var o = s.actors[i];
+      if (o === a) continue;
+      var ox = o.mode === "walk" ? o.tx : o.nx;
+      var oy = o.mode === "walk" ? o.ty : o.ny;
+      if (Math.abs(ox - tx) * W < a.w * 0.85 && Math.abs(oy - ty) * H < a.h * 0.65) return false;
+    }
+    return true;
+  }
+
   function pickTarget(a) {
     if (a.kind === "cat") {
       if (Math.random() < 0.58) {
@@ -1401,22 +1415,23 @@ body::before{
       }
       return;
     }
-    var r = Math.random(), tx, ty;
-    if (r < 0.46) {
-      tx = a.home.nx + (Math.random() - 0.5) * 0.18;
-      ty = a.home.ny + (Math.random() - 0.5) * 0.14;
-    } else if (r < 0.74) {
-      tx = 0.08 + Math.random() * 0.84;
-      ty = Math.min(0.92, a.home.ny + 0.08 + Math.random() * 0.2);
-    } else {
-      tx = 0.06 + Math.random() * 0.88;
-      ty = 0.34 + Math.random() * 0.56;
-    }
-    tx = clamp01(tx, 0.02, 0.98);
-    ty = clamp01(ty, 0.04, 0.9);
-    if (Math.abs(tx - a.nx) < 0.07 && Math.abs(ty - a.ny) < 0.06) {
-      tx = clamp01(a.nx + (Math.random() < 0.5 ? -1 : 1) * (0.2 + Math.random() * 0.4), 0.02, 0.98);
-    }
+    var r = Math.random(), tx, ty, tries = 0;
+    do {
+      r = Math.random();
+      if (r < 0.46) {
+        tx = a.home.nx + (Math.random() - 0.5) * 0.18;
+        ty = a.home.ny + (Math.random() - 0.5) * 0.14;
+      } else if (r < 0.74) {
+        tx = 0.08 + Math.random() * 0.84;
+        ty = Math.min(0.92, a.home.ny + 0.08 + Math.random() * 0.2);
+      } else {
+        tx = 0.06 + Math.random() * 0.88;
+        ty = 0.34 + Math.random() * 0.56;
+      }
+      tx = clamp01(tx, 0.02, 0.98);
+      ty = clamp01(ty, 0.06, 0.9);
+      tries++;
+    } while (tries < 8 && (!freeSpot(a, tx, ty) || (Math.abs(tx - a.nx) < 0.08 && Math.abs(ty - a.ny) < 0.07)));
     a.tx = tx; a.ty = ty; a.mode = "walk";
     if (Math.random() < 0.12) say(a, WANDER[(Math.random() * WANDER.length) | 0]);
   }
