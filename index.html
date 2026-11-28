@@ -1364,7 +1364,8 @@ body::before{
       s.actors.forEach(function (a) {
         if (a.kind !== "cat") return;
         a.seatX = Math.max(2, Math.min(s.w - a.w - 2, a.home.nx * Math.max(1, s.w - a.w)));
-        a.seatY = Math.max(2, Math.min(s.h - a.h - 10, a.home.ny * Math.max(1, s.h - a.h - 10)));
+        var cy = Math.max(0.72, Math.min(0.94, a.home.ny));
+        a.seatY = Math.max(2, Math.min(s.h - a.h - 6, cy * Math.max(1, s.h - a.h - 10)));
       });
     });
   }
