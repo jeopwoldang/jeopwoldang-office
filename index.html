@@ -143,7 +143,7 @@ body::before{
   font-family:"Galmuri9"; font-size:7.5px; line-height:1.3; color:#fff8ea; background:#241f2e;
   border:1.5px solid #0b0910; padding:0 3px; pointer-events:none; box-shadow:1.5px 1.5px 0 #00000055}
 .actor:focus-visible{outline:3px dashed var(--gold-d); outline-offset:3px}
-.actor.cat{width:calc(18px * var(--s)); height:calc(12px * var(--s)); cursor:default; z-index:5}
+.actor.cat{width:calc(18px * 2.7); height:calc(12px * 2.7); cursor:default; z-index:5}
 .actor .say{position:absolute; left:50%; bottom:calc(100% + 2px); transform:translateX(-50%); white-space:nowrap;
   font-family:"Galmuri9"; font-size:8.5px; line-height:1.3; color:#2b2433;
   background:#fffdf5; border:2px solid var(--line); padding:2px 4px; box-shadow:2px 2px 0 #00000038;
@@ -265,6 +265,7 @@ body::before{
   #room-con .stage, #room-make .stage{--s:1.42; min-height:302px}
   .actor .lbl{font-size:7px; padding:0 2px}
   .actor .say{font-size:8px; padding:1px 3px}
+  .actor.cat{width:calc(18px * 2.1); height:calc(12px * 2.1)}
   .desk{width:calc(34px * 1.35); height:calc(16px * 1.35)}
   .floor-ceo{gap:2px; padding-top:10px}
   .ceo-window{width:56px; height:42px}
@@ -1335,18 +1336,26 @@ body::before{
   function layoutSeats() {
     Object.keys(stages).forEach(function (k) {
       var s = stages[k];
+      if (!s.w || !s.h) return;
       var crew = s.actors.filter(function (a) { return a.kind !== "cat"; });
-      if (!crew.length || !s.w || !s.h) return;
-      var rows = crew.length > 4 ? 2 : 1;
-      var cols = Math.ceil(crew.length / rows);
-      crew.forEach(function (a, i) {
-        var col = i % cols, row = Math.floor(i / cols);
-        var cell = s.w / cols;
-        var x = cell * (col + 0.5) - a.w / 2;
-        var y = rows === 1 ? Math.round((s.h - a.h) * 0.46)
-                           : (row === 0 ? 2 : Math.max(4, s.h - a.h - 12));
-        a.seatX = Math.max(2, Math.min(s.w - a.w - 2, x));
-        a.seatY = Math.max(2, y);
+      if (crew.length) {
+        var rows = crew.length > 4 ? 2 : 1;
+        var cols = Math.ceil(crew.length / rows);
+        crew.forEach(function (a, i) {
+          var col = i % cols, row = Math.floor(i / cols);
+          var cell = s.w / cols;
+          var x = cell * (col + 0.5) - a.w / 2;
+          var y = rows === 1 ? Math.round((s.h - a.h) * 0.46)
+                             : (row === 0 ? 2 : Math.max(4, s.h - a.h - 12));
+          a.seatX = Math.max(2, Math.min(s.w - a.w - 2, x));
+          a.seatY = Math.max(2, y);
+        });
+      }
+      // 고양이는 제자리(방석 자리)에 앉아 있게
+      s.actors.forEach(function (a) {
+        if (a.kind !== "cat") return;
+        a.seatX = Math.max(2, Math.min(s.w - a.w - 2, a.home.nx * Math.max(1, s.w - a.w)));
+        a.seatY = Math.max(2, Math.min(s.h - a.h - 10, a.home.ny * Math.max(1, s.h - a.h - 10)));
       });
     });
   }
@@ -1418,15 +1427,15 @@ body::before{
     var r = Math.random(), tx, ty, tries = 0;
     do {
       r = Math.random();
-      if (r < 0.46) {
+      if (r < 0.38) {
         tx = a.home.nx + (Math.random() - 0.5) * 0.18;
         ty = a.home.ny + (Math.random() - 0.5) * 0.14;
-      } else if (r < 0.74) {
-        tx = 0.08 + Math.random() * 0.84;
-        ty = Math.min(0.92, a.home.ny + 0.08 + Math.random() * 0.2);
-      } else {
+      } else if (r < 0.62) {
         tx = 0.06 + Math.random() * 0.88;
-        ty = 0.34 + Math.random() * 0.56;
+        ty = Math.min(0.9, a.home.ny + 0.18 + Math.random() * 0.26);
+      } else {
+        tx = 0.05 + Math.random() * 0.9;
+        ty = 0.24 + Math.random() * 0.64;
       }
       tx = clamp01(tx, 0.02, 0.98);
       ty = clamp01(ty, 0.06, 0.9);
@@ -1519,6 +1528,7 @@ body::before{
     actors.forEach(function (a) {
       var s = stages[a.dept];
       if (seated) {
+        a.cv.style.transform = "";
         if (a.kind === "cat") a.catStyle = Math.random() < 0.5 ? "sleep" : "sit";
         return;
       }
