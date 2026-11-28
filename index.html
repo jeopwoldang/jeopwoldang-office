@@ -696,24 +696,24 @@ body::before{
 
   function drawEars(g, kind, fur, inner) {
     if (kind === "cat") {
-      paint(g, [[8, 2, 5, 6, fur], [10, 4, 2, 3, inner], [21, 2, 5, 6, fur], [22, 4, 2, 3, inner]], INK);
+      paint(g, [[7, 1, 6, 8, fur], [9, 4, 2, 4, inner], [21, 1, 6, 8, fur], [23, 4, 2, 4, inner]], INK);
     } else if (kind === "bunny") {
-      ell(g, 11, 6, 2, 6, fur, INK);
-      ell(g, 23, 6, 2, 6, fur, INK);
-      ell(g, 11, 6, 1, 4, inner);
-      ell(g, 23, 6, 1, 4, inner);
+      ell(g, 11, 5, 2, 7, fur, INK);
+      ell(g, 23, 5, 2, 7, fur, INK);
+      ell(g, 11, 5, 1, 4, inner);
+      ell(g, 23, 5, 1, 4, inner);
     } else if (kind === "bear") {
-      ell(g, 10, 8, 3, 3, fur, INK);
-      ell(g, 24, 8, 3, 3, fur, INK);
-      ell(g, 10, 8, 1, 1, inner);
-      ell(g, 24, 8, 1, 1, inner);
+      ell(g, 9, 7, 4, 4, fur, INK);
+      ell(g, 25, 7, 4, 4, fur, INK);
+      ell(g, 9, 7, 2, 2, inner);
+      ell(g, 25, 7, 2, 2, inner);
     } else if (kind === "fox") {
-      paint(g, [[8, 1, 6, 8, fur], [22, 1, 6, 8, fur], [10, 5, 2, 3, inner], [24, 5, 2, 3, inner]], INK);
+      paint(g, [[7, 0, 6, 9, fur], [21, 0, 6, 9, fur], [9, 4, 2, 4, inner], [23, 4, 2, 4, inner]], INK);
     } else if (kind === "chick") {
-      paint(g, [[16, 1, 3, 3, fur], [13, 3, 2, 2, fur], [20, 3, 2, 2, fur]], INK);
+      paint(g, [[16, 0, 3, 4, fur], [13, 2, 2, 2, fur], [20, 2, 2, 2, fur]], INK);
     } else if (kind === "otter") {
-      ell(g, 10, 8, 2, 2, fur, INK);
-      ell(g, 24, 8, 2, 2, fur, INK);
+      ell(g, 9, 7, 3, 3, fur, INK);
+      ell(g, 25, 7, 3, 3, fur, INK);
     }
   }
 
@@ -730,7 +730,7 @@ body::before{
     var hy = avatar ? 0 : bob;
     var hairC = look.hair || s.hairColor || "#4a362a";
     var outfit = look.outfit || s.outfit || "#e8c9a0";
-    var inner = "#ffc2cf";
+    var inner = "#ffc3d0";
 
     g.clearRect(0, 0, 34, 40);
 
@@ -739,80 +739,76 @@ body::before{
 
     if (!seated && !avatar) {
       var l = walking ? step : 0;
-      paint(g, [
-        [13 + l, 32, 3, 4, shade(outfit, -34)],
-        [19 - l, 32, 3, 4, shade(outfit, -34)],
-        [11 + l, 35, 6, 3, "#7b5c48"],
-        [18 - l, 35, 6, 3, "#7b5c48"]
-      ], INK);
+      ell(g, 13 + l, 35, 2, 2, "#7b5c48", INK);
+      ell(g, 21 - l, 35, 2, 2, "#7b5c48", INK);
+      paint(g, [[12 + l, 31, 3, 4, shade(outfit, -20)], [19 - l, 31, 3, 4, shade(outfit, -20)]], INK);
     }
 
-    // 몸통
-    ell(g, 17, 27 + hy, 7, 6, outfit, INK);
-    g.fillStyle = shade(outfit, 30); g.fillRect(15, 22 + hy, 5, 2);
-    g.fillStyle = shade(outfit, -18); g.fillRect(16, 26 + hy, 3, 1);
+    // 몸통 (둥근 원피스)
+    ell(g, 17, 28 + hy, 8, 7, outfit, INK);
+    g.fillStyle = shade(outfit, 30); g.fillRect(14, 22 + hy, 7, 2);
+    g.fillStyle = shade(outfit, -16); g.fillRect(16, 25 + hy, 3, 1);
 
     // 팔
     var sw = walking ? step : 0;
-    ell(g, 9, 26 + hy + sw, 2, 3, outfit, INK);
-    ell(g, 25, 26 + hy - sw, 2, 3, outfit, INK);
-    ell(g, 9, 29 + hy + sw, 2, 1, SKIN);
-    ell(g, 25, 29 + hy - sw, 2, 1, SKIN);
+    ell(g, 8, 27 + hy + sw, 2, 3, outfit, INK);
+    ell(g, 26, 27 + hy - sw, 2, 3, outfit, INK);
+    ell(g, 8, 30 + hy + sw, 2, 1, SKIN);
+    ell(g, 26, 30 + hy - sw, 2, 1, SKIN);
     if (look.magnifier) {
-      g.fillStyle = "#8fd0e8"; g.fillRect(24, 28 + hy, 3, 3);
-      g.fillStyle = INK; g.fillRect(24, 27 + hy, 3, 1); g.fillRect(23, 31 + hy, 2, 1);
+      g.fillStyle = "#a8e0f2"; g.fillRect(24, 28 + hy, 4, 4);
+      g.fillStyle = INK; g.fillRect(24, 27 + hy, 4, 1); g.fillRect(23, 32 + hy, 2, 1);
     }
 
-    // 귀 · 머리카락 프레임 · 얼굴
+    // 귀 · 머리 · 얼굴
     drawEars(g, look.ears || "cat", hairC, inner);
-    ell(g, 17, 12 + hy, 10, 9, hairC, INK);
-    ell(g, 17, 14 + hy, 7, 7, SKIN);
+    ell(g, 17, 12 + hy, 11, 10, hairC, INK);
+    ell(g, 17, 15 + hy, 8, 7, SKIN);
     g.fillStyle = hairC;
-    g.fillRect(10, 7 + hy, 14, 3);
-    g.fillRect(11, 10 + hy, 2, 2);
-    g.fillRect(15, 10 + hy, 2, 3);
-    g.fillRect(19, 10 + hy, 2, 2);
-    g.fillRect(22, 10 + hy, 2, 3);
+    g.fillRect(9, 7 + hy, 16, 3);
+    g.fillRect(10, 10 + hy, 2, 2); g.fillRect(14, 10 + hy, 2, 3);
+    g.fillRect(18, 10 + hy, 2, 2); g.fillRect(22, 10 + hy, 2, 3);
+    g.fillRect(7, 10 + hy, 2, 9); g.fillRect(25, 10 + hy, 2, 9);
+    g.fillStyle = shade(hairC, 34); g.fillRect(11, 6 + hy, 6, 1);
 
-    // 눈
-    var ey = 12 + hy;
+    var ey = 13 + hy;
     if (blink) {
-      g.fillStyle = "#3b2a33"; g.fillRect(12, ey + 2, 3, 1); g.fillRect(20, ey + 2, 3, 1);
+      g.fillStyle = "#43303a"; g.fillRect(12, ey + 2, 3, 1); g.fillRect(20, ey + 2, 3, 1);
     } else {
-      g.fillStyle = "#3b2a33"; g.fillRect(12, ey, 3, 4); g.fillRect(20, ey, 3, 4);
-      g.fillStyle = "#ffffff"; g.fillRect(12, ey, 1, 1); g.fillRect(20, ey, 1, 1);
-      g.fillStyle = "#9c7fc4"; g.fillRect(14, ey + 2, 1, 1); g.fillRect(22, ey + 2, 1, 1);
+      g.fillStyle = "#43303a"; g.fillRect(11, ey, 4, 5); g.fillRect(19, ey, 4, 5);
+      g.fillStyle = "#ffffff"; g.fillRect(11, ey, 2, 2); g.fillRect(19, ey, 2, 2);
+      g.fillStyle = "#c8a8e8"; g.fillRect(13, ey + 3, 1, 1); g.fillRect(21, ey + 3, 1, 1);
     }
-    g.fillStyle = "#ffb3c1"; g.fillRect(10, ey + 4, 2, 1); g.fillRect(22, ey + 4, 2, 1);
-    g.fillStyle = "#c4756b"; g.fillRect(16, ey + 5, 2, 1);
+    g.fillStyle = "#ffb6c4"; g.fillRect(8, ey + 4, 3, 2); g.fillRect(23, ey + 4, 3, 2);
+    g.fillStyle = "#c4756b"; g.fillRect(16, ey + 6, 2, 1); g.fillRect(15, ey + 5, 1, 1); g.fillRect(18, ey + 5, 1, 1);
 
     if (look.ribbon) {
-      paint(g, [[23, 5 + hy, 3, 2, look.ribbon], [22, 4 + hy, 1, 2, look.ribbon], [25, 7 + hy, 2, 1, look.ribbon]], INK);
+      paint(g, [[23, 4 + hy, 4, 3, look.ribbon], [22, 3 + hy, 1, 3, look.ribbon], [26, 7 + hy, 2, 2, look.ribbon]], INK);
     }
     if (look.moon) {
-      g.fillStyle = "#ffe9a8"; g.fillRect(9, 7 + hy, 3, 3);
-      g.fillStyle = hairC; g.fillRect(10, 7 + hy, 2, 2);
-      g.fillStyle = "#fff6d0"; g.fillRect(9, 7 + hy, 1, 1);
+      g.fillStyle = "#ffe9a8"; g.fillRect(7, 7 + hy, 4, 4);
+      g.fillStyle = hairC; g.fillRect(8, 7 + hy, 3, 2);
+      g.fillStyle = "#fff6d0"; g.fillRect(7, 7 + hy, 1, 1);
     }
     if (look.glasses) {
-      g.fillStyle = "#6b5342";
-      g.fillRect(11, ey - 1, 5, 1); g.fillRect(11, ey - 1, 1, 5); g.fillRect(15, ey - 1, 1, 5);
-      g.fillRect(19, ey - 1, 5, 1); g.fillRect(19, ey - 1, 1, 5); g.fillRect(23, ey - 1, 1, 5);
+      g.fillStyle = "#7a5a42";
+      g.fillRect(10, ey - 1, 6, 1); g.fillRect(10, ey - 1, 1, 7); g.fillRect(15, ey - 1, 1, 7);
+      g.fillRect(19, ey - 1, 6, 1); g.fillRect(19, ey - 1, 1, 7); g.fillRect(24, ey - 1, 1, 7);
       g.fillRect(16, ey + 1, 3, 1);
     }
     if (look.headset) {
-      g.fillStyle = "#6b5342";
-      g.fillRect(7, 4 + hy, 21, 1);
-      g.fillRect(6, 10 + hy, 2, 6);
-      g.fillRect(6, 15 + hy, 5, 1);
-      g.fillStyle = look.headset; g.fillRect(9, 15 + hy, 1, 1);
+      g.fillStyle = "#7a5a42";
+      g.fillRect(6, 4 + hy, 22, 1);
+      g.fillRect(5, 10 + hy, 2, 6);
+      g.fillRect(5, 15 + hy, 5, 1);
+      g.fillStyle = look.headset; g.fillRect(8, 15 + hy, 1, 1);
     }
     if (look.headphones) {
-      g.fillStyle = "#6b5342";
-      g.fillRect(7, 3 + hy, 21, 1);
-      g.fillRect(5, 9 + hy, 3, 8);
+      g.fillStyle = "#7a5a42";
+      g.fillRect(6, 3 + hy, 22, 1);
+      g.fillRect(4, 9 + hy, 3, 8);
       g.fillRect(27, 9 + hy, 3, 8);
-      g.fillStyle = look.headphones; g.fillRect(6, 11 + hy, 1, 3); g.fillRect(28, 11 + hy, 1, 3);
+      g.fillStyle = look.headphones; g.fillRect(5, 11 + hy, 1, 3); g.fillRect(28, 11 + hy, 1, 3);
     }
 
     if (seated) {
@@ -821,41 +817,43 @@ body::before{
         [3, 34, 3, 6, "#c99a6f"], [28, 34, 3, 6, "#c99a6f"]
       ], INK);
       paint(g, [[12, 26, 10, 5, "#9c93a2"], [13, 27, 8, 3, "#bfe8d6"]], INK);
-      g.fillStyle = "#fffdf5"; g.fillRect(24, 28, 4, 3);
+      g.fillStyle = "#fffdf5"; g.fillRect(25, 28, 3, 3);
     }
   }
 
   /* 모달 아바타 (34x26) */
   function drawAvatar(g, st) {
-    g.clearRect(0, 0, 34, 26);
     var look = LOOKS[st.id] || {};
     var s = st.s;
     var hairC = look.hair || s.hairColor || "#4a362a";
     var outfit = look.outfit || s.outfit || "#e8c9a0";
     var ey = 13;
-    ell(g, 17, 15, 9, 8, outfit, INK);
-    g.fillStyle = shade(outfit, 30); g.fillRect(15, 11, 5, 2);
-    drawEars(g, look.ears || "cat", hairC, "#ffc2cf");
-    ell(g, 17, 13, 10, 9, hairC, INK);
-    ell(g, 17, 15, 7, 7, SKIN);
+    g.clearRect(0, 0, 34, 26);
+    ell(g, 17, 26, 9, 8, outfit, INK);
+    g.fillStyle = shade(outfit, 30); g.fillRect(14, 20, 7, 2);
+    drawEars(g, look.ears || "cat", hairC, "#ffc3d0");
+    ell(g, 17, 12, 11, 10, hairC, INK);
+    ell(g, 17, 15, 8, 7, SKIN);
     g.fillStyle = hairC;
-    g.fillRect(10, 8, 14, 3);
-    g.fillRect(11, 11, 2, 2); g.fillRect(15, 11, 2, 3);
-    g.fillRect(19, 11, 2, 2); g.fillRect(22, 11, 2, 3);
-    g.fillStyle = "#3b2a33"; g.fillRect(12, ey, 3, 4); g.fillRect(20, ey, 3, 4);
-    g.fillStyle = "#ffffff"; g.fillRect(12, ey, 1, 1); g.fillRect(20, ey, 1, 1);
-    g.fillStyle = "#9c7fc4"; g.fillRect(14, ey + 2, 1, 1); g.fillRect(22, ey + 2, 1, 1);
-    g.fillStyle = "#ffb3c1"; g.fillRect(10, ey + 4, 2, 1); g.fillRect(22, ey + 4, 2, 1);
-    g.fillStyle = "#c4756b"; g.fillRect(16, ey + 5, 2, 1);
-    if (look.ribbon) paint(g, [[23, 6, 3, 2, look.ribbon], [22, 5, 1, 2, look.ribbon], [25, 8, 2, 1, look.ribbon]], INK);
+    g.fillRect(9, 7, 16, 3);
+    g.fillRect(10, 10, 2, 2); g.fillRect(14, 10, 2, 3);
+    g.fillRect(18, 10, 2, 2); g.fillRect(22, 10, 2, 3);
+    g.fillRect(7, 10, 2, 9); g.fillRect(25, 10, 2, 9);
+    g.fillStyle = shade(hairC, 34); g.fillRect(11, 6, 6, 1);
+    g.fillStyle = "#43303a"; g.fillRect(11, ey, 4, 5); g.fillRect(19, ey, 4, 5);
+    g.fillStyle = "#ffffff"; g.fillRect(11, ey, 2, 2); g.fillRect(19, ey, 2, 2);
+    g.fillStyle = "#c8a8e8"; g.fillRect(13, ey + 3, 1, 1); g.fillRect(21, ey + 3, 1, 1);
+    g.fillStyle = "#ffb6c4"; g.fillRect(8, ey + 4, 3, 2); g.fillRect(23, ey + 4, 3, 2);
+    g.fillStyle = "#c4756b"; g.fillRect(16, ey + 6, 2, 1); g.fillRect(15, ey + 5, 1, 1); g.fillRect(18, ey + 5, 1, 1);
+    if (look.ribbon) paint(g, [[23, 4, 4, 3, look.ribbon], [22, 3, 1, 3, look.ribbon], [26, 7, 2, 2, look.ribbon]], INK);
     if (look.moon) {
-      g.fillStyle = "#ffe9a8"; g.fillRect(9, 8, 3, 3);
-      g.fillStyle = hairC; g.fillRect(10, 8, 2, 2);
+      g.fillStyle = "#ffe9a8"; g.fillRect(7, 7, 4, 4);
+      g.fillStyle = hairC; g.fillRect(8, 7, 3, 2);
     }
     if (look.glasses) {
-      g.fillStyle = "#6b5342";
-      g.fillRect(11, ey - 1, 5, 1); g.fillRect(11, ey - 1, 1, 5); g.fillRect(15, ey - 1, 1, 5);
-      g.fillRect(19, ey - 1, 5, 1); g.fillRect(19, ey - 1, 1, 5); g.fillRect(23, ey - 1, 1, 5);
+      g.fillStyle = "#7a5a42";
+      g.fillRect(10, ey - 1, 6, 1); g.fillRect(10, ey - 1, 1, 7); g.fillRect(15, ey - 1, 1, 7);
+      g.fillRect(19, ey - 1, 6, 1); g.fillRect(19, ey - 1, 1, 7); g.fillRect(24, ey - 1, 1, 7);
       g.fillRect(16, ey + 1, 3, 1);
     }
   }
