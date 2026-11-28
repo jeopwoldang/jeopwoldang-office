@@ -1126,8 +1126,13 @@ body::before{
       kind: st.pickle ? "luna" : "staff", st: st, dept: dept, el: b, cv: cv, g: cv.getContext("2d"),
       sayEl: sayEl, home: home, nx: home.nx, ny: home.ny, tx: home.nx, ty: home.ny,
       face: 1, phase: 0, mode: "idle", wait: 0.4 + Math.random() * 1.8,
-      speed: 34, w: 68, h: 80, seatX: 0, seatY: 0, saidAt: -9, sayTimer: 0
+      speed: 34, w: 68, h: 80, seatX: 0, seatY: 0, saidAt: -9, sayTimer: 0, pauseUntil: 0
     };
+    b.addEventListener("pointerdown", function () {
+      a.pauseUntil = performance.now() + 900;
+      if (a.mode !== "walk") a.wait = Math.max(a.wait, 0.8);
+    });
+    b.addEventListener("focus", function () { a.pauseUntil = performance.now() + 1500; });
     actors.push(a);
     stages[dept].actors.push(a);
     return a;
@@ -1335,7 +1340,10 @@ body::before{
         continue;
       }
 
-      if (a.mode === "walk") {
+      var paused = a.pauseUntil && performance.now() < a.pauseUntil;
+      if (paused) {
+        /* 탭하는 동안에는 그 자리에 서 있기 */
+      } else if (a.mode === "walk") {
         var x = a.nx * W, y = a.ny * H;
         var dx = a.tx * W - x, dy = a.ty * H - y;
         var d = Math.sqrt(dx * dx + dy * dy);
