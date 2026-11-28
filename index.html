@@ -3,83 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101320">
+<meta name="theme-color" content="#f7e3c8">
 <meta name="robots" content="noindex,nofollow">
 <title>접월당 오피스</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23101320'/%3E%3Crect x='4' y='5' width='8' height='7' fill='%23f0cf85'/%3E%3Crect x='6' y='3' width='6' height='2' fill='%23f0cf85'/%3E%3Crect x='9' y='5' width='3' height='4' fill='%23101320'/%3E%3Crect x='11' y='11' width='2' height='2' fill='%23d59ad6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff6e4'/%3E%3Ccircle cx='7.5' cy='8' r='5.4' fill='%23f2c56f'/%3E%3Ccircle cx='10.5' cy='5.6' r='4.4' fill='%23fff6e4'/%3E%3Crect x='11' y='10' width='2' height='2' fill='%23e8a7c4'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Galmuri11";src:url("fonts/Galmuri11.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Galmuri11";src:url("fonts/Galmuri11-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Galmuri9";src:url("fonts/Galmuri9.woff2") format("woff2");font-display:swap}
 
 :root{
-  --ink:#241e2c; --ink2:#3b3346; --line:#171320;
-  --paper:#fff6e3; --paper2:#f4e2c2;
-  --gold:#d9ac56; --gold-l:#f0cf85; --gold-d:#a97f2f;
+  --ink:#5a4436; --ink2:#6b5140; --line:#8a6440;
+  --paper:#fffaf0; --paper2:#f6e7cf;
+  --gold:#e8bd80; --gold-l:#f8dcae; --gold-d:#b58a52;
   --night:#101320; --night2:#1a1f31;
-  --green:#79c08a; --amber:#e8b75e; --slate:#9aa3b8;
+  --green:#8ecf94; --amber:#e8b75e; --slate:#b5a894;
 }
 *{box-sizing:border-box}
 figure{margin:0}
-html{-webkit-text-size-adjust:100%; background:#0d0f19}
+html{-webkit-text-size-adjust:100%; background:#f7e3c8}
 body{
   margin:0; min-height:100vh; color:var(--ink);
   font-family:"Galmuri11","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size:13px; line-height:1.4; letter-spacing:-.1px;
   background:
-    radial-gradient(1100px 560px at 50% -12%, #2b3350 0%, #1a2033 48%, #0d0f19 100%) fixed;
+    radial-gradient(1200px 640px at 50% -8%, #fffaf0 0%, #fbe9cf 52%, #f4dcbb 100%) fixed;
   overflow-x:hidden;
 }
 body::before{
-  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.32;
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
   background-image:
-    radial-gradient(1.5px 1.5px at 18px 24px,#fff 50%,transparent 51%),
-    radial-gradient(1.5px 1.5px at 128px 96px,#fff 50%,transparent 51%),
-    radial-gradient(1px 1px at 66px 158px,#fff 50%,transparent 51%),
-    radial-gradient(1.5px 1.5px at 206px 44px,#fff 50%,transparent 51%),
-    radial-gradient(1px 1px at 168px 206px,#fff 50%,transparent 51%),
-    radial-gradient(1px 1px at 92px 62px,#fff 50%,transparent 51%);
-  background-size:240px 240px;
-  animation:twinkle 5.5s steps(2,end) infinite;
+    radial-gradient(2px 2px at 22px 26px,#efd6b4 50%,transparent 51%),
+    radial-gradient(2px 2px at 78px 74px,#f4e0c4 50%,transparent 51%);
+  background-size:96px 96px;
 }
-@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:.12}}
 
 .wrap{position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:16px 14px calc(30px + env(safe-area-inset-bottom))}
-.top{display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--paper); margin-bottom:12px}
+.top{display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--ink); margin-bottom:12px}
 .brand{display:flex; align-items:center; gap:10px; min-width:0}
 #logo{width:46px; height:46px; image-rendering:pixelated; flex:none; filter:drop-shadow(0 2px 0 #0007)}
-.brand h1{margin:0; font-size:21px; line-height:1.1; letter-spacing:-.4px; text-shadow:2px 2px 0 #05060a}
-.brand p{margin:3px 0 0; font-family:"Galmuri9"; font-size:9.5px; color:#a9a4bc; letter-spacing:.4px}
+.brand h1{margin:0; font-size:21px; line-height:1.1; letter-spacing:-.4px; color:#4a3423; text-shadow:2px 2px 0 #ffffffcc}
+.brand p{margin:3px 0 0; font-family:"Galmuri9"; font-size:9.5px; color:#a2825f; letter-spacing:.4px}
 .clock{
-  flex:none; text-align:right; font-family:"Galmuri9"; font-size:9.5px; color:#b7b2c6;
-  background:#0c0e17; border:2px solid #000; padding:5px 8px; line-height:1.5;
-  box-shadow:inset 0 0 0 2px #20263a, 3px 3px 0 #00000066;
+  flex:none; text-align:right; font-family:"Galmuri9"; font-size:9.5px; color:#9a7d5f;
+  background:#fffaf0; border:2px solid var(--line); padding:5px 8px; line-height:1.5;
+  box-shadow:inset 0 0 0 2px #ffffff, 3px 3px 0 #d3ab7c66;
 }
-.clock b{display:block; font-family:"Galmuri11"; font-size:17px; color:var(--gold-l); letter-spacing:1.5px}
+.clock b{display:block; font-family:"Galmuri11"; font-size:17px; color:#b57a3e; letter-spacing:1.5px}
 
 .tabs{display:flex; gap:6px; overflow-x:auto; padding:0 0 10px; scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{
-  appearance:none; flex:none; font:inherit; font-size:11.5px; line-height:1; color:#e9e3f2;
-  background:#2b3248; border:2px solid #0a0b12; padding:9px 10px 8px; cursor:pointer;
-  box-shadow:inset -2px -2px 0 #1b2032, inset 2px 2px 0 #3d475f, 3px 3px 0 #0006;
+  appearance:none; flex:none; font:inherit; font-size:11.5px; line-height:1; color:#6b5140;
+  background:#fff8ec; border:2px solid var(--line); padding:9px 10px 8px; cursor:pointer;
+  box-shadow:inset -2px -2px 0 #f0dcc0, inset 2px 2px 0 #ffffff, 3px 3px 0 #d3ab7c55;
   display:flex; align-items:center; gap:5px; transition:background .1s;
 }
-.tab .n{font-family:"Galmuri9"; font-size:9px; background:#00000038; padding:1px 3px; color:#cfc9dd}
-.tab[aria-pressed="true"]{background:var(--gold); color:#2a2011; box-shadow:inset -2px -2px 0 #a97f2f, inset 2px 2px 0 #f6dc9c, 3px 3px 0 #0006}
+.tab .n{font-family:"Galmuri9"; font-size:9px; background:#f2e0c6; padding:1px 3px; color:#8a6a4a}
+.tab[aria-pressed="true"]{background:var(--gold); color:#4a3421; box-shadow:inset -2px -2px 0 #c99a5f, inset 2px 2px 0 #ffe6c0, 3px 3px 0 #d3ab7c55}
 .tab[aria-pressed="true"] .n{background:#00000022; color:#4a3818}
-.tab:active{transform:translate(1px,1px); box-shadow:inset -2px -2px 0 #1b2032, inset 2px 2px 0 #3d475f, 1px 1px 0 #0006}
+.tab:active{transform:translate(1px,1px); box-shadow:inset -2px -2px 0 #f0dcc0, inset 2px 2px 0 #ffffff, 1px 1px 0 #d3ab7c55}
 
-.subbar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 2px 9px; font-family:"Galmuri9"; font-size:9.5px; color:#918ca6; flex-wrap:wrap}
+.subbar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 2px 9px; font-family:"Galmuri9"; font-size:9.5px; color:#9a7d5f; flex-wrap:wrap}
 .subbar .live{display:inline-flex; align-items:center; gap:5px}
 .subbar .modes{margin-left:auto}
 .subbar .hint{white-space:nowrap}
-.modes{display:inline-flex; border:2px solid #0a0b12; box-shadow:2px 2px 0 #00000066}
+.modes{display:inline-flex; border:2px solid var(--line); box-shadow:2px 2px 0 #d3ab7c66}
 .mode-btn{appearance:none; font:inherit; font-family:"Galmuri9"; font-size:9px; line-height:1; letter-spacing:-.1px;
-  padding:6px 7px 5px; color:#cfc9dd; background:#2b3248; border:0; cursor:pointer;
-  box-shadow:inset 0 0 0 1px #3d475f; display:inline-flex; align-items:center; gap:3px}
-.mode-btn + .mode-btn{border-left:2px solid #0a0b12}
-.mode-btn[aria-pressed="true"]{background:var(--gold); color:#2a2011; box-shadow:inset 0 0 0 1px #f6dc9c}
+  padding:6px 7px 5px; color:#8a6a4a; background:#fff8ec; border:0; cursor:pointer;
+  box-shadow:inset 0 0 0 1px #f2e0c6; display:inline-flex; align-items:center; gap:3px}
+.mode-btn + .mode-btn{border-left:2px solid var(--line)}
+.mode-btn[aria-pressed="true"]{background:var(--gold); color:#4a3421; box-shadow:inset 0 0 0 1px #ffe6c0}
 .mode-btn:active{transform:translate(1px,1px)}
 .subbar .live i{width:6px; height:6px; background:var(--green); box-shadow:0 0 0 1px #000, 0 0 0 3px #79c08a30; animation:pulse 1.8s steps(2) infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -99,20 +93,19 @@ body::before{
 .office.filtered{display:block}
 .office.filtered .room{margin-bottom:12px}
 
-.room{position:relative; min-width:0; background:var(--paper); border:3px solid var(--line); box-shadow:6px 6px 0 #05060a80; animation:roomIn .3s ease both}
+.room{position:relative; min-width:0; background:#fffaf0; border:3px solid #9a7048; border-radius:12px; overflow:hidden; box-shadow:5px 6px 0 #d3ab7c66; animation:roomIn .3s ease both}
 .room[hidden]{display:none}
 @keyframes roomIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
-.room-head{display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--accent,#e5c37a); border-bottom:3px solid var(--line); padding:6px 9px; min-height:37px}
+.room-head{display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--accent,#e5c37a); border-bottom:3px solid #9a7048; padding:6px 9px; min-height:37px}
 .room-head h2{margin:0; font-size:13.5px; display:flex; align-items:center; gap:6px; letter-spacing:-.3px; white-space:nowrap}
 .room-head .ico{font-size:15px; line-height:1}
-.room-tag{font-family:"Galmuri9"; font-size:9px; background:#ffffff9c; border:1.5px solid #00000045; padding:2px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.room-tag{font-family:"Galmuri9"; font-size:9px; background:#fffbefcc; border:1.5px solid #00000022; padding:2px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .floor{position:relative; padding:14px 9px 16px;
-  background-color:#f5e7cd;
+  background-color:#eccda6;
   background-image:
-    linear-gradient(45deg,#eedcbd 25%,transparent 25%,transparent 75%,#eedcbd 75%),
-    linear-gradient(45deg,#eedcbd 25%,transparent 25%,transparent 75%,#eedcbd 75%);
-  background-size:16px 16px; background-position:0 0,8px 8px;
-  box-shadow:inset 0 10px 0 -7px #00000014;
+    repeating-linear-gradient(90deg, #f1d6b3 0 34px, #e7c69f 34px 37px),
+    repeating-linear-gradient(0deg, #0000000a 0 1px, transparent 1px 28px);
+  box-shadow:inset 0 12px 0 -9px #ffffff88, inset 0 -10px 0 -8px #b98a5c22;
 }
 .floor.has-decor{display:flex; align-items:stretch; justify-content:center; gap:14px; padding:14px 8px 16px}
 .floor.has-decor .staff-grid{margin:0}
@@ -128,6 +121,13 @@ body::before{
 #room-ceo .stage{--s:2.7; min-height:216px}
 #room-chief .stage{--s:2.9; min-height:208px}
 #room-mkt .stage{min-height:266px}
+.stage::before{content:""; position:absolute; left:5%; right:5%; bottom:7%; height:46%; z-index:0;
+  border-radius:18px; background:var(--rug,#f6dcd2); opacity:.85; box-shadow:inset 0 0 0 3px #ffffff88}
+#room-ceo .stage::before{--rug:#f7e0bf}
+#room-chief .stage::before{--rug:#d8ecdc}
+#room-mkt .stage::before{--rug:#fbdbd0}
+#room-con .stage::before{--rug:#e2d7f2}
+#room-make .stage::before{--rug:#f8e6bd}
 #room-con .stage, #room-make .stage{--s:1.85; min-height:320px}
 
 .desk{position:absolute; transform:translateX(-50%); image-rendering:pixelated; pointer-events:none; z-index:1;
@@ -177,7 +177,7 @@ body::before{
   box-shadow:0 0 0 1px #00000040; animation:pulse 1.4s steps(2) infinite}
 
 .foot{margin-top:16px; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px;
-  font-family:"Galmuri9"; font-size:9.5px; color:#9c97ae; padding:10px 2px 0}
+  font-family:"Galmuri9"; font-size:9.5px; color:#9a7d5f; padding:10px 2px 0}
 .foot .k{display:inline-flex; align-items:center; gap:5px}
 .foot .k i{width:6px; height:6px; background:var(--green); border:1px solid #000}
 .foot .k.f i{background:var(--amber)}
@@ -186,17 +186,17 @@ body::before{
 
 /* 모달 */
 .modal{position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:16px;
-  background:#08070dcc; animation:fade .16s ease}
+  background:#6b4a3088; animation:fade .16s ease}
 .modal[hidden]{display:none}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .sheet{width:min(520px,100%); max-height:min(86vh,780px); overflow:auto; overscroll-behavior:contain;
-  background:var(--paper); border:3px solid var(--line); box-shadow:9px 9px 0 #000000a6; position:relative;
-  animation:pop .16s steps(3)}
+  background:#fffaf0; border:3px solid #9a7048; border-radius:12px; overflow:hidden;
+  box-shadow:8px 9px 0 #c9a47680; position:relative; animation:pop .16s steps(3)}
 @keyframes pop{from{transform:translateY(8px)}to{transform:none}}
 .sheet-top{display:flex; gap:12px; align-items:flex-start; padding:14px 14px 12px;
-  background:var(--accent,#e5c37a); border-bottom:3px solid var(--line); position:relative}
+  background:var(--accent,#e5c37a); border-bottom:3px solid #9a7048; position:relative}
 .sheet-avatar{width:68px; height:52px; image-rendering:pixelated; flex:none; margin-top:2px;
-  background:#ffffff55; border:2px solid #00000035; padding:3px}
+  background:#fffbefcc; border:2px solid #00000022; border-radius:8px; padding:3px}
 .sheet-id{min-width:0; flex:1}
 .sheet-dept{font-family:"Galmuri9"; font-size:9.5px; color:#4a3d2a; display:flex; align-items:center; gap:5px; flex-wrap:wrap}
 .sheet-dept .chip{background:#ffffffb0; border:1.5px solid #00000035; padding:1px 4px}
@@ -204,22 +204,22 @@ body::before{
 .sheet-status{font-family:"Galmuri9"; font-size:10px; display:flex; align-items:center; gap:5px; color:#40372c}
 .sheet-status i{width:7px; height:7px; background:var(--green); border:1px solid #000}
 .x{position:absolute; top:8px; right:8px; width:30px; height:30px; font:inherit; font-size:16px; line-height:1;
-  background:#fffdf5; border:2px solid var(--line); box-shadow:2px 2px 0 #00000055; cursor:pointer; color:var(--ink)}
+  background:#fffdf5; border:2px solid var(--line); border-radius:8px; box-shadow:2px 2px 0 #00000033; cursor:pointer; color:var(--ink)}
 .x:active{transform:translate(1px,1px); box-shadow:none}
 .sheet-body{padding:12px 14px 14px}
 .sec{margin:0 0 13px}
 .sec h4{margin:0 0 5px; font-size:11px; letter-spacing:.2px; display:flex; align-items:center; gap:5px}
 .sec h4::before{content:""; width:8px; height:8px; background:var(--gold); border:1.5px solid var(--line)}
 .sec ul{margin:0; padding:0; list-style:none; display:grid; gap:3px}
-.sec ul li{position:relative; padding-left:11px; font-size:12px; color:#3c3345; word-break:keep-all}
+.sec ul li{position:relative; padding-left:11px; font-size:12px; color:#5a4436; word-break:keep-all}
 .sec ul li::before{content:""; position:absolute; left:2px; top:6px; width:4px; height:4px; background:#8a7f9c}
 .sec ol{margin:0; padding:0; list-style:none; counter-reset:r; display:grid; gap:4px}
-.sec ol li{counter-increment:r; position:relative; padding-left:20px; font-size:12px; color:#3c3345; word-break:keep-all}
+.sec ol li{counter-increment:r; position:relative; padding-left:20px; font-size:12px; color:#5a4436; word-break:keep-all}
 .sec ol li::before{content:counter(r); position:absolute; left:0; top:1px; width:14px; height:14px; font-family:"Galmuri9";
   font-size:8.5px; line-height:13px; text-align:center; background:var(--ink2); color:#fff6e3; border:1px solid var(--line)}
-.call{background:#efe0c4; border:2px solid #00000022; padding:8px 9px 9px; margin-bottom:0}
+.call{background:#f6e7cf; border:2px solid #00000012; border-radius:8px; padding:8px 9px 9px; margin-bottom:0}
 .call .code{display:flex; gap:7px; align-items:stretch}
-.call .code p{margin:0; flex:1; background:#241f2e; color:#f6efdd; border:2px solid #0c0a12; padding:8px 9px;
+.call .code p{margin:0; flex:1; background:#5a4436; color:#fff6e4; border:2px solid #8a6440; border-radius:8px; padding:8px 9px;
   font-size:11.5px; line-height:1.5; word-break:keep-all; white-space:pre-wrap}
 .copy{flex:none; font:inherit; font-size:10px; padding:0 9px; background:var(--gold); border:2px solid var(--line);
   box-shadow:2px 2px 0 #00000066; cursor:pointer; color:#2a2011; min-width:48px}
@@ -228,7 +228,7 @@ body::before{
 .sheet-foot{font-family:"Galmuri9"; font-size:8.5px; color:#8a7f6d; padding:0 14px 12px; display:flex; justify-content:space-between; gap:8px}
 
 .toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%,12px);
-  background:#241f2e; color:#fff6e3; border:2px solid #000; box-shadow:4px 4px 0 #00000066; padding:7px 12px;
+  background:#5a4436; color:#fff6e4; border:2px solid #8a6440; border-radius:10px; box-shadow:3px 4px 0 #d3ab7c80; padding:7px 12px;
   font-family:"Galmuri9"; font-size:11px; opacity:0; pointer-events:none; transition:opacity .15s, transform .15s; z-index:200}
 .toast.on{opacity:1; transform:translate(-50%,0)}
 
@@ -296,14 +296,14 @@ body::before{
   </header>
 
   <nav class="tabs" id="tabs" aria-label="부서 필터">
-    <button class="tab" data-filter="all" aria-pressed="true">🏢 전체 <span class="n">21</span></button>
+    <button class="tab" data-filter="all" aria-pressed="true">🏢 전체 <span class="n">22</span></button>
     <button class="tab" data-filter="mkt" aria-pressed="false">📣 마케팅팀 <span class="n">4</span></button>
     <button class="tab" data-filter="con" aria-pressed="false">🔮 상담실 <span class="n">7</span></button>
     <button class="tab" data-filter="make" aria-pressed="false">🏷️ 작명·제작실 <span class="n">8</span></button>
   </nav>
 
   <div class="subbar">
-    <span class="live"><i></i><span id="filterNote">전체 오피스 · 21명 출근</span></span>
+    <span class="live"><i></i><span id="filterNote">전체 오피스 · 22명 출근</span></span>
     <div class="modes" role="group" aria-label="직원 움직임 모드">
       <button class="mode-btn" type="button" data-mode="walk" aria-pressed="true">🚶 걸어다니기</button>
       <button class="mode-btn" type="button" data-mode="seat" aria-pressed="false">💺 자리 착석</button>
@@ -329,7 +329,7 @@ body::before{
     <section class="room" id="room-chief" data-dept="chief" style="--accent:#a9cfb0">
       <div class="room-head">
         <h2><span class="ico">🟢</span> 총괄실</h2>
-        <span class="room-tag">피클 비서</span>
+        <span class="room-tag">비서 · 에러헌터</span>
       </div>
       <div class="floor floor-chief">
         <div class="chief-side">
@@ -484,6 +484,12 @@ body::before{
       rules:["발행·결제·전화는 쥔님 확인 후에만","협찬 메일은 광고로 치우지 말고 따로 보고","막히면 오래 붙잡지 않고 바로 알리기"],
       callLabel:"루나에게 이렇게 말하세요", call:"루나, 8차 블로거 메일 발송 상태랑 온 회신 정리해줘." },
 
+    { id:"hunter", name:"에러헌터", tag:"QA", dept:"chief", kind:"claude", status:"work",
+      s:{hair:"short", hairColor:"#6b4a2f", skin:"#ffe3cb", outfit:"#ffd39a", accent:"#f6a95e", chair:"#d8b9c9", item:"laptop"},
+      duties:["자사몰·블로그·릴스 초안의 깨진 링크·옛 주소(/store/, /shop/) 사냥","오탈자·가격 오류(19,800↔34,900) 잡기","과장·법적 위험 표현 표시"],
+      rules:["발행 전 링크·가격·날짜 숫자부터 대조","근거 없는 수치·과장 표현은 즉시 반려","모바일·PC 화면 깨짐까지 직접 확인"],
+      callLabel:"클로드 호출 예시", call:"에러헌터, 이 글이랑 링크에 틀린 가격이나 금칙어 없는지 싹 잡아줘." },
+
     { id:"reels", name:"릴스·인스타 담당", tag:"릴스", dept:"mkt", kind:"claude", status:"work",
       s:{hair:"bob", hairColor:"#3a2a2a", skin:"#f6d2b2", outfit:"#e2795f", accent:"#ffd166", chair:"#bd8f83", item:"laptop", accessory:"headphones", streak:"#f19ab0"},
       duties:["릴스 대본·자막·캡션","첫 3초 훅 3안","카드뉴스 6장 기획","스레드 짧은 글"],
@@ -628,8 +634,10 @@ body::before{
   };
   var WANDER = ["잠깐 산책~", "커피 한 잔~", "확인하러 갈까", "음~ 좋아", "여기 앉을까"];
 
-  /* ---------------- 픽셀 그리기 도구 ---------------- */
-  var INK = "#241e2c";
+  /* ---------------- 말랑 도트 그리기 도구 ---------------- */
+  var INK = "#5a4436";
+  var SKIN = "#ffe3cb";
+
   function shade(hex, amt) {
     var n = parseInt(hex.slice(1), 16);
     var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
@@ -644,429 +652,290 @@ body::before{
     }
     for (i = 0; i < rects.length; i++) { q = rects[i]; g.fillStyle = q[4]; g.fillRect(q[0], q[1], q[2], q[3]); }
   }
-
-  function drawHairBack(g, s, hy) {
-    var hair = s.hairColor;
-    // 뒤로 흐르는 머리
-    if (s.hair === "long" || s.hair === "hanbok") {
-      paint(g, [
-        [8, 8 + hy, 4, 17, hair],
-        [22, 8 + hy, 4, 17, hair],
-        [9, 12 + hy, 1, 10, shade(hair, 18)],
-        [24, 12 + hy, 1, 10, shade(hair, 18)]
-      ], INK);
+  function ell(g, cx, cy, rx, ry, color, outline) {
+    var w, y;
+    if (outline) {
+      g.fillStyle = outline;
+      for (y = -ry - 1; y <= ry + 1; y++) {
+        w = Math.round((rx + 1) * Math.sqrt(Math.max(0, 1 - (y * y) / ((ry + 1) * (ry + 1)))));
+        if (w > 0) g.fillRect(cx - w, cy + y, w * 2 + 1, 1);
+      }
     }
-    if (s.hair === "pony") {
-      paint(g, [[23, 8 + hy, 5, 3, hair], [26, 11 + hy, 2, 10, hair], [27, 16 + hy, 1, 4, shade(hair, 18)]], INK);
+    g.fillStyle = color;
+    for (y = -ry; y <= ry; y++) {
+      w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (y * y) / (ry * ry))));
+      if (w > 0) g.fillRect(cx - w, cy + y, w * 2 + 1, 1);
     }
-
   }
 
-  function drawHeadBlock(g, s, hy, blink) {
-    var sy = s.skin, hair = s.hairColor;
-    // 머리
-    paint(g, [
-      [11, 4 + hy, 13, 13, sy],
-      [10, 8 + hy, 1, 4, sy],
-      [24, 8 + hy, 1, 4, sy],
-      [12, 3 + hy, 10, 1, sy]
-    ], INK);
+  /* 캐릭터별 귀·옷·소품 */
+  var LOOKS = {
+    ceo:      { ears:"bunny", outfit:"#c9b6e4", hair:"#463040", ribbon:"#ffc2d2", moon:true },
+    luna:     { ears:"leaf" },
+    hunter:   { ears:"fox",   outfit:"#ffd39a", hair:"#6b4a2f", glasses:true, magnifier:true },
+    reels:    { ears:"cat",   outfit:"#ffb3a7", hair:"#463433", headphones:"#ffe08a", ribbon:"#ffe08a" },
+    blog:     { ears:"bear",  outfit:"#a9d8b4", hair:"#5c4331", glasses:true },
+    youtube:  { ears:"fox",   outfit:"#a8c8ee", hair:"#3f3a4a" },
+    aside:    { ears:"otter", outfit:"#a4d8cb", hair:"#8a6fa0", glasses:true },
+    call:     { ears:"cat",   outfit:"#c2ade0", hair:"#463244", headset:"#ffe08a" },
+    precise:  { ears:"bunny", outfit:"#adc0e4", hair:"#3d3648", glasses:true },
+    match:    { ears:"fox",   outfit:"#ffbcc9", hair:"#5a3a3a", ribbon:"#fff0a8" },
+    zw_call:  { ears:"cat",   outfit:"#a9bce8", hair:"#39415c", headset:"#ffe08a" },
+    zw_precise:{ ears:"bear", outfit:"#c6b2e6", hair:"#4a3a5e", glasses:true },
+    tarot:    { ears:"cat",   outfit:"#f0a0a2", hair:"#3f2f3c", ribbon:"#ffe0a0" },
+    face:     { ears:"bunny", outfit:"#a9cdb4", hair:"#3f3a42" },
+    rename:   { ears:"bear",  outfit:"#9fd6cf", hair:"#5a4433" },
+    baby:     { ears:"chick", outfit:"#ffc2d4", hair:"#8a5a3f", ribbon:"#fff2b8" },
+    brand:    { ears:"bear",  outfit:"#f0cf8a", hair:"#4a3b33" },
+    taekil:   { ears:"bunny", outfit:"#bfd49a", hair:"#5b4c33" },
+    fungsui:  { ears:"otter", outfit:"#d9bfa2", hair:"#5c4a3a" },
+    shorts:   { ears:"fox",   outfit:"#ffc08a", hair:"#4a3b3b" },
+    cardnews: { ears:"cat",   outfit:"#b9c0f0", hair:"#4a3f5c", ribbon:"#ffd6eb" },
+    ebook:    { ears:"bear",  outfit:"#c3bcc6", hair:"#433a44", glasses:true }
+  };
 
-    // 헤어스타일
-    if (s.hair === "cap") {
-      var cap = s.capColor || "#e0b05a";
-      paint(g, [
-        [10, 1 + hy, 15, 5, cap],
-        [9, 6 + hy, 17, 2, shade(cap, -26)],
-        [10, 1 + hy, 15, 1, shade(cap, 26)],
-        [10, 8 + hy, 2, 4, hair],
-        [23, 8 + hy, 2, 4, hair]
-      ], INK);
-    } else if (s.hair === "bun") {
-      paint(g, [
-        [13, -1 + hy, 7, 5, hair],
-        [14, 3 + hy, 5, 1, s.accent],
-        [10, 2 + hy, 15, 4, hair],
-        [10, 6 + hy, 3, 3, hair],
-        [21, 6 + hy, 3, 3, hair],
-        [11, 3 + hy, 4, 1, shade(hair, 22)]
-      ], INK);
-    } else if (s.hair === "bob") {
-      paint(g, [
-        [10, 2 + hy, 15, 4, hair],
-        [9, 5 + hy, 3, 10, hair],
-        [23, 5 + hy, 3, 10, hair],
-        [11, 6 + hy, 3, 3, hair],
-        [20, 6 + hy, 3, 3, hair],
-        [12, 3 + hy, 4, 1, shade(hair, 22)],
-        [19, 3 + hy, 4, 1, shade(hair, 22)]
-      ], INK);
-      if (s.streak) { paint(g, [[12, 3 + hy, 2, 3, s.streak], [20, 3 + hy, 2, 2, s.streak]], INK); }
-    } else if (s.hair === "short") {
-      paint(g, [
-        [10, 2 + hy, 15, 4, hair],
-        [10, 6 + hy, 3, 3, hair],
-        [21, 6 + hy, 3, 3, hair],
-        [10, 7 + hy, 1, 6, hair],
-        [24, 7 + hy, 1, 6, hair],
-        [12, 3 + hy, 4, 1, shade(hair, 22)]
-      ], INK);
-    } else if (s.hair === "pony") {
-      paint(g, [
-        [10, 2 + hy, 15, 4, hair],
-        [10, 6 + hy, 3, 3, hair],
-        [21, 6 + hy, 3, 3, hair],
-        [10, 7 + hy, 1, 5, hair],
-        [12, 3 + hy, 4, 1, shade(hair, 20)]
-      ], INK);
-    } else if (s.hair === "hanbok") {
-      paint(g, [
-        [10, 2 + hy, 15, 4, hair],
-        [10, 6 + hy, 3, 5, hair],
-        [21, 6 + hy, 3, 5, hair],
-        [13, 14 + hy, 9, 4, hair],
-        [21, 14 + hy, 2, 1, s.accent],
-        [12, 3 + hy, 4, 1, shade(hair, 20)]
-      ], INK);
-    } else if (s.hair === "wavy") {
-      paint(g, [
-        [10, 2 + hy, 15, 4, hair],
-        [9, 5 + hy, 3, 4, hair],
-        [8, 8 + hy, 2, 4, hair],
-        [22, 5 + hy, 3, 4, hair],
-        [24, 8 + hy, 2, 4, hair],
-        [11, 6 + hy, 2, 2, shade(hair, -20)]
-      ], INK);
-    } else {
-      paint(g, [
-        [10, 2 + hy, 15, 4, hair],
-        [10, 6 + hy, 4, 4, hair],
-        [21, 6 + hy, 4, 4, hair],
-        [11, 3 + hy, 4, 1, shade(hair, 24)],
-        [20, 3 + hy, 3, 1, shade(hair, 22)],
-        [10, 8 + hy, 1, 8, hair],
-        [24, 8 + hy, 1, 8, hair]
-      ], INK);
+  function drawEars(g, kind, fur, inner) {
+    if (kind === "cat") {
+      paint(g, [[8, 2, 5, 6, fur], [10, 4, 2, 3, inner], [21, 2, 5, 6, fur], [22, 4, 2, 3, inner]], INK);
+    } else if (kind === "bunny") {
+      ell(g, 11, 6, 2, 6, fur, INK);
+      ell(g, 23, 6, 2, 6, fur, INK);
+      ell(g, 11, 6, 1, 4, inner);
+      ell(g, 23, 6, 1, 4, inner);
+    } else if (kind === "bear") {
+      ell(g, 10, 8, 3, 3, fur, INK);
+      ell(g, 24, 8, 3, 3, fur, INK);
+      ell(g, 10, 8, 1, 1, inner);
+      ell(g, 24, 8, 1, 1, inner);
+    } else if (kind === "fox") {
+      paint(g, [[8, 1, 6, 8, fur], [22, 1, 6, 8, fur], [10, 5, 2, 3, inner], [24, 5, 2, 3, inner]], INK);
+    } else if (kind === "chick") {
+      paint(g, [[16, 1, 3, 3, fur], [13, 3, 2, 2, fur], [20, 3, 2, 2, fur]], INK);
+    } else if (kind === "otter") {
+      ell(g, 10, 8, 2, 2, fur, INK);
+      ell(g, 24, 8, 2, 2, fur, INK);
     }
-
-    // 얼굴
-    var ey = 10 + hy;
-    if (blink) {
-      g.fillStyle = "#2b2433"; g.fillRect(13, ey + 1, 2, 1); g.fillRect(20, ey + 1, 2, 1);
-    } else {
-      g.fillStyle = "#2b2433"; g.fillRect(13, ey, 2, 2); g.fillRect(20, ey, 2, 2);
-      g.fillStyle = "#ffffff"; g.fillRect(13, ey, 1, 1); g.fillRect(20, ey, 1, 1);
-    }
-    g.fillStyle = "#eaa7a0"; g.fillRect(11, ey + 3, 2, 1); g.fillRect(21, ey + 3, 2, 1);
-    g.fillStyle = "#9a5f57"; g.fillRect(16, ey + 4, 2, 1);
-
-    // 안경
-    if (s.accessory === "glasses") {
-      g.fillStyle = "#2c2633";
-      g.fillRect(12, ey - 1, 4, 1); g.fillRect(12, ey - 1, 1, 4); g.fillRect(15, ey - 1, 1, 4);
-      g.fillRect(19, ey - 1, 4, 1); g.fillRect(19, ey - 1, 1, 4); g.fillRect(22, ey - 1, 1, 4);
-      g.fillRect(16, ey, 3, 1);
-    }
-    // 헤드셋
-    if (s.accessory === "headset") {
-      g.fillStyle = "#2c2633";
-      g.fillRect(10, 2 + hy, 15, 1);
-      g.fillRect(8, 8 + hy, 2, 6);
-      g.fillRect(8, 13 + hy, 6, 1);
-      g.fillStyle = s.accent; g.fillRect(12, 13 + hy, 1, 1);
-    }
-    // 헤드폰
-    if (s.accessory === "headphones") {
-      g.fillStyle = "#2c2633";
-      g.fillRect(10, 1 + hy, 15, 1);
-      g.fillRect(7, 7 + hy, 3, 8);
-      g.fillRect(24, 7 + hy, 3, 8);
-      g.fillStyle = s.accent; g.fillRect(8, 9 + hy, 1, 3); g.fillRect(25, 9 + hy, 1, 3);
-    }
-
   }
 
-  function drawPerson(g, st, t, opts) {
-    opts = opts || {};
-    var avatar = !!opts.avatar;
+  /* 말랑 2등신 캐릭터 — opt: {walking, phase, seated, avatar} */
+  function drawChibi(g, st, t, opt) {
+    opt = opt || {};
+    var look = LOOKS[st.id] || {};
     var s = st.s;
-    var tphase = Math.floor(t / 0.28) % 2;
-    var bob = (Math.floor(t / 1.0) + st.name.length) % 2;
-    var hy = bob ? 0 : 1;
-    var blink = (Math.floor(t / 0.12) + st.id.length * 7) % 46 === 0;
-    var sy = s.skin, hair = s.hairColor;
+    var walking = !!opt.walking, seated = !!opt.seated, avatar = !!opt.avatar;
+    var phase = opt.phase || 0;
+    var step = walking ? (Math.floor(phase) % 2) : 0;
+    var bob = walking ? step : ((Math.floor(t / 1.15 + (st.id.length % 5)) % 2) ? 0 : 1);
+    var blink = (Math.floor(t / 0.12) + st.id.length * 3) % 44 === 0;
+    var hy = avatar ? 0 : bob;
+    var hairC = look.hair || s.hairColor || "#4a362a";
+    var outfit = look.outfit || s.outfit || "#e8c9a0";
+    var inner = "#ffc2cf";
 
-    // 의자
-    paint(g, [
-      [7, 2 + hy, 20, 19, s.chair],
-      [8, 1 + hy, 18, 2, shade(s.chair, 22)],
-      [6, 6 + hy, 2, 13, shade(s.chair, -16)],
-      [26, 6 + hy, 2, 13, shade(s.chair, -16)]
-    ], INK);
+    g.clearRect(0, 0, 34, 40);
 
-    // 뒤로 흐르는 머리
-    drawHairBack(g, s, hy);
+    if (seated) ell(g, 17, 27, 10, 11, s.chair || "#cbb8d8", INK);
+    else if (!avatar) { g.fillStyle = "#00000012"; g.fillRect(10, 37, 15, 2); }
+
+    if (!seated && !avatar) {
+      var l = walking ? step : 0;
+      paint(g, [
+        [13 + l, 32, 3, 4, shade(outfit, -34)],
+        [19 - l, 32, 3, 4, shade(outfit, -34)],
+        [11 + l, 35, 6, 3, "#7b5c48"],
+        [18 - l, 35, 6, 3, "#7b5c48"]
+      ], INK);
+    }
 
     // 몸통
-    paint(g, [
-      [9, 17 + hy, 16, 14, s.outfit],
-      [9, 17 + hy, 16, 2, shade(s.outfit, 16)],
-      [14, 17 + hy, 6, 2, shade(s.outfit, -14)]
-    ], INK);
-
-    // 사원증
-    g.fillStyle = "#fffdf5"; g.fillRect(21, 21 + hy, 3, 4);
-    g.fillStyle = s.accent; g.fillRect(21, 20 + hy, 3, 1);
-    // 핀
-    if (s.pin === "gold") { g.fillStyle = s.accent; g.fillRect(12, 21 + hy, 2, 2); }
-    if (s.pin === "heart") { g.fillStyle = "#ffe0e8"; g.fillRect(11, 20 + hy, 3, 2); g.fillRect(12, 19 + hy, 1, 1); }
-    if (s.pin === "moon") { g.fillStyle = s.accent; g.fillRect(11, 20 + hy, 3, 3); g.fillStyle = s.outfit; g.fillRect(12, 20 + hy, 2, 2); }
+    ell(g, 17, 27 + hy, 7, 6, outfit, INK);
+    g.fillStyle = shade(outfit, 30); g.fillRect(15, 22 + hy, 5, 2);
+    g.fillStyle = shade(outfit, -18); g.fillRect(16, 26 + hy, 3, 1);
 
     // 팔
-    paint(g, [
-      [6, 20 + hy, 3, 9, s.outfit],
-      [25, 20 + hy, 3, 9, s.outfit],
-      [6, 28 + hy + tphase, 3, 2, sy],
-      [25, 28 + hy + (1 - tphase), 3, 2, sy]
-    ], INK);
-
-    // 목
-    g.fillStyle = shade(sy, -16); g.fillRect(15, 15 + hy, 4, 3);
-
-    drawHeadBlock(g, s, hy, blink);
-
-    if (avatar) return;
-
-    // 책상
-    paint(g, [
-      [0, 30, 34, 5, "#d9a96f"],
-      [0, 30, 34, 1, "#f2c992"],
-      [0, 34, 34, 1, "#a97a48"],
-      [0, 35, 34, 5, "#c08c55"],
-      [0, 35, 34, 1, "#8f6438"]
-    ], INK);
-    g.fillStyle = "#b17c48"; g.fillRect(3, 36, 28, 3);
-    g.fillStyle = "#8f6438"; g.fillRect(3, 36, 28, 1);
-    g.fillStyle = "#e9c99a"; g.fillRect(15, 37, 4, 1);
-
-    // 책상 위 소품
-    var item = s.item || "laptop";
-    var glow = s.accent;
-    if (item === "laptop" || item === "tablet") {
-      g.fillStyle = "#3a3346"; g.fillRect(2, 28, 9, 2);
-      paint(g, [[3, 23, 7, 6, "#2b2735"], [4, 24, 5, 4, glow]], INK);
-      g.fillStyle = shade(glow, 40); g.fillRect(4, 24, 5, 1);
-      if (item === "tablet") { g.fillStyle = "#f6e7c8"; g.fillRect(5, 26, 3, 2); }
-    } else if (item === "cards") {
-      paint(g, [[2, 25, 3, 5, "#fffdf5"], [4, 24, 3, 5, "#f3e2c2"], [6, 25, 3, 5, "#fffdf5"]], INK);
-      g.fillStyle = "#a5504f"; g.fillRect(4, 26, 1, 1); g.fillRect(6, 27, 1, 1);
-    } else if (item === "star") {
-      paint(g, [[5, 23, 1, 7, "#e3bd6b"], [3, 25, 5, 1, "#e3bd6b"], [4, 24, 3, 3, "#ffe6a8"]], INK);
-    } else if (item === "mirror") {
-      paint(g, [[3, 24, 5, 5, "#d9c39a"], [4, 25, 3, 3, "#bfe0e6"], [5, 29, 1, 1, "#8a6a52"]], INK);
-    } else if (item === "brush") {
-      paint(g, [[5, 23, 2, 6, "#b07a4a"], [6, 29, 1, 1, "#f3e2c2"], [5, 21, 2, 2, "#2b2433"]], INK);
-    } else if (item === "sign") {
-      paint(g, [[3, 23, 7, 4, "#e7c47c"], [6, 27, 1, 3, "#8a6a52"]], INK);
-      g.fillStyle = "#5d4a1f"; g.fillRect(4, 24, 5, 1); g.fillRect(4, 25, 3, 1);
-    } else if (item === "calendar") {
-      paint(g, [[2, 23, 7, 6, "#fffdf5"], [2, 23, 7, 1, "#d98b8b"]], INK);
-      g.fillStyle = "#8a7f9c"; g.fillRect(3, 25, 1, 1); g.fillRect(5, 25, 1, 1);
-      g.fillStyle = "#d98b8b"; g.fillRect(7, 27, 1, 1);
-    } else if (item === "compass") {
-      paint(g, [[3, 23, 6, 6, "#d9c39a"], [4, 24, 4, 4, "#fffdf5"]], INK);
-      g.fillStyle = "#c0504a"; g.fillRect(5, 25, 1, 2); g.fillStyle = "#3b4a6b"; g.fillRect(6, 24, 1, 2);
-    } else if (item === "clapper") {
-      paint(g, [[2, 23, 7, 3, "#2b2433"], [2, 26, 7, 4, "#fffdf5"]], INK);
-      g.fillStyle = "#fffdf5"; g.fillRect(3, 23, 1, 2); g.fillRect(5, 23, 1, 2); g.fillRect(7, 23, 1, 2);
-    } else if (item === "book") {
-      paint(g, [[2, 27, 7, 2, "#4f6a8a"], [2, 25, 7, 2, "#7fae8b"], [2, 23, 7, 2, "#c9a24b"]], INK);
-    } else if (item === "crystal") {
-      paint(g, [[3, 27, 2, 3, "#8a6a52"], [1, 22, 6, 4, "#f0cf85"], [2, 23, 4, 2, "#fff3c8"]], INK);
-      g.fillStyle = "#ffffff"; g.fillRect(3, 23, 1, 1);
+    var sw = walking ? step : 0;
+    ell(g, 9, 26 + hy + sw, 2, 3, outfit, INK);
+    ell(g, 25, 26 + hy - sw, 2, 3, outfit, INK);
+    ell(g, 9, 29 + hy + sw, 2, 1, SKIN);
+    ell(g, 25, 29 + hy - sw, 2, 1, SKIN);
+    if (look.magnifier) {
+      g.fillStyle = "#8fd0e8"; g.fillRect(24, 28 + hy, 3, 3);
+      g.fillStyle = INK; g.fillRect(24, 27 + hy, 3, 1); g.fillRect(23, 31 + hy, 2, 1);
     }
 
-    // 머그 · 서류
-    paint(g, [[28, 26, 4, 4, "#fff7e8"], [32, 27, 1, 2, "#fff7e8"]], INK);
-    g.fillStyle = "#8a5f4a"; g.fillRect(29, 27, 2, 1);
-    g.fillStyle = "#fffdf5"; g.fillRect(14, 28, 5, 2);
-    g.fillStyle = "#c9bda6"; g.fillRect(15, 28, 3, 1);
+    // 귀 · 머리카락 프레임 · 얼굴
+    drawEars(g, look.ears || "cat", hairC, inner);
+    ell(g, 17, 12 + hy, 10, 9, hairC, INK);
+    ell(g, 17, 14 + hy, 7, 7, SKIN);
+    g.fillStyle = hairC;
+    g.fillRect(10, 7 + hy, 14, 3);
+    g.fillRect(11, 10 + hy, 2, 2);
+    g.fillRect(15, 10 + hy, 2, 3);
+    g.fillRect(19, 10 + hy, 2, 2);
+    g.fillRect(22, 10 + hy, 2, 3);
+
+    // 눈
+    var ey = 12 + hy;
+    if (blink) {
+      g.fillStyle = "#3b2a33"; g.fillRect(12, ey + 2, 3, 1); g.fillRect(20, ey + 2, 3, 1);
+    } else {
+      g.fillStyle = "#3b2a33"; g.fillRect(12, ey, 3, 4); g.fillRect(20, ey, 3, 4);
+      g.fillStyle = "#ffffff"; g.fillRect(12, ey, 1, 1); g.fillRect(20, ey, 1, 1);
+      g.fillStyle = "#9c7fc4"; g.fillRect(14, ey + 2, 1, 1); g.fillRect(22, ey + 2, 1, 1);
+    }
+    g.fillStyle = "#ffb3c1"; g.fillRect(10, ey + 4, 2, 1); g.fillRect(22, ey + 4, 2, 1);
+    g.fillStyle = "#c4756b"; g.fillRect(16, ey + 5, 2, 1);
+
+    if (look.ribbon) {
+      paint(g, [[23, 5 + hy, 3, 2, look.ribbon], [22, 4 + hy, 1, 2, look.ribbon], [25, 7 + hy, 2, 1, look.ribbon]], INK);
+    }
+    if (look.moon) {
+      g.fillStyle = "#ffe9a8"; g.fillRect(9, 7 + hy, 3, 3);
+      g.fillStyle = hairC; g.fillRect(10, 7 + hy, 2, 2);
+      g.fillStyle = "#fff6d0"; g.fillRect(9, 7 + hy, 1, 1);
+    }
+    if (look.glasses) {
+      g.fillStyle = "#6b5342";
+      g.fillRect(11, ey - 1, 5, 1); g.fillRect(11, ey - 1, 1, 5); g.fillRect(15, ey - 1, 1, 5);
+      g.fillRect(19, ey - 1, 5, 1); g.fillRect(19, ey - 1, 1, 5); g.fillRect(23, ey - 1, 1, 5);
+      g.fillRect(16, ey + 1, 3, 1);
+    }
+    if (look.headset) {
+      g.fillStyle = "#6b5342";
+      g.fillRect(7, 4 + hy, 21, 1);
+      g.fillRect(6, 10 + hy, 2, 6);
+      g.fillRect(6, 15 + hy, 5, 1);
+      g.fillStyle = look.headset; g.fillRect(9, 15 + hy, 1, 1);
+    }
+    if (look.headphones) {
+      g.fillStyle = "#6b5342";
+      g.fillRect(7, 3 + hy, 21, 1);
+      g.fillRect(5, 9 + hy, 3, 8);
+      g.fillRect(27, 9 + hy, 3, 8);
+      g.fillStyle = look.headphones; g.fillRect(6, 11 + hy, 1, 3); g.fillRect(28, 11 + hy, 1, 3);
+    }
+
+    if (seated) {
+      paint(g, [
+        [1, 31, 32, 3, "#e2b487"], [1, 31, 32, 1, "#f4cfa6"],
+        [3, 34, 3, 6, "#c99a6f"], [28, 34, 3, 6, "#c99a6f"]
+      ], INK);
+      paint(g, [[12, 26, 10, 5, "#9c93a2"], [13, 27, 8, 3, "#bfe8d6"]], INK);
+      g.fillStyle = "#fffdf5"; g.fillRect(24, 28, 4, 3);
+    }
+  }
+
+  /* 모달 아바타 (34x26) */
+  function drawAvatar(g, st) {
+    g.clearRect(0, 0, 34, 26);
+    var look = LOOKS[st.id] || {};
+    var s = st.s;
+    var hairC = look.hair || s.hairColor || "#4a362a";
+    var outfit = look.outfit || s.outfit || "#e8c9a0";
+    var ey = 13;
+    ell(g, 17, 15, 9, 8, outfit, INK);
+    g.fillStyle = shade(outfit, 30); g.fillRect(15, 11, 5, 2);
+    drawEars(g, look.ears || "cat", hairC, "#ffc2cf");
+    ell(g, 17, 13, 10, 9, hairC, INK);
+    ell(g, 17, 15, 7, 7, SKIN);
+    g.fillStyle = hairC;
+    g.fillRect(10, 8, 14, 3);
+    g.fillRect(11, 11, 2, 2); g.fillRect(15, 11, 2, 3);
+    g.fillRect(19, 11, 2, 2); g.fillRect(22, 11, 2, 3);
+    g.fillStyle = "#3b2a33"; g.fillRect(12, ey, 3, 4); g.fillRect(20, ey, 3, 4);
+    g.fillStyle = "#ffffff"; g.fillRect(12, ey, 1, 1); g.fillRect(20, ey, 1, 1);
+    g.fillStyle = "#9c7fc4"; g.fillRect(14, ey + 2, 1, 1); g.fillRect(22, ey + 2, 1, 1);
+    g.fillStyle = "#ffb3c1"; g.fillRect(10, ey + 4, 2, 1); g.fillRect(22, ey + 4, 2, 1);
+    g.fillStyle = "#c4756b"; g.fillRect(16, ey + 5, 2, 1);
+    if (look.ribbon) paint(g, [[23, 6, 3, 2, look.ribbon], [22, 5, 1, 2, look.ribbon], [25, 8, 2, 1, look.ribbon]], INK);
+    if (look.moon) {
+      g.fillStyle = "#ffe9a8"; g.fillRect(9, 8, 3, 3);
+      g.fillStyle = hairC; g.fillRect(10, 8, 2, 2);
+    }
+    if (look.glasses) {
+      g.fillStyle = "#6b5342";
+      g.fillRect(11, ey - 1, 5, 1); g.fillRect(11, ey - 1, 1, 5); g.fillRect(15, ey - 1, 1, 5);
+      g.fillRect(19, ey - 1, 5, 1); g.fillRect(19, ey - 1, 1, 5); g.fillRect(23, ey - 1, 1, 5);
+      g.fillRect(16, ey + 1, 3, 1);
+    }
+  }
+
+  /* 루나 — 동글동글 ㄹ 피클 */
+  function lunaBody(g, t, dy, hops) {
+    var g1 = "#93d97c", g2 = "#66b656", g3 = "#bdea9f";
+    ell(g, 14, 11 + dy, 7, 5, g1, INK);
+    ell(g, 22, 15 + dy, 3, 6, g1, INK);
+    ell(g, 17, 20 + dy, 6, 3, g1, INK);
+    ell(g, 12, 24 + dy, 3, 5, g1, INK);
+    ell(g, 17, 30 + dy, 7, 4, g1, INK);
+    g.fillStyle = g3;
+    g.fillRect(10, 8 + dy, 4, 1); g.fillRect(12, 18 + dy, 4, 1); g.fillRect(12, 27 + dy, 4, 1);
+    g.fillStyle = g2;
+    g.fillRect(21, 17 + dy, 2, 1); g.fillRect(21, 28 + dy, 2, 1);
+
+    var blink = (Math.floor(t / 0.12) + 5) % 44 === 0;
+    if (blink) {
+      g.fillStyle = "#3b2a33"; g.fillRect(11, 12 + dy, 3, 1); g.fillRect(17, 12 + dy, 3, 1);
+    } else {
+      g.fillStyle = "#3b2a33"; g.fillRect(11, 10 + dy, 3, 4); g.fillRect(17, 10 + dy, 3, 4);
+      g.fillStyle = "#ffffff"; g.fillRect(11, 10 + dy, 1, 1); g.fillRect(17, 10 + dy, 1, 1);
+    }
+    g.fillStyle = "#ffb3c1"; g.fillRect(8, 14 + dy, 2, 1); g.fillRect(21, 14 + dy, 2, 1);
+    g.fillStyle = "#c4756b"; g.fillRect(15, 15 + dy, 2, 1);
+    // 새싹
+    paint(g, [[16, 3 + dy, 2, 3, g2], [18, 2 + dy, 3, 1, g3], [16, 5 + dy, 1, 1, g3]], INK);
+    return { hop: hops };
+  }
+
+  function drawLuna(g, st, t, opt) {
+    opt = opt || {};
+    g.clearRect(0, 0, 34, 40);
+    var walking = !!opt.walking, seated = !!opt.seated, avatar = !!opt.avatar;
+    var phase = opt.phase || 0;
+    var hop = walking ? (Math.floor(phase) % 2) : 0;
+    var dy = walking ? (hop ? -2 : 0) : ((Math.floor(t / 1.2) % 2) ? 0 : 1);
+
+    if (avatar) {
+      lunaBody(g, t, -4, 0);
+      return;
+    }
+    if (seated) ell(g, 17, 26, 10, 11, "#cbb8d8", INK);
+    else { g.fillStyle = "#00000012"; g.fillRect(11, 34, 13, 2); }
+
+    lunaBody(g, t, dy - 1, hop);
+
+    g.fillStyle = "#66b656";
+    paint(g, [
+      [13 + (hop ? 0 : 1), 33, 3, 4, "#66b656"],
+      [18 - (hop ? 0 : 1), 33, 3, 4, "#66b656"]
+    ], INK);
+
+    if (seated) {
+      paint(g, [
+        [1, 31, 32, 3, "#e2b487"], [1, 31, 32, 1, "#f4cfa6"],
+        [3, 34, 3, 6, "#c99a6f"], [28, 34, 3, 6, "#c99a6f"]
+      ], INK);
+      paint(g, [[12, 26, 10, 5, "#9c93a2"], [13, 27, 8, 3, "#bfe8d6"]], INK);
+    }
   }
 
   function drawLunaAvatar(g) {
     g.clearRect(0, 0, 34, 26);
-    var g1 = "#8ccf72", g2 = "#63a54c", g3 = "#b3e79c";
-    paint(g, [
-      [4, 5, 22, 10, g1],
-      [23, 12, 3, 8, g1],
-      [5, 6, 8, 1, g3],
-      [10, 13, 5, 1, g3]
-    ], INK);
-    g.fillStyle = g2; g.fillRect(12, 14, 2, 1); g.fillRect(20, 14, 2, 1);
-    // 얼굴
-    g.fillStyle = "#2b2433";
-    g.fillRect(9, 8, 3, 3); g.fillRect(18, 8, 3, 3);
-    g.fillStyle = "#ffffff"; g.fillRect(9, 8, 1, 1); g.fillRect(18, 8, 1, 1);
-    g.fillStyle = "#eaa7a0"; g.fillRect(6, 11, 2, 1); g.fillRect(22, 11, 2, 1);
-    g.fillStyle = "#2f5a28"; g.fillRect(13, 12, 4, 1);
-    // 새싹
-    paint(g, [[14, 1, 2, 4, g2], [16, 1, 3, 1, g3], [14, 3, 2, 1, g3]], INK);
+    lunaBody(g, 0, -9, 0);
   }
 
-  function drawLuna(g, st, t) {
-    var bob = Math.floor(t / 1.0) % 2;
-    var typing = Math.floor(t / 0.28) % 2;
-    var g1 = "#8ccf72", g2 = "#63a54c", g3 = "#b3e79c";
-    var hy = bob ? 0 : 1;
-    // ㄹ자 피클 몸통 (의자 없음)
-    paint(g, [
-      [9, 1 + hy, 15, 6, g1],
-      [19, 5 + hy, 5, 9, g1],
-      [11, 12 + hy, 13, 6, g1],
-      [11, 16 + hy, 5, 8, g1],
-      [11, 22 + hy, 14, 8, g1],
-      [10, 2 + hy, 4, 1, g3],
-      [13, 13 + hy, 5, 1, g3],
-      [12, 23 + hy, 4, 1, g3]
-    ], INK);
-    // 피클 돌기
-    g.fillStyle = g2;
-    g.fillRect(16, 5 + hy, 2, 1); g.fillRect(16, 14 + hy, 2, 1);
-    g.fillRect(19, 27 + hy, 2, 1); g.fillRect(12, 27 + hy, 1, 1);
-    // 얼굴
-    g.fillStyle = "#2b2433";
-    if ((Math.floor(t / 0.12)) % 46 === 0) {
-      g.fillRect(12, 3 + hy, 2, 1); g.fillRect(17, 3 + hy, 2, 1);
-    } else {
-      g.fillRect(12, 2 + hy, 2, 2); g.fillRect(17, 2 + hy, 2, 2);
-      g.fillStyle = "#ffffff"; g.fillRect(12, 2 + hy, 1, 1); g.fillRect(17, 2 + hy, 1, 1);
-    }
-    g.fillStyle = "#eaa7a0"; g.fillRect(10, 4 + hy, 1, 1); g.fillRect(19, 4 + hy, 1, 1);
-    g.fillStyle = "#2f5a28"; g.fillRect(14, 4 + hy, 3, 1);
-    // 새싹
-    paint(g, [[16, -2 + hy, 2, 3, g2], [18, -2 + hy, 2, 1, g3]], INK);
-    // 팔
-    g.fillStyle = g1; g.fillRect(24, 7 + hy, 3, 5);
-    g.fillStyle = "#e8c39c"; g.fillRect(24, 11 + hy + typing, 3, 2);
-
-    // 책상
-    paint(g, [
-      [0, 30, 34, 5, "#d9a96f"], [0, 30, 34, 1, "#f2c992"], [0, 34, 34, 1, "#a97a48"],
-      [0, 35, 34, 5, "#c08c55"], [0, 35, 34, 1, "#8f6438"]
-    ], INK);
-    g.fillStyle = "#b17c48"; g.fillRect(3, 36, 28, 3);
-    g.fillStyle = "#8f6438"; g.fillRect(3, 36, 28, 1);
-    g.fillStyle = "#e9c99a"; g.fillRect(15, 37, 4, 1);
-    paint(g, [[3, 23, 7, 6, "#2b2735"], [4, 24, 5, 4, "#a7e08f"]], INK);
-    g.fillStyle = "#e6ffd9"; g.fillRect(4, 24, 5, 1);
-    g.fillStyle = "#3a3346"; g.fillRect(2, 28, 9, 2);
-    paint(g, [[28, 26, 4, 4, "#fff7e8"], [32, 27, 1, 2, "#fff7e8"]], INK);
-    g.fillStyle = "#8a5f4a"; g.fillRect(29, 27, 2, 1);
-  }
-
-  /* ---------------- 걷는 모습 ---------------- */
-  function drawWalker(g, st, t, phase, walking) {
-    var s = st.s;
-    var step = walking ? (Math.floor(phase) % 2) : 0;
-    var hy = walking ? step : ((Math.floor(t / 1.2 + (st.id.length % 4)) % 2) ? 0 : 1);
-    var blink = (Math.floor(t / 0.12) + st.id.length * 7) % 46 === 0;
-    var sy = s.skin, dark = shade(s.outfit, -34);
-    var sw = walking ? step : 0;
-
-    g.fillStyle = "#00000022"; g.fillRect(9, 38, 17, 2);
-
-    // 다리 · 신발
-    paint(g, [
-      [11 + sw, 30, 4, 7, dark],
-      [19 - sw, 30, 4, 7, dark],
-      [10 + sw, 37, 6, 2, "#3b3446"],
-      [18 - sw, 37, 6, 2, "#3b3446"]
-    ], INK);
-
-    drawHairBack(g, s, hy);
-
-    // 몸통
-    paint(g, [
-      [9, 18 + hy, 16, 13, s.outfit],
-      [9, 18 + hy, 16, 2, shade(s.outfit, 16)],
-      [14, 18 + hy, 6, 2, shade(s.outfit, -14)]
-    ], INK);
-
-    // 사원증 · 핀
-    g.fillStyle = "#fffdf5"; g.fillRect(21, 22 + hy, 3, 4);
-    g.fillStyle = s.accent; g.fillRect(21, 21 + hy, 3, 1);
-    if (s.pin === "gold") { g.fillStyle = s.accent; g.fillRect(12, 22 + hy, 2, 2); }
-    if (s.pin === "heart") { g.fillStyle = "#ffe0e8"; g.fillRect(11, 21 + hy, 3, 2); g.fillRect(12, 20 + hy, 1, 1); }
-    if (s.pin === "moon") { g.fillStyle = s.accent; g.fillRect(11, 21 + hy, 3, 3); g.fillStyle = s.outfit; g.fillRect(12, 21 + hy, 2, 2); }
-
-    // 팔
-    paint(g, [
-      [6, 20 + hy, 3, 9, s.outfit],
-      [25, 20 + hy, 3, 9, s.outfit],
-      [6, 28 + hy + sw, 3, 2, sy],
-      [25, 28 + hy + (walking ? 1 - sw : 0), 3, 2, sy]
-    ], INK);
-
-    // 목
-    g.fillStyle = shade(sy, -16); g.fillRect(15, 15 + hy, 4, 3);
-
-    drawHeadBlock(g, s, hy, blink);
-  }
-
-  // 걷는 루나 (ㄹ 피클) — 톡톡 튀는 걸음
-  function drawLunaWalk(g, st, t, phase, walking) {
-    var g1 = "#8ccf72", g2 = "#63a54c", g3 = "#b3e79c";
-    var hop = walking ? (Math.floor(phase) % 2) : 0;
-    var dy = walking ? (hop ? -2 : 0) : ((Math.floor(t / 1.3) % 2) ? 0 : 1);
-    var blink = (Math.floor(t / 0.12) + 3) % 46 === 0;
-
-    g.fillStyle = "#00000022"; g.fillRect(11, 36, 13, 2);
-
-    paint(g, [
-      [10, 3 + dy, 14, 5, g1],
-      [19, 6 + dy, 5, 8, g1],
-      [11, 13 + dy, 12, 5, g1],
-      [11, 16 + dy, 5, 7, g1],
-      [11, 22 + dy, 13, 7, g1],
-      [10, 3 + dy, 4, 1, g3],
-      [12, 14 + dy, 5, 1, g3],
-      [12, 23 + dy, 4, 1, g3]
-    ], INK);
-    g.fillStyle = g2;
-    g.fillRect(16, 7 + dy, 2, 1); g.fillRect(16, 15 + dy, 2, 1);
-    g.fillRect(19, 27 + dy, 2, 1); g.fillRect(12, 27 + dy, 1, 1);
-
-    g.fillStyle = "#2b2433";
-    if (blink) { g.fillRect(12, 5 + dy, 2, 1); g.fillRect(17, 5 + dy, 2, 1); }
-    else {
-      g.fillRect(12, 4 + dy, 2, 2); g.fillRect(17, 4 + dy, 2, 2);
-      g.fillStyle = "#ffffff"; g.fillRect(12, 4 + dy, 1, 1); g.fillRect(17, 4 + dy, 1, 1);
-    }
-    g.fillStyle = "#eaa7a0"; g.fillRect(10, 7 + dy, 1, 1); g.fillRect(19, 7 + dy, 1, 1);
-    g.fillStyle = "#2f5a28"; g.fillRect(14, 7 + dy, 3, 1);
-
-    paint(g, [[15, 1 + dy, 2, 3, g2], [17, 1 + dy, 2, 1, g3]], INK);
-
-    g.fillStyle = g1; g.fillRect(24, 9 + dy, 3, 5);
-
-    paint(g, [
-      [12 + (hop ? 0 : 1), 29, 4, 6, g2],
-      [19 - (hop ? 0 : 1), 29, 4, 6, g2],
-      [11, 34, 6, 2, "#3b5a30"],
-      [18, 34, 6, 2, "#3b5a30"]
-    ], INK);
-  }
-
+  /* 방 바닥 책상 (걷기 모드) */
   function drawDesk(g) {
     g.clearRect(0, 0, 34, 16);
     paint(g, [
-      [1, 6, 32, 3, "#d9a96f"], [1, 6, 32, 1, "#f2c992"], [1, 8, 32, 1, "#a97a48"],
-      [3, 9, 3, 6, "#b17c48"], [28, 9, 3, 6, "#b17c48"]
+      [1, 7, 32, 3, "#e2b487"], [1, 7, 32, 1, "#f6d3ab"],
+      [3, 10, 3, 6, "#c99a6f"], [28, 10, 3, 6, "#c99a6f"]
     ], INK);
-    paint(g, [[12, 0, 10, 8, "#2b2735"], [13, 1, 8, 6, "#8fb6d9"]], INK);
-    r(g, 13, 1, 8, 1, "#cfe3ff");
-    r(g, 24, 4, 4, 2, "#fffdf5");
-    paint(g, [[5, 3, 3, 3, "#fff7e8"]], INK);
+    paint(g, [[12, 1, 10, 7, "#9c93a2"], [13, 2, 8, 5, "#bfe8d6"]], INK);
+    g.fillStyle = "#e6fff5"; g.fillRect(13, 2, 8, 1);
+    g.fillStyle = "#fffdf5"; g.fillRect(24, 4, 4, 3);
+    paint(g, [[5, 3, 3, 4, "#fff7e8"]], INK);
+    g.fillStyle = "#c98f8f"; g.fillRect(6, 4, 1, 2);
   }
 
   /* ---------------- 소품 ---------------- */
@@ -1188,53 +1057,49 @@ body::before{
     var flick = Math.floor(t / 0.55) % 2;
 
     if (style !== "walk") {
-      paint(g, [[2, 15, 20, 3, c.cushion], [3, 15, 18, 1, shade(c.cushion, 26)]], INK);
+      ell(g, 12, 16, 10, 2, c.cushion, INK);
+      ell(g, 12, 15, 9, 2, shade(c.cushion, 26));
     } else {
-      g.fillStyle = "#00000020"; g.fillRect(4, 16, 16, 1);
+      g.fillStyle = "#00000016"; g.fillRect(4, 16, 16, 1);
     }
 
     if (style === "sleep") {
-      // 몸통 (둥글게 웅크림)
-      paint(g, [
-        [4, 9, 15, 6, c.body],
-        [6, 7, 11, 3, c.body],
-        [4, 11, 2, 3, c.body],
-        [16, 11, 3, 3, c.body]
-      ], INK);
-      // 얼굴 (앞발에 파묻음)
-      paint(g, [[5, 10, 7, 5, c.body], [5, 8, 1, 2, c.body], [11, 8, 1, 2, c.body]], INK);
-      g.fillStyle = c.patch; g.fillRect(9, 10, 3, 3);
-      g.fillStyle = "#2b2433"; g.fillRect(6, 11, 1, 1); g.fillRect(10, 11, 1, 1);
-      g.fillStyle = "#eaa7a0"; g.fillRect(8, 13, 1, 1);
-      paint(g, [[17, 12, 3, 3, c.body]], INK);
-      // Zzz
-      g.fillStyle = "#8fa0c8";
-      g.fillRect(15, 6, 3, 1); g.fillRect(15, 7, 1, 1); g.fillRect(17, 7, 1, 1);
+      ell(g, 11, 12, 7, 4, c.body, INK);
+      ell(g, 8, 10, 4, 4, c.body, INK);
+      paint(g, [[5, 6, 2, 3, c.body], [10, 6, 2, 3, c.body]], INK);
+      ell(g, 7, 11, 2, 2, c.patch);
+      g.fillStyle = "#3b2a33"; g.fillRect(6, 11, 1, 1); g.fillRect(9, 11, 1, 1);
+      g.fillStyle = "#ffb3c1"; g.fillRect(5, 12, 1, 1);
+      g.fillStyle = "#c4756b"; g.fillRect(7, 13, 1, 1);
+      ell(g, 17, 13, 3, 2, c.body, INK);
+      g.fillStyle = "#9fb0d8";
+      g.fillRect(15, 5, 3, 1); g.fillRect(17, 6, 1, 1);
       g.fillRect(19, 2 + flick, 2, 1);
     } else if (style === "walk") {
       var a1 = step, a2 = 1 - step;
-      paint(g, [[6, 9, 10, 4, c.body], [5, 10, 2, 3, c.body]], INK);
-      paint(g, [[15, 6, 5, 5, c.body], [15, 4, 1, 2, c.body], [19, 4, 1, 2, c.body]], INK);
+      ell(g, 11, 11, 6, 3, c.body, INK);
+      ell(g, 17, 9, 4, 4, c.body, INK);
+      paint(g, [[14, 5, 2, 3, c.body], [18, 5, 2, 3, c.body]], INK);
       paint(g, [
         [7 + a1, 13, 2, 3, c.body], [9 + a2, 13, 2, 3, c.body],
         [13 + a2, 13, 2, 3, c.body], [15 + a1, 13, 2, 3, c.body]
       ], INK);
-      paint(g, [[4, 6 + step, 2, 4, c.body], [3, 4 + step, 2, 2, c.body]], INK);
-      g.fillStyle = c.patch2; g.fillRect(8, 10, 4, 2);
-      g.fillStyle = "#2b2433"; g.fillRect(16, 7, 1, 1); g.fillRect(18, 7, 1, 1);
-      g.fillStyle = "#eaa7a0"; g.fillRect(17, 9, 1, 1);
+      ell(g, 5, 9 + step, 2, 3, c.body, INK);
+      g.fillStyle = c.patch2; g.fillRect(9, 10, 3, 2);
+      g.fillStyle = "#3b2a33"; g.fillRect(17, 8, 1, 1); g.fillRect(19, 8, 1, 1);
+      g.fillStyle = "#ffb3c1"; g.fillRect(18, 9, 1, 1);
+      g.fillStyle = "#c4756b"; g.fillRect(18, 10, 1, 1);
     } else {
       var wag = Math.floor(t * 2.4) % 2;
-      paint(g, [
-        [7, 7, 10, 9, c.body],
-        [7, 2, 10, 7, c.body],
-        [7, 0, 1, 3, c.body], [16, 0, 1, 3, c.body]
-      ], INK);
-      g.fillStyle = c.patch; g.fillRect(9, 8, 4, 4);
-      g.fillStyle = "#f6e7c8"; g.fillRect(9, 5, 1, 1); g.fillRect(14, 5, 1, 1);
-      g.fillStyle = "#2b2433"; g.fillRect(10, 6, 1, 1); g.fillRect(14, 6, 1, 1);
-      g.fillStyle = "#eaa7a0"; g.fillRect(11, 8, 1, 1);
-      paint(g, [[17, 10 + wag, 3, 2, c.body], [19, 8 + wag, 2, 2, c.body]], INK);
+      ell(g, 12, 12, 5, 5, c.body, INK);
+      ell(g, 12, 6, 5, 5, c.body, INK);
+      paint(g, [[8, 2, 2, 3, c.body], [14, 2, 2, 3, c.body]], INK);
+      ell(g, 12, 10, 2, 2, c.patch);
+      g.fillStyle = "#3b2a33"; g.fillRect(10, 6, 1, 2); g.fillRect(14, 6, 1, 2);
+      g.fillStyle = "#ffffff"; g.fillRect(10, 6, 1, 1);
+      g.fillStyle = "#ffb3c1"; g.fillRect(8, 8, 1, 1); g.fillRect(16, 8, 1, 1);
+      g.fillStyle = "#c4756b"; g.fillRect(12, 8, 1, 1);
+      ell(g, 18, 13 + wag, 2, 3, c.body, INK);
     }
   }
 
@@ -1513,11 +1378,8 @@ body::before{
       var g = a.g;
       g.clearRect(0, 0, a.cv.width, a.cv.height);
       if (a.kind === "cat") drawCat(g, a.i, t, a.cv, a.catStyle);
-      else if (a.kind === "luna") {
-        if (seated) drawLuna(g, a.st, t); else drawLunaWalk(g, a.st, t, a.phase, a.mode === "walk");
-      } else {
-        if (seated) drawPerson(g, a.st, t); else drawWalker(g, a.st, t, a.phase, a.mode === "walk");
-      }
+      else if (a.kind === "luna") drawLuna(g, a.st, t, { seated: seated, walking: a.mode === "walk", phase: a.phase });
+      else drawChibi(g, a.st, t, { seated: seated, walking: a.mode === "walk", phase: a.phase });
     }
   }
 
@@ -1589,7 +1451,7 @@ body::before{
     var av = document.getElementById("mAvatar");
     var g = av.getContext("2d");
     g.clearRect(0, 0, av.width, av.height);
-    if (st.pickle) drawLunaAvatar(g); else drawPerson(g, st, 0.4, { avatar: true });
+    if (st.pickle) drawLunaAvatar(g); else drawAvatar(g, st);
     lastFocus = from || null;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -1640,7 +1502,7 @@ body::before{
   }
 
   /* ---------------- 필터 ---------------- */
-  var NOTES = { all: "전체 오피스 · 21명 출근", mkt: "마케팅팀만 보기 · 4명", con: "상담실만 보기 · 7명", make: "작명·제작실만 보기 · 8명" };
+  var NOTES = { all: "전체 오피스 · 22명 출근", mkt: "마케팅팀만 보기 · 4명", con: "상담실만 보기 · 7명", make: "작명·제작실만 보기 · 8명" };
   var ROOMS = { ceo: "room-ceo", chief: "room-chief", lounge: "room-lounge", mkt: "room-mkt", con: "room-con", make: "room-make" };
   function applyFilter(key) {
     document.querySelectorAll(".tab").forEach(function (t) {
@@ -1692,16 +1554,16 @@ body::before{
     var cv = document.getElementById("logo");
     var g = cv.getContext("2d");
     g.clearRect(0, 0, 23, 23);
-    // 달
-    g.fillStyle = "#f0cf85";
-    g.fillRect(5, 3, 12, 12); g.fillRect(3, 6, 16, 6);
-    g.fillStyle = "#101320";
-    g.fillRect(10, 3, 7, 9); g.fillRect(8, 6, 9, 3);
-    // 나비
-    g.fillStyle = "#d59ad6"; g.fillRect(16, 15, 3, 3); g.fillRect(19, 13, 2, 2);
+    // 달 (크림 배경 위 노란 초승달)
+    g.fillStyle = "#f2c56f";
+    g.beginPath(); g.arc(11, 11, 9, 0, Math.PI * 2); g.fill();
+    g.globalCompositeOperation = "destination-out";
+    g.beginPath(); g.arc(16, 8, 7.5, 0, Math.PI * 2); g.fill();
+    g.globalCompositeOperation = "source-over";
+    // 나비 · 별
+    g.fillStyle = "#e8a7c4"; g.fillRect(16, 15, 3, 3); g.fillRect(19, 13, 2, 2);
     g.fillStyle = "#9fd8c4"; g.fillRect(13, 16, 2, 2);
-    // 별
-    g.fillStyle = "#fff6e3"; g.fillRect(18, 3, 1, 1); g.fillRect(3, 2, 1, 1); g.fillRect(20, 9, 1, 1);
+    g.fillStyle = "#fff6e3"; g.fillRect(18, 3, 2, 2); g.fillRect(3, 4, 1, 1);
   }
 
   /* ---------------- 시작 ---------------- */
