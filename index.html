@@ -80,34 +80,44 @@ body::before{
 
 .office{display:grid; gap:12px; grid-template-columns:repeat(12,1fr);
   grid-template-areas:
-    "ceo ceo ceo ceo chief chief chief chief lounge lounge lounge lounge"
+    "ceo ceo ceo ceo ceo ceo ceo ceo ceo ceo ceo ceo"
+    "mye mye mye mye mye mye mye ana ana ana ana ana"
+    "prd prd prd prd prd prd des des des des des des"
     "mkt mkt mkt mkt mkt mkt mkt mkt mkt mkt mkt mkt"
-    "con con con con con con make make make make make make";
+    "dev dev dev dev dev dev sup sup sup sup sup sup"
+    "lng lng lng lng lng lng lng lng lng lng lng lng";
 }
 #room-ceo{grid-area:ceo}
-#room-chief{grid-area:chief}
-#room-lounge{grid-area:lounge}
+#room-mye{grid-area:mye}
+#room-ana{grid-area:ana}
+#room-prd{grid-area:prd}
+#room-des{grid-area:des}
 #room-mkt{grid-area:mkt}
-#room-con{grid-area:con}
-#room-make{grid-area:make}
+#room-dev{grid-area:dev}
+#room-sup{grid-area:sup}
+#room-lng{grid-area:lng}
 .office.filtered{display:block}
 .office.filtered .room{margin-bottom:12px}
 
 .room{position:relative; min-width:0; display:flex; flex-direction:column; background:#fffaf0; border:3px solid #9a7048; border-radius:12px; overflow:hidden; box-shadow:5px 6px 0 #d3ab7c66; animation:roomIn .3s ease both}
 .room[hidden]{display:none}
 @keyframes roomIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
-.room-head{display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--accent,#e5c37a); border-bottom:3px solid #9a7048; padding:6px 9px; min-height:37px}
+.room-head{display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--accent,#e5c37a); border-bottom:2px solid #9a704877; padding:6px 9px; min-height:37px}
+.room-lead{display:flex; align-items:center; gap:9px; flex-wrap:wrap; padding:4px 10px 5px; background:#fffaf0;
+  border-bottom:3px solid #9a7048; font-family:"Galmuri9"; font-size:8.5px; color:#8a6a4a}
+.room-lead span{display:inline-flex; align-items:center; gap:0; white-space:nowrap}
+.room-lead b{display:inline-block; color:#4a3423; background:#f2e0c6; border:1px solid #d9bd97; padding:1px 3px 0; margin-right:3px; font-weight:400}
 .room-head h2{margin:0; font-size:13.5px; display:flex; align-items:center; gap:6px; letter-spacing:-.3px; white-space:nowrap}
 .room-head .ico{font-size:15px; line-height:1}
 .room-tag{font-family:"Galmuri9"; font-size:9px; background:#fffbefcc; border:1.5px solid #00000022; padding:2px 5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.floor{position:relative; flex:1 1 auto; padding:14px 9px 16px;
+.floor{position:relative; flex:1 1 auto; display:flex; flex-direction:column; padding:12px 8px 14px;
   background-color:#eccda6;
   background-image:
     repeating-linear-gradient(90deg, #f1d6b3 0 34px, #e7c69f 34px 37px),
     repeating-linear-gradient(0deg, #0000000a 0 1px, transparent 1px 28px);
   box-shadow:inset 0 12px 0 -9px #ffffff88, inset 0 -10px 0 -8px #b98a5c22;
 }
-.floor.has-decor{display:flex; align-items:stretch; justify-content:center; gap:14px; padding:14px 8px 16px}
+.floor.has-decor{align-items:stretch; justify-content:center; gap:14px; padding:14px 8px 16px}
 .floor.has-decor .staff-grid{margin:0}
 
 .prop-wrap{margin:0; display:flex; flex-direction:column; align-items:center; gap:1px}
@@ -117,18 +127,10 @@ body::before{
 @media(max-width:720px){.prop-wrap.side{display:none}}
 
 /* ── 무대 · 방 안을 걸어 다니는 직원 ── */
-.stage{position:relative; flex:1 1 auto; min-width:0; max-width:780px; margin:0 auto; --s:2.1; min-height:252px; overflow:hidden; contain:layout paint}
-#room-ceo .stage{--s:2.7; min-height:216px}
-#room-chief .stage{--s:2.9; min-height:208px}
-#room-mkt .stage{min-height:266px}
-.stage::before{content:""; position:absolute; left:13%; right:13%; bottom:9%; height:36%; z-index:0;
-  border-radius:22px; background:var(--rug,#f6dcd2); opacity:.92; border:3px dashed #ffffffcc}
-#room-ceo .stage::before{--rug:#f3c9a8}
-#room-chief .stage::before{--rug:#bfe2cc}
-#room-mkt .stage::before{--rug:#f7c2b8}
-#room-con .stage::before{--rug:#d6c6ee}
-#room-make .stage::before{--rug:#f2d9a4}
-#room-con .stage, #room-make .stage{--s:1.85; min-height:320px}
+.stage{position:relative; flex:1 1 auto; min-width:0; max-width:none; margin:auto 0; --s:2; height:180px; overflow:hidden; contain:layout paint}
+.stage::before{content:""; position:absolute; left:3%; right:3%; bottom:3%; height:42%; z-index:0;
+  border-radius:24px; background:var(--rug,#f6e3ef); opacity:.62; box-shadow:inset 0 0 0 2px #ffffff99}
+#room-ceo .stage::before{left:4%; right:4%; height:34%; background:#f7d9bf; opacity:.9}
 
 .desk{position:absolute; transform:translateX(-50%); image-rendering:pixelated; pointer-events:none; z-index:1;
   width:calc(34px * 1.55); height:calc(16px * 1.55); filter:drop-shadow(1px 2px 0 #00000014)}
@@ -136,14 +138,26 @@ body::before{
 
 .actor{position:absolute; left:0; top:0; padding:0; margin:0; border:0; background:none; font:inherit; color:var(--ink);
   cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
-  width:calc(34px * var(--s)); height:calc(40px * var(--s)); will-change:transform; z-index:6}
+  width:calc(46.4px * var(--s)); height:calc(58px * var(--s)); will-change:transform; z-index:6}
 .office.seated .actor{transition:transform .5s cubic-bezier(.34,.9,.4,1)}
-.actor .cv{display:block; width:100%; height:100%; image-rendering:pixelated; filter:drop-shadow(1.5px 2px 0 #00000024)}
+.actor .f{display:block; width:100%; height:100%; transform-origin:50% 72%}
+.actor.right .f{transform:scaleX(-1)}
+.actor svg{display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 2px 1.5px #0000001c)}
+.actor.walking svg{animation:walkbob .34s ease-in-out infinite alternate}
+@keyframes walkbob{from{transform:translateY(0)}to{transform:translateY(-2.4px)}}
+.eye{transform-box:fill-box; transform-origin:center; animation:blink 6.4s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.08)}}
+.seatb,.seatf{display:none}
+.office.seated .seatb,.office.seated .seatf{display:block}
+.office.seated .legs{display:none}
+.office.seated .char{transform:translateY(4px)}
+.office.seated .actor svg{animation:none}
 .actor .lbl{position:absolute; left:50%; top:calc(100% - 1px); transform:translateX(-50%); white-space:nowrap;
-  font-family:"Galmuri9"; font-size:7.5px; line-height:1.3; color:#fff8ea; background:#241f2e;
-  border:1.5px solid #0b0910; padding:0 3px; pointer-events:none; box-shadow:1.5px 1.5px 0 #00000055}
+  max-width:150%; overflow:hidden; text-overflow:ellipsis;
+  font-family:"Galmuri9"; font-size:8px; line-height:1.3; color:#5a4436; background:#fffaf0ee;
+  border:1.5px solid #c3aed8; padding:0 3px; pointer-events:none; box-shadow:1.5px 1.5px 0 #0000001f; border-radius:4px}
 .actor:focus-visible{outline:3px dashed var(--gold-d); outline-offset:3px}
-.actor.cat{width:calc(24px * 2.4); height:calc(18px * 2.4); cursor:default; z-index:5}
+.actor.cat{cursor:default; z-index:5}
 .actor .say{position:absolute; left:50%; bottom:calc(100% + 2px); transform:translateX(-50%); white-space:nowrap;
   font-family:"Galmuri9"; font-size:8.5px; line-height:1.3; color:#2b2433;
   background:#fffdf5; border:2px solid var(--line); padding:2px 4px; box-shadow:2px 2px 0 #00000038;
@@ -153,8 +167,8 @@ body::before{
   background:#fffdf5; border-right:2px solid var(--line); border-bottom:2px solid var(--line); transform:rotate(45deg)}
 @keyframes sayPop{from{opacity:.2; transform:translateX(-50%) translateY(3px)} to{opacity:1; transform:translateX(-50%)}}
 
-/* 대표실 */
-.floor-ceo{position:relative; display:flex; align-items:stretch; justify-content:center; gap:12px; padding-top:12px}
+/* 경영진실 */
+.floor-ceo{position:relative; justify-content:center; padding-top:6px}
 .ceo-window{position:absolute; top:6px; right:8px; width:80px; height:60px; image-rendering:pixelated; display:block; z-index:2; opacity:.94}
 .cat-label{position:absolute; right:8px; bottom:6px; font-family:"Galmuri9"; font-size:8px; color:#7d6c58;
   background:#fff9ecb8; padding:0 3px; z-index:2; pointer-events:none}
@@ -164,9 +178,13 @@ body::before{
 .sticky{font-family:"Galmuri9"; font-size:8.5px; line-height:1.45; background:#f7e08c; border:1.5px solid #b99b47;
   padding:4px 5px; color:#5d4a1f; transform:rotate(-2deg); box-shadow:2px 2px 0 #0000001f; text-align:center; white-space:nowrap}
 /* 휴게실 */
-.floor-lounge{display:grid; grid-template-columns:repeat(4,auto); justify-content:center; align-items:end; gap:10px; min-height:206px; padding:34px 6px 18px}
+.floor-lounge{display:grid; grid-template-columns:repeat(4,auto); justify-content:center; align-items:end; gap:14px; min-height:0; padding:24px 6px 18px; position:relative}
+.floor-lounge::before{content:""; position:absolute; left:10%; right:10%; bottom:12px; height:66px; border-radius:34px;
+  background:#e4f2ec; box-shadow:inset 0 0 0 2px #ffffffaa; opacity:.85}
+.floor-lounge .lounge-item{z-index:1}
 .lounge-row{display:flex; align-items:flex-end; justify-content:center; gap:16px}
 .lounge-item{display:flex; flex-direction:column; align-items:center; gap:2px; position:relative}
+.lprop{display:block; width:76px; height:76px; filter:drop-shadow(0 1px 1px #0000001a)}
 .lounge-item figcaption{font-family:"Galmuri9"; font-size:9px; color:#6d5c49; background:#fff9ecb8; padding:1px 4px}
 .mail-bubble{position:absolute; bottom:calc(100% + 2px); left:50%; transform:translateX(-50%); white-space:nowrap;
   font-family:"Galmuri9"; font-size:8.5px; color:#3b2a2a; background:#fffdf5; border:2px solid var(--line);
@@ -195,8 +213,9 @@ body::before{
 @keyframes pop{from{transform:translateY(8px)}to{transform:none}}
 .sheet-top{display:flex; gap:12px; align-items:flex-start; padding:14px 14px 12px;
   background:var(--accent,#e5c37a); border-bottom:3px solid #9a7048; position:relative}
-.sheet-avatar{width:68px; height:52px; image-rendering:pixelated; flex:none; margin-top:2px;
-  background:#fffbefcc; border:2px solid #00000022; border-radius:8px; padding:3px}
+.sheet-avatar{width:74px; height:90px; flex:none; margin-top:2px; display:grid; place-items:center;
+  background:#fffbefcc; border:2px solid #00000022; border-radius:10px; padding:2px}
+.sheet-avatar svg{display:block; width:100%; height:100%}
 .sheet-id{min-width:0; flex:1}
 .sheet-dept{font-family:"Galmuri9"; font-size:9.5px; color:#4a3d2a; display:flex; align-items:center; gap:5px; flex-wrap:wrap}
 .sheet-dept .chip{background:#ffffffb0; border:1.5px solid #00000035; padding:1px 4px}
@@ -235,11 +254,16 @@ body::before{
 
 @media(max-width:1120px){
   .office{grid-template-columns:repeat(6,1fr);
-    grid-template-areas:"ceo ceo ceo chief chief chief" "mkt mkt mkt mkt mkt mkt" "con con con make make make" "lounge lounge lounge lounge lounge lounge"}
-  #room-con .stage, #room-make .stage{--s:1.95}
+    grid-template-areas:
+      "ceo ceo ceo ceo ceo ceo"
+      "mye mye mye ana ana ana"
+      "prd prd prd des des des"
+      "mkt mkt mkt mkt mkt mkt"
+      "dev dev dev sup sup sup"
+      "lng lng lng lng lng lng"}
 }
 @media(max-width:900px){
-  #room-mkt .stage, #room-con .stage, #room-make .stage{min-height:290px}
+  .sheet{max-height:92vh}
 }
 @media(max-width:720px){
   .wrap{padding:12px 10px calc(26px + env(safe-area-inset-bottom))}
@@ -247,7 +271,7 @@ body::before{
   #logo{width:38px; height:38px}
   .clock b{font-size:15px}
   .office{grid-template-columns:1fr; gap:10px;
-    grid-template-areas:"ceo" "chief" "mkt" "con" "make" "lounge"}
+    grid-template-areas:"ceo" "mye" "ana" "prd" "des" "mkt" "dev" "sup" "lng"}
   .tabs{display:grid; grid-template-columns:1fr 1fr; gap:5px; overflow:visible; padding-bottom:9px}
   .tab{font-size:11px; padding:9px 6px 8px; gap:5px; justify-content:center}
   .tab .n{font-size:8.5px}
@@ -258,15 +282,10 @@ body::before{
   .room-tag{font-size:8px}
   .floor{padding:12px 6px 14px}
   .floor.has-decor{padding-top:44px}
-  .stage{--s:1.6; min-height:238px}
-  #room-ceo .stage{--s:2.1; min-height:182px}
-  #room-chief .stage{--s:2.2; min-height:178px}
-  #room-mkt .stage{min-height:244px}
-  #room-con .stage, #room-make .stage{--s:1.42; min-height:302px}
+  .stage{--s:1.5}
   .actor .lbl{font-size:7px; padding:0 2px}
   .actor .say{font-size:8px; padding:1px 3px}
-  .actor.cat{width:calc(24px * 1.9); height:calc(18px * 1.9)}
-  .desk{width:calc(34px * 1.35); height:calc(16px * 1.35)}
+  .desk{display:none}
   .floor-ceo{gap:2px; padding-top:10px}
   .ceo-window{width:56px; height:42px}
   .floor-lounge{min-height:0; gap:6px; padding:28px 4px 12px; grid-template-columns:repeat(4,auto)}
@@ -283,10 +302,10 @@ body::before{
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <canvas id="logo" width="23" height="23" aria-hidden="true"></canvas>
+      <svg id="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.4 2.6a9.4 9.4 0 1 0 6.8 16.1A7.8 7.8 0 0 1 14.4 2.6z" fill="#f2c56f" stroke="#5b4459" stroke-width="1.4" stroke-linejoin="round"/><circle cx="6.6" cy="7.4" r="1.1" fill="#e8a7c4"/><circle cx="20.6" cy="19.4" r="1" fill="#9fd8c4"/><circle cx="4.4" cy="17.6" r="0.8" fill="#c9b6de"/><path d="M18.8 4.2l.7 1.6l1.6.7l-1.6.7l-.7 1.6l-.7-1.6l-1.6-.7l1.6-.7z" fill="#fff6e3"/></svg>
       <div>
         <h1>접월당 오피스</h1>
-        <p>2D AI STAFF OFFICE · 내부용</p>
+        <p>33개 팀 · 38명 · 내부용</p>
       </div>
     </div>
     <div class="clock" aria-hidden="true">
@@ -296,14 +315,16 @@ body::before{
   </header>
 
   <nav class="tabs" id="tabs" aria-label="부서 필터">
-    <button class="tab" data-filter="all" aria-pressed="true">🏢 전체 <span class="n">22</span></button>
-    <button class="tab" data-filter="mkt" aria-pressed="false">📣 마케팅팀 <span class="n">4</span></button>
-    <button class="tab" data-filter="con" aria-pressed="false">🔮 상담실 <span class="n">7</span></button>
-    <button class="tab" data-filter="make" aria-pressed="false">🏷️ 작명·제작실 <span class="n">8</span></button>
+    <button class="tab" data-filter="all" aria-pressed="true">🏢 전체 <span class="n" data-n="all">38</span></button>
+    <button class="tab" data-filter="exec" aria-pressed="false">👑 경영진 <span class="n" data-n="exec">5</span></button>
+    <button class="tab" data-filter="counsel" aria-pressed="false">🔮 상담·제작 <span class="n" data-n="counsel">7</span></button>
+    <button class="tab" data-filter="goods" aria-pressed="false">🎁 상품·디자인 <span class="n" data-n="goods">7</span></button>
+    <button class="tab" data-filter="mkt" aria-pressed="false">📣 마케팅 <span class="n" data-n="mkt">10</span></button>
+    <button class="tab" data-filter="ops" aria-pressed="false">🛡️ 개발·지원 <span class="n" data-n="ops">9</span></button>
   </nav>
 
   <div class="subbar">
-    <span class="live"><i></i><span id="filterNote">전체 오피스 · 22명 출근</span></span>
+    <span class="live"><i></i><span id="filterNote">전체 오피스 · 38명 출근</span></span>
     <div class="modes" role="group" aria-label="직원 움직임 모드">
       <button class="mode-btn" type="button" data-mode="walk" aria-pressed="true">🚶 걸어다니기</button>
       <button class="mode-btn" type="button" data-mode="seat" aria-pressed="false">💺 자리 착석</button>
@@ -311,98 +332,163 @@ body::before{
     <span class="hint">직원을 탭하면 설명서가 열려요</span>
   </div>
 
-  <main class="office" id="office">
-    <!-- 대표실 -->
-    <section class="room" id="room-ceo" data-dept="ceo" style="--accent:#e7c47c">
+    <main class="office" id="office">
+    <!-- 경영진 -->
+    <section class="room" id="room-ceo" data-dept="ceo" style="--accent:#e7c47c;--rug:#f7d9bf">
       <div class="room-head">
-        <h2><span class="ico">👑</span> 대표실</h2>
-        <span class="room-tag">대표 1 · 고양이 3</span>
+        <h2><span class="ico">👑</span> 경영진</h2>
+        <span class="room-tag">5명 · 고양이 3</span>
       </div>
+      <div class="room-lead"><span><b>주관</b>쥔님</span><span><b>협업</b>전 조직</span></div>
       <div class="floor floor-ceo">
-        <canvas class="ceo-window" data-prop="window" width="32" height="24" aria-hidden="true"></canvas>
         <div class="stage" id="stage-ceo"></div>
-        <span class="cat-label">🐾 반려묘 3</span>
       </div>
     </section>
 
-    <!-- 총괄실 -->
-    <section class="room" id="room-chief" data-dept="chief" style="--accent:#a9cfb0">
+    <!-- 명리상담부 -->
+    <section class="room" id="room-mye" data-dept="mye" style="--accent:#c0a6d8;--rug:#e9ddf7">
       <div class="room-head">
-        <h2><span class="ico">🟢</span> 총괄실</h2>
-        <span class="room-tag">비서 · 에러헌터</span>
+        <h2><span class="ico">🔮</span> 명리상담부</h2>
+        <span class="room-tag">5팀</span>
       </div>
-      <div class="floor floor-chief">
-        <div class="chief-side">
-          <div class="sticky">메일 3함<br>예약 · 자사몰</div>
-          <canvas class="prop" data-prop="plant" width="16" height="22" aria-hidden="true"></canvas>
-        </div>
-        <div class="stage" id="stage-chief"></div>
+      <div class="room-lead"><span><b>주관</b>클로드</span><span><b>협업</b>GPT</span></div>
+      <div class="floor">
+        <div class="stage" id="stage-mye"></div>
       </div>
     </section>
 
-    <!-- 휴게실 -->
-    <section class="room" id="room-lounge" data-dept="lounge" style="--accent:#a9d3c8">
+    <!-- 분석지부 -->
+    <section class="room" id="room-ana" data-dept="ana" style="--accent:#a9b6dc;--rug:#e2e7f8">
+      <div class="room-head">
+        <h2><span class="ico">📜</span> 분석지부</h2>
+        <span class="room-tag">2팀</span>
+      </div>
+      <div class="room-lead"><span><b>주관</b>클로드</span><span><b>협업</b>GPT</span></div>
+      <div class="floor">
+        <div class="stage" id="stage-ana"></div>
+      </div>
+    </section>
+
+    <!-- 상품개발부 -->
+    <section class="room" id="room-prd" data-dept="prd" style="--accent:#f0b8a0;--rug:#fbe4d6">
+      <div class="room-head">
+        <h2><span class="ico">🎁</span> 상품개발부</h2>
+        <span class="room-tag">4팀</span>
+      </div>
+      <div class="room-lead"><span><b>주관</b>GPT</span><span><b>협업</b>클로드·어사이드</span></div>
+      <div class="floor">
+        <div class="stage" id="stage-prd"></div>
+      </div>
+    </section>
+
+    <!-- 디자인부 -->
+    <section class="room" id="room-des" data-dept="des" style="--accent:#a8d8c8;--rug:#dcf1e9">
+      <div class="room-head">
+        <h2><span class="ico">🎨</span> 디자인부</h2>
+        <span class="room-tag">3팀</span>
+      </div>
+      <div class="room-lead"><span><b>주관</b>어사이드</span><span><b>협업</b>GPT·클로드</span></div>
+      <div class="floor">
+        <div class="stage" id="stage-des"></div>
+      </div>
+    </section>
+
+    <!-- 마케팅부 -->
+    <section class="room" id="room-mkt" data-dept="mkt" style="--accent:#f2a68f;--rug:#fcd9cf">
+      <div class="room-head">
+        <h2><span class="ico">📣</span> 마케팅부</h2>
+        <span class="room-tag">10팀</span>
+      </div>
+      <div class="room-lead"><span><b>주관</b>어사이드</span><span><b>협업</b>GPT</span></div>
+      <div class="floor">
+        <div class="stage" id="stage-mkt"></div>
+      </div>
+    </section>
+
+    <!-- 개발부 -->
+    <section class="room" id="room-dev" data-dept="dev" style="--accent:#a9c4e0;--rug:#dde8f7">
+      <div class="room-head">
+        <h2><span class="ico">💻</span> 개발부</h2>
+        <span class="room-tag">4팀</span>
+      </div>
+      <div class="room-lead"><span><b>주관</b>어사이드</span><span><b>협업</b>GPT</span></div>
+      <div class="floor">
+        <div class="stage" id="stage-dev"></div>
+      </div>
+    </section>
+
+    <!-- 경영지원본부 -->
+    <section class="room" id="room-sup" data-dept="sup" style="--accent:#bccaa6;--rug:#e7efd9">
+      <div class="room-head">
+        <h2><span class="ico">🛡️</span> 경영지원본부</h2>
+        <span class="room-tag">5팀</span>
+      </div>
+      <div class="room-lead"><span><b>주관</b>피클</span><span><b>협업</b>어사이드·GPT</span></div>
+      <div class="floor">
+        <div class="stage" id="stage-sup"></div>
+      </div>
+    </section>
+
+    <!-- 휴게실 · 우체통 -->
+    <section class="room" id="room-lng" data-dept="lng" style="--accent:#a9d3c8">
       <div class="room-head">
         <h2><span class="ico">☕</span> 휴게실 &amp; 우체통</h2>
         <span class="room-tag">쉬는 시간</span>
       </div>
+      <div class="room-lead"><span><b>자유</b>이용</span><span><b>우체통</b>메일 3함 · 체험단 회신</span></div>
       <div class="floor floor-lounge">
         <figure class="lounge-item">
-          <canvas class="prop" data-prop="coffee" data-scale="2" width="16" height="26" aria-hidden="true"></canvas>
+          <svg class="lprop" viewBox="0 0 44 44" aria-hidden="true">
+            <ellipse cx="22" cy="39" rx="12" ry="2.4" fill="#00000012"/>
+            <path d="M26 15c4 0.6 5 3 4 6" fill="none" stroke="#5b4459" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="11" y="18" width="20" height="17" rx="5" fill="#fffaf0" stroke="#5b4459" stroke-width="2.2"/>
+            <rect x="13" y="20" width="16" height="4.6" rx="2.3" fill="#e8d3b8"/>
+            <path d="M10 35h22" stroke="#5b4459" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M18 12c-2-3 1-4 0-7M25 12c-2-3 1-4 0-7" stroke="#c9b6de" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
           <figcaption>커피</figcaption>
         </figure>
         <figure class="lounge-item">
-          <canvas class="prop" data-prop="sofa" data-scale="3" width="32" height="16" aria-hidden="true"></canvas>
+          <svg class="lprop" viewBox="0 0 64 44" aria-hidden="true">
+            <ellipse cx="32" cy="39" rx="24" ry="2.6" fill="#00000012"/>
+            <rect x="6" y="16" width="52" height="16" rx="7" fill="#f6c9d6" stroke="#5b4459" stroke-width="2.2"/>
+            <rect x="6" y="10" width="52" height="9" rx="4.5" fill="#fadfe6" stroke="#5b4459" stroke-width="2.2"/>
+            <rect x="2" y="18" width="7" height="14" rx="3.5" fill="#eab6c6" stroke="#5b4459" stroke-width="2.2"/>
+            <rect x="55" y="18" width="7" height="14" rx="3.5" fill="#eab6c6" stroke="#5b4459" stroke-width="2.2"/>
+            <rect x="13" y="20" width="16" height="8" rx="3" fill="#fff4f7"/>
+            <rect x="35" y="20" width="16" height="8" rx="3" fill="#fff4f7"/>
+            <rect x="10" y="35" width="4" height="5" rx="2" fill="#c99a6f"/>
+            <rect x="50" y="35" width="4" height="5" rx="2" fill="#c99a6f"/>
+          </svg>
           <figcaption>소파</figcaption>
         </figure>
         <figure class="lounge-item">
           <span class="mail-bubble"><i></i>체험단 회신 확인 중</span>
-          <canvas class="prop" data-prop="mailbox" data-scale="2" width="18" height="24" aria-hidden="true"></canvas>
+          <svg class="lprop" viewBox="0 0 40 48" aria-hidden="true">
+            <ellipse cx="20" cy="44" rx="10" ry="2.2" fill="#00000012"/>
+            <rect x="18" y="33" width="4.6" height="10" rx="2" fill="#8a6a52" stroke="#5b4459" stroke-width="2"/>
+            <rect x="4" y="12" width="32" height="23" rx="5" fill="#f0957c" stroke="#5b4459" stroke-width="2.2"/>
+            <rect x="4" y="12" width="32" height="7" rx="3.4" fill="#f7a892" stroke="#5b4459" stroke-width="2.2"/>
+            <rect x="9" y="21" width="22" height="10" rx="3" fill="#fbe7cf" stroke="#5b4459" stroke-width="1.6"/>
+            <path d="M11 24h14M11 27h9" stroke="#c9bda6" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M32 8v8" stroke="#5b4459" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="33.6" cy="7.4" r="3" fill="#e2604f" stroke="#5b4459" stroke-width="1.8"/>
+          </svg>
           <figcaption>우체통</figcaption>
         </figure>
         <figure class="lounge-item">
-          <canvas class="prop" data-prop="plant" data-scale="2" width="16" height="22" aria-hidden="true"></canvas>
+          <svg class="lprop" viewBox="0 0 40 46" aria-hidden="true">
+            <ellipse cx="20" cy="42" rx="10" ry="2.2" fill="#00000012"/>
+            <path d="M12 30h16l-2 11H14z" fill="#e8b48c" stroke="#5b4459" stroke-width="2.2"/>
+            <rect x="11" y="27" width="18" height="5" rx="2.2" fill="#f4cfa6" stroke="#5b4459" stroke-width="2.2"/>
+            <path d="M20 27V12" stroke="#6aa84f" stroke-width="2.4"/>
+            <ellipse cx="13" cy="12" rx="8" ry="6.4" transform="rotate(-24 13 12)" fill="#8ecb6a" stroke="#5b4459" stroke-width="2"/>
+            <ellipse cx="27" cy="9" rx="8" ry="6.4" transform="rotate(24 27 9)" fill="#a3d982" stroke="#5b4459" stroke-width="2"/>
+            <ellipse cx="20" cy="18" rx="7.6" ry="6" fill="#9ed37a" stroke="#5b4459" stroke-width="2"/>
+            <path d="M15 8.6q2.6 1.8 5.4 0" fill="none" stroke="#c6eaa0" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
           <figcaption>화분</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <!-- 마케팅팀 -->
-    <section class="room" id="room-mkt" data-dept="mkt" style="--accent:#f2a68f">
-      <div class="room-head">
-        <h2><span class="ico">📣</span> 마케팅팀</h2>
-        <span class="room-tag">오늘 신설 · 4명</span>
-      </div>
-      <div class="floor has-decor">
-        <figure class="prop-wrap side"><canvas class="prop" data-prop="whiteboard" width="28" height="20" aria-hidden="true"></canvas><figcaption>이번 주 릴스</figcaption></figure>
-        <div class="stage" id="stage-mkt"></div>
-        <figure class="prop-wrap side"><canvas class="prop" data-prop="plant" width="16" height="22" aria-hidden="true"></canvas><figcaption>화분</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- 상담실 -->
-    <section class="room" id="room-con" data-dept="con" style="--accent:#c0a6d8">
-      <div class="room-head">
-        <h2><span class="ico">🔮</span> 사주·타로·상담실</h2>
-        <span class="room-tag">클로드 Max · 7명</span>
-      </div>
-      <div class="floor has-decor">
-        <figure class="prop-wrap side"><canvas class="prop" data-prop="bookshelf" width="20" height="26" aria-hidden="true"></canvas><figcaption>사주책</figcaption></figure>
-        <div class="stage" id="stage-con"></div>
-        <figure class="prop-wrap side"><canvas class="prop" data-prop="plant" width="16" height="22" aria-hidden="true"></canvas><figcaption>화분</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- 작명·제작실 -->
-    <section class="room" id="room-make" data-dept="make" style="--accent:#ddbd78">
-      <div class="room-head">
-        <h2><span class="ico">🏷️</span> 작명·택일·제작실</h2>
-        <span class="room-tag">클로드 Max · 8명</span>
-      </div>
-      <div class="floor has-decor">
-        <figure class="prop-wrap side"><canvas class="prop" data-prop="easel" width="18" height="24" aria-hidden="true"></canvas><figcaption>작명서</figcaption></figure>
-        <div class="stage" id="stage-make"></div>
-        <figure class="prop-wrap side"><canvas class="prop" data-prop="plant" width="16" height="22" aria-hidden="true"></canvas><figcaption>화분</figcaption></figure>
       </div>
     </section>
   </main>
@@ -421,9 +507,9 @@ body::before{
 <div class="modal" id="modal" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mName">
     <div class="sheet-top" id="sheetTop">
-      <canvas class="sheet-avatar" id="mAvatar" width="34" height="26" aria-hidden="true"></canvas>
+      <div class="sheet-avatar" id="mAvatar" aria-hidden="true"></div>
       <div class="sheet-id">
-        <div class="sheet-dept"><span class="chip" id="mKind">Claude 프로젝트</span><span id="mDept">부서</span></div>
+        <div class="sheet-dept"><span class="chip" id="mDept">부서</span><span class="chip" id="mLead">주관</span><span class="chip" id="mCollab">협업</span></div>
         <h3 id="mName">이름</h3>
         <div class="sheet-status"><i id="mDot"></i><span id="mStatus">근무 중</span></div>
       </div>
@@ -447,196 +533,10 @@ body::before{
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-(function () {
-  "use strict";
-
-  /* ---------------- 데이터 ---------------- */
-  var DEPTS = {
-    ceo:   { label: "대표실", accent: "#e7c47c", grid: null },
-    chief: { label: "총괄실", accent: "#a9cfb0", grid: null },
-    mkt:   { label: "마케팅팀", accent: "#f2a68f", grid: "grid-mkt" },
-    con:   { label: "사주·타로·상담실", accent: "#c0a6d8", grid: "grid-con" },
-    make:  { label: "작명·택일·제작실", accent: "#ddbd78", grid: "grid-make" }
-  };
-  var STATUS = {
-    work:  { label: "근무 중", color: "#79c08a" },
-    focus: { label: "집중",    color: "#e8b75e" },
-    ready: { label: "대기",    color: "#9aa3b8" }
-  };
-  var KIND = {
-    claude: { label: "Claude Max 프로젝트" },
-    aside:  { label: "지식iN · PDF" },
-    luna:   { label: "피클 비서" },
-    owner:  { label: "대표" }
-  };
-
-  // s: 스프라이트 설정 / hair: long,bob,bun,short,pony,cap,hanbok,wavy,hat
-  var STAFF = [
-    { id:"ceo", name:"접월당 쥔님", tag:"대표", dept:"ceo", kind:"owner", status:"work",
-      s:{hair:"long", hairColor:"#2b2430", skin:"#f4cead", outfit:"#4b3b63", accent:"#e3bd6b", chair:"#8d7f9e", item:"crystal", pin:"gold"},
-      duties:["전체 방향·가격·일정 최종 결정","상담 답변 최종 감수","작명·택일 대표 승인"],
-      rules:["결제·발행·삭제는 확인을 받은 뒤에만 진행","AI 초안은 반드시 쥔님이 마지막에 확인","고객 신상은 공개 댓글로 받지 않기"],
-      callLabel:"루나에게 이렇게 말하세요", call:"루나, 오늘 상담 일정이랑 체험단 회신부터 정리해줘." },
-
-    { id:"luna", name:"루나", tag:"총괄 비서", dept:"chief", kind:"luna", status:"work", pickle:true,
-      s:{skin:"#8ccf72", outfit:"#5f9c4f", accent:"#e3bd6b", chair:"#6f6a86", item:"laptop"},
-      duties:["총괄·일정·예약 관리","자사몰 주문·문의 확인","메일 3계정 요약 (매일 10시)","체험단 발송·회신 추적"],
-      rules:["발행·결제·전화는 쥔님 확인 후에만","협찬 메일은 광고로 치우지 말고 따로 보고","막히면 오래 붙잡지 않고 바로 알리기"],
-      callLabel:"루나에게 이렇게 말하세요", call:"루나, 8차 블로거 메일 발송 상태랑 온 회신 정리해줘." },
-
-    { id:"hunter", name:"에러헌터", tag:"QA", dept:"chief", kind:"claude", status:"work",
-      s:{hair:"short", hairColor:"#6b4a2f", skin:"#ffe3cb", outfit:"#ffd39a", accent:"#f6a95e", chair:"#d8b9c9", item:"laptop"},
-      duties:["자사몰·블로그·릴스 초안의 깨진 링크·옛 주소(/store/, /shop/) 사냥","오탈자·가격 오류(19,800↔34,900) 잡기","과장·법적 위험 표현 표시"],
-      rules:["발행 전 링크·가격·날짜 숫자부터 대조","근거 없는 수치·과장 표현은 즉시 반려","모바일·PC 화면 깨짐까지 직접 확인"],
-      callLabel:"클로드 호출 예시", call:"에러헌터, 이 글이랑 링크에 틀린 가격이나 금칙어 없는지 싹 잡아줘." },
-
-    { id:"reels", name:"릴스·인스타 담당", tag:"릴스", dept:"mkt", kind:"claude", status:"work",
-      s:{hair:"bob", hairColor:"#3a2a2a", skin:"#f6d2b2", outfit:"#e2795f", accent:"#ffd166", chair:"#bd8f83", item:"laptop", accessory:"headphones", streak:"#f19ab0"},
-      duties:["릴스 대본·자막·캡션","첫 3초 훅 3안","카드뉴스 6장 기획","스레드 짧은 글"],
-      rules:["첫 3초 훅 → 전개 → 반전 → 저장 유도, 장면표로 정리","카드뉴스 표지 15자, 2~5장은 3줄 이내","본문 해시태그 남발 금지, 맨 아래 3~5개만"],
-      callLabel:"클로드 호출 예시", call:"릴스 담당, 2027 신년운세 30초 대본. 3초 훅 3안이랑 장면표로." },
-
-    { id:"blog", name:"블로그 작가", tag:"블로그", dept:"mkt", kind:"claude", status:"focus",
-      s:{hair:"bun", hairColor:"#4a3527", skin:"#f3cba9", outfit:"#7fa87f", accent:"#e9dfa6", chair:"#9aa88a", item:"laptop", accessory:"glasses"},
-      duties:["네이버 블로그 SEO 글","공백 제외 1,500자·소제목 4개","사진 자리 6곳 표시","FAQ 3개와 답"],
-      rules:["제목 앞쪽에 핵심 키워드, 30자 안팎","첫 문단에 검색자가 궁금한 답부터","확인 안 된 수치·후기는 [확인 필요]로"],
-      callLabel:"클로드 호출 예시", call:"블로그 작가, '온라인 사주 잘 보는 곳'으로 1,500자 글 써줘." },
-
-    { id:"youtube", name:"유튜브 담당", tag:"유튜브", dept:"mkt", kind:"claude", status:"work",
-      s:{hair:"cap", hairColor:"#2e2a33", capColor:"#e0b05a", skin:"#eec39c", outfit:"#41537a", accent:"#8fb6d9", chair:"#7f8aa6", item:"laptop"},
-      duties:["쇼츠 60초 대본","롱폼 기획·타임스탬프","제목·썸네일 문구 3안"],
-      rules:["쇼츠는 첫 3초 이탈 방지 + 인사이트 하나","롱폼은 목차별 타임스탬프 대본으로","낚시성 제목 금지, 설명란에 상담 안내 고정"],
-      callLabel:"클로드 호출 예시", call:"유튜브 담당, '자미두수 5분 요약' 롱폼 대본 타임스탬프로." },
-
-    { id:"aside", name:"어사이드", tag:"지식iN", dept:"mkt", kind:"aside", status:"ready",
-      s:{hair:"wavy", hairColor:"#b9a7d6", skin:"#f6d2b2", outfit:"#88c4b4", accent:"#f0cf85", chair:"#8fada2", item:"tablet", accessory:"glasses"},
-      duties:["지식iN 답변 (감명·택일)","PDF 조판 보조","접월당 양식·로고 입히기"],
-      rules:["지식iN은 감명·택일만, 개인정보 공개 요구 금지","클로드가 뽑은 본문을 받아 양식 PDF로","확장 한자 폰트 고정, 이름 없으면 '고객님'"],
-      callLabel:"어사이드 호출 예시", call:"어사이드, 이 감명서 본문으로 접월당 양식 PDF 만들어줘." },
-
-    { id:"call", name:"사주 전화·채팅", tag:"사주 실시간", dept:"con", kind:"claude", status:"work",
-      s:{hair:"long", hairColor:"#332b3a", skin:"#f4cead", outfit:"#8a6fa8", accent:"#e3bd6b", chair:"#8d7f9e", item:"laptop", accessory:"headset"},
-      duties:["전화·채팅 즉답용 단문","결론 → 이유 → 한 줄 조언","150~200자"],
-      rules:["결론(시기·가능성)부터 말하기","AI 인사·'원하시면~' 꼬리말 금지","원국 근거 없이 단정하지 않기"],
-      callLabel:"클로드 호출 예시", call:"사주 전화상담, 1990.2.4 여성, 이직 시기. 바로 말할 180자로." },
-
-    { id:"precise", name:"사주 정밀해석", tag:"사주 정밀", dept:"con", kind:"claude", status:"focus",
-      s:{hair:"bob", hairColor:"#2c2a38", skin:"#f3cba9", outfit:"#4a5a7a", accent:"#cbd6ea", chair:"#7f8aa6", item:"laptop", accessory:"glasses"},
-      duties:["고객에게 보낼 300~500자 답변","3문단: 결론·시기 / 근거·주의 / 현실 조언","소제목 없는 서술형"],
-      rules:["공백 포함 300~500자 지키기","첫 문단에 결론과 시기를 먼저","원국·오행·대운 근거를 한글로 풀어 쓰기"],
-      callLabel:"클로드 호출 예시", call:"사주 정밀, 아래 원국과 질문으로 300~500자 답변 써줘." },
-
-    { id:"match", name:"사주 궁합", tag:"궁합", dept:"con", kind:"claude", status:"work",
-      s:{hair:"pony", hairColor:"#4b2f36", skin:"#f6d2b2", outfit:"#d98b8b", accent:"#ffd9c7", chair:"#bd8f83", item:"laptop", pin:"heart"},
-      duties:["궁합 100점 평가","결별 위험·경제권 판단","시기별 흐름"],
-      rules:["100점의 기준과 근거를 같이 쓰기","결별 위험은 시기까지 짚기","상대를 비방하거나 단정하지 않기"],
-      callLabel:"클로드 호출 예시", call:"사주 궁합, 두 사람 원국으로 100점 평가랑 결별 위험 시기." },
-
-    { id:"zw_call", name:"자미두수 전화·채팅", tag:"자미두수", dept:"con", kind:"claude", status:"work",
-      s:{hair:"bun", hairColor:"#2a2f3f", skin:"#eec39c", outfit:"#55607f", accent:"#b8c6e8", chair:"#7f8aa6", item:"star", accessory:"headset"},
-      duties:["명반·질문으로 150~250자 즉답","결론 → 근거 → 현실 행동"],
-      rules:["삼합파·생년사화 기준으로","사주 용어 섞지 않기","150~250자 안으로 짧게"],
-      callLabel:"클로드 호출 예시", call:"자미두수 채팅, 명반이랑 질문 넣었어. 200자로 답해줘." },
-
-    { id:"zw_precise", name:"자미두수 정밀", tag:"자미두수", dept:"con", kind:"claude", status:"focus",
-      s:{hair:"long", hairColor:"#3a2b45", skin:"#f3cba9", outfit:"#7a5f9e", accent:"#f0cf85", chair:"#8d7f9e", item:"star", accessory:"glasses"},
-      duties:["추가질문 정밀 해석","4단: 결론 → 삼방사정·사화 → 시기 흐름 → 조언"],
-      rules:["4단 구조 그대로 지키기","근거가 되는 궁·성을 짚어 주기","미신적 공포 조장 금지"],
-      callLabel:"클로드 호출 예시", call:"자미두수 정밀, 재물운 추가질문. 4단으로 정리해줘." },
-
-    { id:"tarot", name:"타로 상담", tag:"타로", dept:"con", kind:"claude", status:"work",
-      s:{hair:"long", hairColor:"#2b2430", skin:"#f6d2b2", outfit:"#a5504f", accent:"#f0cf85", chair:"#a8887f", item:"cards", pin:"moon"},
-      duties:["무료 간결 리딩","유료 7단 흐름","펫타로"],
-      rules:["공감 → 카드 3장 → 7단 흐름 → 현실 조언","카드 이름과 정·역방향 명시","무료는 3문장 이내"],
-      callLabel:"클로드 호출 예시", call:"타로 유료상담, 연애 질문. 카드 3장 뽑아서 7단으로." },
-
-    { id:"face", name:"마의관상 상담", tag:"관상", dept:"con", kind:"claude", status:"work",
-      s:{hair:"hanbok", hairColor:"#2f2a30", skin:"#f3cba9", outfit:"#5f8a78", accent:"#e3bd6b", chair:"#8f9a86", item:"mirror"},
-      duties:["마의상법 삼정·오관·십이궁","200~320자 구어체","핑퐁 질문"],
-      rules:["사주·타로 용어 섞지 않기","외모 평가가 아니라 기질·흐름 중심","200~320자, 질문은 한 번에 하나"],
-      callLabel:"클로드 호출 예시", call:"관상 상담, 얼굴 특징 설명할게. 마의상법으로 300자." },
-
-    { id:"rename", name:"개명감명", tag:"감명", dept:"make", kind:"claude", status:"work",
-      s:{hair:"bun", hairColor:"#3a2d26", skin:"#f4cead", outfit:"#4f9c96", accent:"#e3bd6b", chair:"#8fada2", item:"brush"},
-      duties:["현재 이름 감명","81수리·음령·자원오행","유지 / 부분 보완 / 개명 검토"],
-      rules:["첫 문단에 유지·보완·개명 검토 결론","개명을 강요하지 않기","불용문자·인명용 한자 확인"],
-      callLabel:"클로드 호출 예시", call:"개명감명, 현재 이름 한글·한자랑 생년월일시로 감명해줘." },
-
-    { id:"baby", name:"작명·신생아", tag:"작명", dept:"make", kind:"claude", status:"work",
-      s:{hair:"bob", hairColor:"#5a3b2e", skin:"#f6d2b2", outfit:"#e8a9b8", accent:"#fff1d0", chair:"#c094a3", item:"book", pin:"heart"},
-      duties:["추천 이름 3~5안","사주 보완 이유·획수","사격수리 4운"],
-      rules:["초년·청년·장년·말년 4운까지 보기","본관·형제순위·동명이인 확인","확인 안 된 획수는 [확인 필요]로"],
-      callLabel:"클로드 호출 예시", call:"작명, 2026년생 남아. 성씨 김, 용신 화. 이름 5안 부탁해." },
-
-    { id:"brand", name:"상호·브랜드", tag:"상호", dept:"make", kind:"claude", status:"ready",
-      s:{hair:"short", hairColor:"#2e2a33", skin:"#eec39c", outfit:"#c9a24b", accent:"#fff1d0", chair:"#a89a6f", item:"sign"},
-      duties:["상호 3안","수리·발음 이유","업종 검색 충돌 확인"],
-      rules:["대표 사주와 업종을 같이 보기","3안마다 이유를 한 줄씩","상표 등록 가능성은 단정하지 않기"],
-      callLabel:"클로드 호출 예시", call:"상호, 카페 업종이고 대표 생년월일시는 이거야. 3안 뽑아줘." },
-
-    { id:"taekil", name:"길일 택일", tag:"택일", dept:"make", kind:"claude", status:"work",
-      s:{hair:"bun", hairColor:"#3b3327", skin:"#f3cba9", outfit:"#8a9a5b", accent:"#fff1d0", chair:"#9aa88a", item:"calendar"},
-      duties:["개업·계약·이사·결혼 길일","1~3순위","피할 날·시간대"],
-      rules:["생기복덕·황도일·삼살방 기준","좋은 날만 말고 피할 날도 같이","출산택일은 다루지 않기"],
-      callLabel:"클로드 호출 예시", call:"택일, 12월 개업일 1~3순위랑 피할 날·시간 알려줘." },
-
-    { id:"fungsui", name:"풍수지리", tag:"풍수", dept:"make", kind:"claude", status:"work",
-      s:{hair:"short", hairColor:"#4a3b2e", skin:"#eec39c", outfit:"#8a6a52", accent:"#d9c39a", chair:"#9a8a76", item:"compass"},
-      duties:["용신·기신 방위","주거·사무실 배치","색·소품 제안"],
-      rules:["양택 풍수 기준, 실천 가능한 것만","동선을 먼저 보고 배치 제안","미신적 공포 조장 금지"],
-      callLabel:"클로드 호출 예시", call:"풍수, 원룸 책상 방향이랑 침대 위치 봐줘. 용신은 수." },
-
-    { id:"shorts", name:"운세쇼츠 멘트", tag:"숏폼", dept:"make", kind:"claude", status:"work",
-      s:{hair:"cap", hairColor:"#2e2a33", capColor:"#e08a4f", skin:"#f6d2b2", outfit:"#e39a5f", accent:"#ffe3a8", chair:"#b0906f", item:"clapper"},
-      duties:["50~70초 6단 대본","경고·반전·사례","댓글·프로필 유도"],
-      rules:["첫 3초 후킹 → 반전 → 사례 → 근거 → 댓글 → 프로필","6단 구조 고정","과장·공포 표현 금지"],
-      callLabel:"클로드 호출 예시", call:"운세쇼츠, 2027 정미년 뱀띠 재물운 60초 대본 6단으로." },
-
-    { id:"cardnews", name:"카드뉴스 생성", tag:"카드뉴스", dept:"make", kind:"claude", status:"focus",
-      s:{hair:"pony", hairColor:"#332b3a", skin:"#f4cead", outfit:"#6f7fc4", accent:"#f3c7e0", chair:"#8a86a8", item:"tablet"},
-      duties:["12별자리 운세","3:4 파스텔 카드뉴스 HTML","행운 아이템·색·숫자"],
-      rules:["표지 → 핵심 4장 → 마무리 6장","그림은 직접 못 그리니 이미지 자리 표시","행운 아이템·색·숫자 꼭 넣기"],
-      callLabel:"클로드 호출 예시", call:"카드뉴스, 12월 물병자리 운세 6장 HTML로 만들어줘." },
-
-    { id:"ebook", name:"사주 전자책 제작기", tag:"전자책", dept:"make", kind:"claude", status:"work",
-      s:{hair:"bun", hairColor:"#2b2430", skin:"#f3cba9", outfit:"#4a4650", accent:"#e3bd6b", chair:"#8a8694", item:"book"},
-      duties:["전자책 목차·본문","60p 구성","조판·표지 지시"],
-      rules:["목차부터 잡고 본문 쓰기","장마다 실제 사례 하나","저작권·면책 문구 고정"],
-      callLabel:"클로드 호출 예시", call:"전자책, '2027 정미년 신년운세' 60p 목차부터 잡아줘." }
-  ];
-
-  var byId = {};
-  STAFF.forEach(function (s) { byId[s.id] = s; });
-
-  // 말풍선 대사
-  var SAY = {
-    ceo:    ["오늘 방향 정하자", "가격 최종 확인!", "차 한 잔 하자~"],
-    luna:   ["메일 3함 확인 중", "일정 정리 중~", "회신 왔나 볼까"],
-    reels:  ["릴스 기획 중!", "3초 훅 고민 중", "대본 쓰는 중"],
-    blog:   ["블로그 초안 쓰는 중", "1,500자 채우는 중", "소제목 짜는 중"],
-    youtube:["쇼츠 대본 쓰는 중", "타임스탬프 정리 중"],
-    aside:  ["지식iN 답변 중", "PDF 조판 중"],
-    call:   ["사주 보는 중", "전화 상담 중", "결론부터 말하는 중"],
-    precise:["정밀 해석 중", "300자 맞추는 중"],
-    match:  ["궁합 보는 중", "100점 매기는 중"],
-    zw_call:["자미두수 보는 중", "명반 읽는 중"],
-    zw_precise:["정밀 풀이 중", "사화 보는 중"],
-    tarot:  ["카드 뽑는 중", "리딩 정리 중"],
-    face:   ["관상 보는 중", "삼정 보는 중"],
-    rename: ["감명 중", "81수리 세는 중"],
-    baby:   ["이름 짓는 중", "사격수리 보는 중"],
-    brand:  ["상호 짓는 중", "수리 맞추는 중"],
-    taekil: ["길일 찾는 중", "황도일 보는 중"],
-    fungsui:["방위 보는 중", "동선 보는 중"],
-    shorts: ["숏폼 대본 중", "6단 구성 중"],
-    cardnews:["카드뉴스 만드는 중", "파스텔 고르는 중"],
-    ebook:  ["전자책 쓰는 중", "목차 잡는 중"]
-  };
-  var WANDER = ["잠깐 산책~", "커피 한 잔~", "확인하러 갈까", "음~ 좋아", "여기 앉을까"];
-
-  /* ---------------- 말랑 도트 그리기 도구 ---------------- */
-  var INK = "#5a4436";
-  var SKIN = "#ffe3cb";
+(function (global) {
+  var INK = "#5b4459";
+  var O = 'stroke="' + INK + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+  var OF = 'stroke="' + INK + '" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
 
   function shade(hex, amt) {
     var n = parseInt(hex.slice(1), 16);
@@ -644,488 +544,853 @@ body::before{
     function f(v) { v = v + amt; return v < 0 ? 0 : (v > 255 ? 255 : v); }
     return "#" + [f(r), f(g), f(b)].map(function (v) { return v.toString(16).padStart(2, "0"); }).join("");
   }
-  function paint(g, rects, outline) {
-    var i, q;
-    if (outline) {
-      g.fillStyle = outline;
-      for (i = 0; i < rects.length; i++) { q = rects[i]; g.fillRect(q[0] - 1, q[1] - 1, q[2] + 2, q[3] + 2); }
-    }
-    for (i = 0; i < rects.length; i++) { q = rects[i]; g.fillStyle = q[4]; g.fillRect(q[0], q[1], q[2], q[3]); }
-  }
-  function ell(g, cx, cy, rx, ry, color, outline) {
-    var w, y;
-    if (outline) {
-      g.fillStyle = outline;
-      for (y = -ry - 1; y <= ry + 1; y++) {
-        w = Math.round((rx + 1) * Math.sqrt(Math.max(0, 1 - (y * y) / ((ry + 1) * (ry + 1)))));
-        if (w > 0) g.fillRect(cx - w, cy + y, w * 2 + 1, 1);
-      }
-    }
-    g.fillStyle = color;
-    for (y = -ry; y <= ry; y++) {
-      w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (y * y) / (ry * ry))));
-      if (w > 0) g.fillRect(cx - w, cy + y, w * 2 + 1, 1);
-    }
-  }
 
-  /* 캐릭터별 귀·옷·소품 */
-  var LOOKS = {
-    ceo:      { ears:"bunny", outfit:"#c9b6e4", hair:"#463040", ribbon:"#ffc2d2", moon:true },
-    luna:     { ears:"leaf" },
-    hunter:   { ears:"fox",   outfit:"#ffd39a", hair:"#6b4a2f", glasses:true, magnifier:true },
-    reels:    { ears:"cat",   outfit:"#ffb3a7", hair:"#463433", headphones:"#ffe08a", ribbon:"#ffe08a" },
-    blog:     { ears:"bear",  outfit:"#a9d8b4", hair:"#5c4331", glasses:true },
-    youtube:  { ears:"fox",   outfit:"#a8c8ee", hair:"#3f3a4a" },
-    aside:    { ears:"otter", outfit:"#a4d8cb", hair:"#8a6fa0", glasses:true },
-    call:     { ears:"cat",   outfit:"#c2ade0", hair:"#463244", headset:"#ffe08a" },
-    precise:  { ears:"bunny", outfit:"#adc0e4", hair:"#3d3648", glasses:true },
-    match:    { ears:"fox",   outfit:"#ffbcc9", hair:"#5a3a3a", ribbon:"#fff0a8" },
-    zw_call:  { ears:"cat",   outfit:"#a9bce8", hair:"#39415c", headset:"#ffe08a" },
-    zw_precise:{ ears:"bear", outfit:"#c6b2e6", hair:"#4a3a5e", glasses:true },
-    tarot:    { ears:"cat",   outfit:"#f0a0a2", hair:"#3f2f3c", ribbon:"#ffe0a0" },
-    face:     { ears:"bunny", outfit:"#a9cdb4", hair:"#3f3a42" },
-    rename:   { ears:"bear",  outfit:"#9fd6cf", hair:"#5a4433" },
-    baby:     { ears:"chick", outfit:"#ffc2d4", hair:"#8a5a3f", ribbon:"#fff2b8" },
-    brand:    { ears:"bear",  outfit:"#f0cf8a", hair:"#4a3b33" },
-    taekil:   { ears:"bunny", outfit:"#bfd49a", hair:"#5b4c33" },
-    fungsui:  { ears:"otter", outfit:"#d9bfa2", hair:"#5c4a3a" },
-    shorts:   { ears:"fox",   outfit:"#ffc08a", hair:"#4a3b3b" },
-    cardnews: { ears:"cat",   outfit:"#b9c0f0", hair:"#4a3f5c", ribbon:"#ffd6eb" },
-    ebook:    { ears:"bear",  outfit:"#c3bcc6", hair:"#433a44", glasses:true }
+  var SPECIES = {
+    bear:     { fur: "#d9b48c", fur2: "#f7e3cd" },
+    fox:      { fur: "#eab27a", fur2: "#fff6ea" },
+    rabbit:   { fur: "#f8f2ea", fur2: "#ffd9e2" },
+    chick:    { fur: "#fbe08a", fur2: "#fff3c9" },
+    penguin:  { fur: "#5b5b80", fur2: "#fffaf3" },
+    hamster:  { fur: "#f4e0c8", fur2: "#fff8ee" },
+    cat:      { fur: "#e9d3b8", fur2: "#fff8ee" },
+    robot:    { fur: "#e7e4f2", fur2: "#c9c4dd" },
+    butterfly:{ fur: "#f3e3fa", fur2: "#d9bdf0" },
+    pickle:   { fur: "#9ed37a", fur2: "#c9ea9f" },
+    human:    { fur: "#f8d8bd", fur2: "#4a3a5e" }
   };
 
-  function drawEars(g, kind, fur, inner) {
-    if (kind === "cat") {
-      paint(g, [[7, 1, 6, 8, fur], [9, 4, 2, 4, inner], [21, 1, 6, 8, fur], [23, 4, 2, 4, inner]], INK);
-    } else if (kind === "bunny") {
-      ell(g, 11, 5, 2, 7, fur, INK);
-      ell(g, 23, 5, 2, 7, fur, INK);
-      ell(g, 11, 5, 1, 4, inner);
-      ell(g, 23, 5, 1, 4, inner);
-    } else if (kind === "bear") {
-      ell(g, 9, 7, 4, 4, fur, INK);
-      ell(g, 25, 7, 4, 4, fur, INK);
-      ell(g, 9, 7, 2, 2, inner);
-      ell(g, 25, 7, 2, 2, inner);
-    } else if (kind === "fox") {
-      paint(g, [[7, 0, 6, 9, fur], [21, 0, 6, 9, fur], [9, 4, 2, 4, inner], [23, 4, 2, 4, inner]], INK);
-    } else if (kind === "chick") {
-      paint(g, [[16, 0, 3, 4, fur], [13, 2, 2, 2, fur], [20, 2, 2, 2, fur]], INK);
-    } else if (kind === "otter") {
-      ell(g, 9, 7, 3, 3, fur, INK);
-      ell(g, 25, 7, 3, 3, fur, INK);
-    }
+  function eyes(ey, dx, delay) {
+    var a = 'style="animation-delay:' + (-(delay || 0)) + 's"';
+    return '<g class="eyes">' +
+      '<ellipse class="eye" ' + a + ' cx="' + (32 - dx) + '" cy="' + ey + '" rx="2.7" ry="3.4" fill="#463049"/>' +
+      '<ellipse class="eye" ' + a + ' cx="' + (32 + dx) + '" cy="' + ey + '" rx="2.7" ry="3.4" fill="#463049"/>' +
+      '<circle cx="' + (32 - dx + 0.9) + '" cy="' + (ey - 1.3) + '" r="1.05" fill="#fff"/>' +
+      '<circle cx="' + (32 + dx + 0.9) + '" cy="' + (ey - 1.3) + '" r="1.05" fill="#fff"/>' +
+      '</g>' +
+      '<ellipse cx="' + (32 - dx - 8.6) + '" cy="' + (ey + 4.6) + '" rx="3.7" ry="2.3" fill="#f3a7b6" opacity=".55"/>' +
+      '<ellipse cx="' + (32 + dx + 8.6) + '" cy="' + (ey + 4.6) + '" rx="3.7" ry="2.3" fill="#f3a7b6" opacity=".55"/>';
   }
 
-  /* 말랑 2등신 캐릭터 — opt: {walking, phase, seated, avatar} */
-  function drawChibi(g, st, t, opt) {
-    opt = opt || {};
-    var look = LOOKS[st.id] || {};
-    var s = st.s;
-    var walking = !!opt.walking, seated = !!opt.seated, avatar = !!opt.avatar;
-    var phase = opt.phase || 0;
-    var step = walking ? (Math.floor(phase) % 2) : 0;
-    var bob = walking ? step : ((Math.floor(t / 1.15 + (st.id.length % 5)) % 2) ? 0 : 1);
-    var blink = (Math.floor(t / 0.12) + st.id.length * 3) % 44 === 0;
-    var hy = avatar ? 0 : bob;
-    var hairC = look.hair || s.hairColor || "#4a362a";
-    var outfit = look.outfit || s.outfit || "#e8c9a0";
-    var inner = "#ffc3d0";
-
-    g.clearRect(0, 0, 34, 40);
-
-    if (seated) ell(g, 17, 27, 10, 11, s.chair || "#cbb8d8", INK);
-    else if (!avatar) { g.fillStyle = "#00000012"; g.fillRect(10, 37, 15, 2); }
-
-    if (!seated && !avatar) {
-      var l = walking ? step : 0;
-      ell(g, 13 + l, 35, 2, 2, "#7b5c48", INK);
-      ell(g, 21 - l, 35, 2, 2, "#7b5c48", INK);
-      paint(g, [[12 + l, 31, 3, 4, shade(outfit, -20)], [19 - l, 31, 3, 4, shade(outfit, -20)]], INK);
-    }
-
-    // 몸통 (둥근 원피스)
-    ell(g, 17, 28 + hy, 8, 7, outfit, INK);
-    g.fillStyle = shade(outfit, 30); g.fillRect(14, 22 + hy, 7, 2);
-    g.fillStyle = shade(outfit, -16); g.fillRect(16, 25 + hy, 3, 1);
-
-    // 팔
-    var sw = walking ? step : 0;
-    ell(g, 8, 27 + hy + sw, 2, 3, outfit, INK);
-    ell(g, 26, 27 + hy - sw, 2, 3, outfit, INK);
-    ell(g, 8, 30 + hy + sw, 2, 1, SKIN);
-    ell(g, 26, 30 + hy - sw, 2, 1, SKIN);
-    if (look.magnifier) {
-      g.fillStyle = "#a8e0f2"; g.fillRect(24, 28 + hy, 4, 4);
-      g.fillStyle = INK; g.fillRect(24, 27 + hy, 4, 1); g.fillRect(23, 32 + hy, 2, 1);
-    }
-
-    // 귀 · 머리 · 얼굴
-    drawEars(g, look.ears || "cat", hairC, inner);
-    ell(g, 17, 12 + hy, 11, 10, hairC, INK);
-    ell(g, 17, 15 + hy, 8, 7, SKIN);
-    g.fillStyle = hairC;
-    g.fillRect(9, 7 + hy, 16, 3);
-    g.fillRect(10, 10 + hy, 2, 2); g.fillRect(14, 10 + hy, 2, 3);
-    g.fillRect(18, 10 + hy, 2, 2); g.fillRect(22, 10 + hy, 2, 3);
-    g.fillRect(7, 10 + hy, 2, 9); g.fillRect(25, 10 + hy, 2, 9);
-    g.fillStyle = shade(hairC, 34); g.fillRect(11, 6 + hy, 6, 1);
-
-    var ey = 13 + hy;
-    if (blink) {
-      g.fillStyle = "#43303a"; g.fillRect(12, ey + 2, 3, 1); g.fillRect(20, ey + 2, 3, 1);
-    } else {
-      g.fillStyle = "#43303a"; g.fillRect(11, ey, 4, 5); g.fillRect(19, ey, 4, 5);
-      g.fillStyle = "#ffffff"; g.fillRect(11, ey, 2, 2); g.fillRect(19, ey, 2, 2);
-      g.fillStyle = "#c8a8e8"; g.fillRect(13, ey + 3, 1, 1); g.fillRect(21, ey + 3, 1, 1);
-    }
-    g.fillStyle = "#ffb6c4"; g.fillRect(8, ey + 4, 3, 2); g.fillRect(23, ey + 4, 3, 2);
-    g.fillStyle = "#c4756b"; g.fillRect(16, ey + 6, 2, 1); g.fillRect(15, ey + 5, 1, 1); g.fillRect(18, ey + 5, 1, 1);
-
-    if (look.ribbon) {
-      paint(g, [[23, 4 + hy, 4, 3, look.ribbon], [22, 3 + hy, 1, 3, look.ribbon], [26, 7 + hy, 2, 2, look.ribbon]], INK);
-    }
-    if (look.moon) {
-      g.fillStyle = "#ffe9a8"; g.fillRect(7, 7 + hy, 4, 4);
-      g.fillStyle = hairC; g.fillRect(8, 7 + hy, 3, 2);
-      g.fillStyle = "#fff6d0"; g.fillRect(7, 7 + hy, 1, 1);
-    }
-    if (look.glasses) {
-      g.fillStyle = "#7a5a42";
-      g.fillRect(10, ey - 1, 6, 1); g.fillRect(10, ey - 1, 1, 7); g.fillRect(15, ey - 1, 1, 7);
-      g.fillRect(19, ey - 1, 6, 1); g.fillRect(19, ey - 1, 1, 7); g.fillRect(24, ey - 1, 1, 7);
-      g.fillRect(16, ey + 1, 3, 1);
-    }
-    if (look.headset) {
-      g.fillStyle = "#7a5a42";
-      g.fillRect(6, 4 + hy, 22, 1);
-      g.fillRect(5, 10 + hy, 2, 6);
-      g.fillRect(5, 15 + hy, 5, 1);
-      g.fillStyle = look.headset; g.fillRect(8, 15 + hy, 1, 1);
-    }
-    if (look.headphones) {
-      g.fillStyle = "#7a5a42";
-      g.fillRect(6, 3 + hy, 22, 1);
-      g.fillRect(4, 9 + hy, 3, 8);
-      g.fillRect(27, 9 + hy, 3, 8);
-      g.fillStyle = look.headphones; g.fillRect(5, 11 + hy, 1, 3); g.fillRect(28, 11 + hy, 1, 3);
-    }
-
-    if (seated) {
-      paint(g, [
-        [1, 31, 32, 3, "#e2b487"], [1, 31, 32, 1, "#f4cfa6"],
-        [3, 34, 3, 6, "#c99a6f"], [28, 34, 3, 6, "#c99a6f"]
-      ], INK);
-      paint(g, [[12, 26, 10, 5, "#9c93a2"], [13, 27, 8, 3, "#bfe8d6"]], INK);
-      g.fillStyle = "#fffdf5"; g.fillRect(25, 28, 3, 3);
-    }
+  function smile(cy) {
+    return '<path d="M29.2 ' + cy + ' q2.8 2.6 5.6 0" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round"/>';
   }
 
-  /* 모달 아바타 (34x26) */
-  function drawAvatar(g, st) {
-    var look = LOOKS[st.id] || {};
-    var s = st.s;
-    var hairC = look.hair || s.hairColor || "#4a362a";
-    var outfit = look.outfit || s.outfit || "#e8c9a0";
-    var ey = 13;
-    g.clearRect(0, 0, 34, 26);
-    ell(g, 17, 26, 9, 8, outfit, INK);
-    g.fillStyle = shade(outfit, 30); g.fillRect(14, 20, 7, 2);
-    drawEars(g, look.ears || "cat", hairC, "#ffc3d0");
-    ell(g, 17, 12, 11, 10, hairC, INK);
-    ell(g, 17, 15, 8, 7, SKIN);
-    g.fillStyle = hairC;
-    g.fillRect(9, 7, 16, 3);
-    g.fillRect(10, 10, 2, 2); g.fillRect(14, 10, 2, 3);
-    g.fillRect(18, 10, 2, 2); g.fillRect(22, 10, 2, 3);
-    g.fillRect(7, 10, 2, 9); g.fillRect(25, 10, 2, 9);
-    g.fillStyle = shade(hairC, 34); g.fillRect(11, 6, 6, 1);
-    g.fillStyle = "#43303a"; g.fillRect(11, ey, 4, 5); g.fillRect(19, ey, 4, 5);
-    g.fillStyle = "#ffffff"; g.fillRect(11, ey, 2, 2); g.fillRect(19, ey, 2, 2);
-    g.fillStyle = "#c8a8e8"; g.fillRect(13, ey + 3, 1, 1); g.fillRect(21, ey + 3, 1, 1);
-    g.fillStyle = "#ffb6c4"; g.fillRect(8, ey + 4, 3, 2); g.fillRect(23, ey + 4, 3, 2);
-    g.fillStyle = "#c4756b"; g.fillRect(16, ey + 6, 2, 1); g.fillRect(15, ey + 5, 1, 1); g.fillRect(18, ey + 5, 1, 1);
-    if (look.ribbon) paint(g, [[23, 4, 4, 3, look.ribbon], [22, 3, 1, 3, look.ribbon], [26, 7, 2, 2, look.ribbon]], INK);
-    if (look.moon) {
-      g.fillStyle = "#ffe9a8"; g.fillRect(7, 7, 4, 4);
-      g.fillStyle = hairC; g.fillRect(8, 7, 3, 2);
-    }
-    if (look.glasses) {
-      g.fillStyle = "#7a5a42";
-      g.fillRect(10, ey - 1, 6, 1); g.fillRect(10, ey - 1, 1, 7); g.fillRect(15, ey - 1, 1, 7);
-      g.fillRect(19, ey - 1, 6, 1); g.fillRect(19, ey - 1, 1, 7); g.fillRect(24, ey - 1, 1, 7);
-      g.fillRect(16, ey + 1, 3, 1);
-    }
+  function nose(cy) {
+    return '<path d="M29.9 ' + cy + ' q2.1 -1.7 4.2 0 q-0.5 2.5 -2.1 2.5 q-1.6 0 -2.1 -2.5z" fill="#8a5f6b" stroke="' + INK + '" stroke-width="1.1"/>';
   }
 
-  /* 루나 — 동글동글 ㄹ 피클 */
-  function lunaBody(g, t, dy, hops) {
-    var g1 = "#93d97c", g2 = "#66b656", g3 = "#bdea9f";
-    ell(g, 14, 11 + dy, 7, 5, g1, INK);
-    ell(g, 22, 15 + dy, 3, 6, g1, INK);
-    ell(g, 17, 20 + dy, 6, 3, g1, INK);
-    ell(g, 12, 24 + dy, 3, 5, g1, INK);
-    ell(g, 17, 30 + dy, 7, 4, g1, INK);
-    g.fillStyle = g3;
-    g.fillRect(10, 8 + dy, 4, 1); g.fillRect(12, 18 + dy, 4, 1); g.fillRect(12, 27 + dy, 4, 1);
-    g.fillStyle = g2;
-    g.fillRect(21, 17 + dy, 2, 1); g.fillRect(21, 28 + dy, 2, 1);
-
-    var blink = (Math.floor(t / 0.12) + 5) % 44 === 0;
-    if (blink) {
-      g.fillStyle = "#3b2a33"; g.fillRect(11, 12 + dy, 3, 1); g.fillRect(17, 12 + dy, 3, 1);
-    } else {
-      g.fillStyle = "#3b2a33"; g.fillRect(11, 10 + dy, 3, 4); g.fillRect(17, 10 + dy, 3, 4);
-      g.fillStyle = "#ffffff"; g.fillRect(11, 10 + dy, 1, 1); g.fillRect(17, 10 + dy, 1, 1);
-    }
-    g.fillStyle = "#ffb3c1"; g.fillRect(8, 14 + dy, 2, 1); g.fillRect(21, 14 + dy, 2, 1);
-    g.fillStyle = "#c4756b"; g.fillRect(15, 15 + dy, 2, 1);
-    // 새싹
-    paint(g, [[16, 3 + dy, 2, 3, g2], [18, 2 + dy, 3, 1, g3], [16, 5 + dy, 1, 1, g3]], INK);
-    return { hop: hops };
+  function legs(outfit, belly, o) {
+    return '<g class="legs">' +
+      '<rect x="23.4" y="60" width="7.6" height="14" rx="3.8" fill="' + shade(outfit, -26) + '" ' + o + '/>' +
+      '<rect x="33" y="60" width="7.6" height="14" rx="3.8" fill="' + shade(outfit, -26) + '" ' + o + '/>' +
+      '<ellipse cx="26" cy="74.4" rx="5.6" ry="3.4" fill="' + belly + '" ' + o + '/>' +
+      '<ellipse cx="38" cy="74.4" rx="5.6" ry="3.4" fill="' + belly + '" ' + o + '/>' +
+      '</g>';
   }
 
-  function drawLuna(g, st, t, opt) {
-    opt = opt || {};
-    g.clearRect(0, 0, 34, 40);
-    var walking = !!opt.walking, seated = !!opt.seated, avatar = !!opt.avatar;
-    var phase = opt.phase || 0;
-    var hop = walking ? (Math.floor(phase) % 2) : 0;
-    var dy = walking ? (hop ? -2 : 0) : ((Math.floor(t / 1.2) % 2) ? 0 : 1);
-
-    if (avatar) {
-      lunaBody(g, t, -4, 0);
-      return;
-    }
-    if (seated) ell(g, 17, 26, 10, 11, "#cbb8d8", INK);
-    else { g.fillStyle = "#00000012"; g.fillRect(11, 34, 13, 2); }
-
-    lunaBody(g, t, dy - 1, hop);
-
-    g.fillStyle = "#66b656";
-    paint(g, [
-      [13 + (hop ? 0 : 1), 33, 3, 4, "#66b656"],
-      [18 - (hop ? 0 : 1), 33, 3, 4, "#66b656"]
-    ], INK);
-
-    if (seated) {
-      paint(g, [
-        [1, 31, 32, 3, "#e2b487"], [1, 31, 32, 1, "#f4cfa6"],
-        [3, 34, 3, 6, "#c99a6f"], [28, 34, 3, 6, "#c99a6f"]
-      ], INK);
-      paint(g, [[12, 26, 10, 5, "#9c93a2"], [13, 27, 8, 3, "#bfe8d6"]], INK);
-    }
+  function torso(outfit, belly, o, patch) {
+    return '<path d="M32 41.5c-9.6 0-15.8 7.2-15.8 15.2v5.6C16.2 69.4 22.8 73 32 73s15.8-3.6 15.8-10.7v-5.6c0-8-6.2-15.2-15.8-15.2z" fill="' + outfit + '" ' + o + '/>' +
+      (belly ? '<ellipse cx="32" cy="59" rx="8.6" ry="8.8" fill="' + belly + '"/>' : '') +
+      (patch || '') +
+      '<ellipse cx="15.8" cy="55.5" rx="4.7" ry="7.3" transform="rotate(14 15.8 55.5)" fill="' + outfit + '" ' + o + '/>' +
+      '<ellipse cx="48.2" cy="55.5" rx="4.7" ry="7.3" transform="rotate(-14 48.2 55.5)" fill="' + outfit + '" ' + o + '/>' +
+      '<ellipse cx="15.2" cy="61.4" rx="3.3" ry="2.9" fill="' + belly + '" ' + o + '/>' +
+      '<ellipse cx="48.8" cy="61.4" rx="3.3" ry="2.9" fill="' + belly + '" ' + o + '/>';
   }
 
-  function drawLunaAvatar(g) {
-    g.clearRect(0, 0, 34, 26);
-    lunaBody(g, 0, -9, 0);
-  }
-
-  /* 방 바닥 책상 (걷기 모드) */
-  function drawDesk(g) {
-    g.clearRect(0, 0, 34, 16);
-    paint(g, [
-      [1, 7, 32, 3, "#e2b487"], [1, 7, 32, 1, "#f6d3ab"],
-      [3, 10, 3, 6, "#c99a6f"], [28, 10, 3, 6, "#c99a6f"]
-    ], INK);
-    paint(g, [[12, 1, 10, 7, "#9c93a2"], [13, 2, 8, 5, "#bfe8d6"]], INK);
-    g.fillStyle = "#e6fff5"; g.fillRect(13, 2, 8, 1);
-    g.fillStyle = "#fffdf5"; g.fillRect(24, 4, 4, 3);
-    paint(g, [[5, 3, 3, 4, "#fff7e8"]], INK);
-    g.fillStyle = "#c98f8f"; g.fillRect(6, 4, 1, 2);
-  }
-
-  /* ---------------- 소품 ---------------- */
-  function r(g, x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
-
-  var PROPS = {
-    plant: function (g, t) {
-      var sway = Math.floor((t || 0) * 1.1) % 2;
-      paint(g, [
-        [4, 14, 8, 7, "#b9714f"], [4, 14, 8, 1, "#d8906c"], [5, 13, 6, 1, "#7a4a34"],
-        [7, 8, 2, 6, "#5f8f4f"],
-        [3 + sway, 3, 6, 5, "#6fae5c"], [7 - sway, 2, 6, 5, "#7fbf6a"],
-        [1, 7 - sway, 5, 4, "#5f9c52"], [10, 6 + sway, 5, 4, "#6fae5c"],
-        [4, 4, 1, 1, "#b8e69c"], [8, 3, 2, 1, "#b8e69c"], [11, 7, 1, 1, "#a8d98c"]
-      ], INK);
+  var ART = {
+    bear: function (c, o) {
+      return {
+        back: '',
+        body: legs(c.outfit, c.fur2, o) + torso(c.outfit, '', o),
+        head: '<g class="head">' +
+          '<circle cx="15.5" cy="13.5" r="7.2" fill="' + c.fur + '" ' + o + '/><circle cx="15.5" cy="13.5" r="3.4" fill="#f2b7c4"/>' +
+          '<circle cx="48.5" cy="13.5" r="7.2" fill="' + c.fur + '" ' + o + '/><circle cx="48.5" cy="13.5" r="3.4" fill="#f2b7c4"/>' +
+          '<ellipse cx="32" cy="28.5" rx="18.8" ry="16.6" fill="' + c.fur + '" ' + o + '/>' +
+          '<ellipse cx="32" cy="35.2" rx="10" ry="7.4" fill="' + c.fur2 + '"/>' +
+          eyes(27.4, 8.2, c.delay) + nose(31.4) +
+          '<path d="M32 33.9v2.6M32 36.5q-2.6 2.1-4.4 0M32 36.5q2.6 2.1 4.4 0" fill="none" stroke="' + INK + '" stroke-width="1.5" stroke-linecap="round"/>' +
+          '</g>'
+      };
     },
-    bookshelf: function (g) {
-      paint(g, [[2, 2, 16, 24, "#a3764e"], [2, 2, 16, 1, "#c79b6c"]], INK);
-      var rows = [4, 10, 16];
-      rows.forEach(function (y, i) {
-        r(g, 4, y, 12, 4, "#f3e2c8");
-        r(g, 4, y, 2, 4, ["#8a6fa8", "#7fa87f", "#c0504a"][i]);
-        r(g, 6, y + 1, 2, 3, ["#d98b8b", "#c9a24b", "#4f6a8a"][i]);
-        r(g, 9, y, 2, 4, ["#7fae8b", "#b98ac9", "#e0b05a"][i]);
-        r(g, 12, y + 1, 3, 3, ["#e0b05a", "#4f6a8a", "#8a6fa8"][i]);
-      });
-      r(g, 4, 22, 12, 1, "#8a6440");
+    fox: function (c, o) {
+      return {
+        back: '<path d="M45 64c9.6 1.2 15.6-6 14.6-16.4c-6.4 2.6-12.6 7.2-15.6 12.4z" fill="' + c.fur + '" ' + o + '/>' +
+          '<path d="M54 52.6c-2.6 3.4-5.4 5.8-8.4 7.4" fill="none" stroke="' + c.fur2 + '" stroke-width="3" stroke-linecap="round"/>',
+        body: legs(c.outfit, c.fur2, o) + torso(c.outfit, '', o),
+        head: '<g class="head">' +
+          '<path d="M12.6 21 L9.6 3.2 L25.4 12.6 Z" fill="' + c.fur + '" ' + o + '/>' +
+          '<path d="M51.4 21 L54.4 3.2 L38.6 12.6 Z" fill="' + c.fur + '" ' + o + '/>' +
+          '<path d="M15.2 17.4 L13.6 7.6 L21.6 12.9 Z" fill="#f7bcc6"/>' +
+          '<path d="M48.8 17.4 L50.4 7.6 L42.4 12.9 Z" fill="#f7bcc6"/>' +
+          '<ellipse cx="32" cy="28.8" rx="18.4" ry="16.4" fill="' + c.fur + '" ' + o + '/>' +
+          '<path d="M32 22.4c-7.8 0-12.6 4.8-12.6 9.6c0 5.8 5.6 10.2 12.6 10.2s12.6-4.4 12.6-10.2c0-4.8-4.8-9.6-12.6-9.6z" fill="' + c.fur2 + '"/>' +
+          eyes(27.4, 8.2, c.delay) + nose(31.2) + smile(35.4) +
+          '</g>'
+      };
     },
-    whiteboard: function (g) {
-      paint(g, [[1, 2, 26, 16, "#ffffff"], [1, 2, 26, 2, "#d8d2c4"]], INK);
-      r(g, 4, 6, 9, 1, "#c0504a"); r(g, 4, 9, 13, 1, "#5b6a8c"); r(g, 4, 12, 7, 1, "#5b6a8c");
-      paint(g, [[18, 5, 5, 5, "#f7e08c"], [19, 11, 5, 5, "#a8d9c4"]], INK);
-      r(g, 2, 17, 24, 1, "#a8a097");
+    rabbit: function (c, o) {
+      return {
+        back: '',
+        body: legs(c.outfit, c.fur2, o) + torso(c.outfit, '', o),
+        head: '<g class="head">' +
+          '<ellipse cx="22.6" cy="8.6" rx="5.4" ry="13.2" transform="rotate(-7 22.6 8.6)" fill="' + c.fur + '" ' + o + '/>' +
+          '<ellipse cx="41.4" cy="8.6" rx="5.4" ry="13.2" transform="rotate(7 41.4 8.6)" fill="' + c.fur + '" ' + o + '/>' +
+          '<ellipse cx="22.6" cy="9" rx="2.5" ry="8.8" transform="rotate(-7 22.6 9)" fill="' + c.fur2 + '"/>' +
+          '<ellipse cx="41.4" cy="9" rx="2.5" ry="8.8" transform="rotate(7 41.4 9)" fill="' + c.fur2 + '"/>' +
+          '<ellipse cx="32" cy="29" rx="18.2" ry="16.4" fill="' + c.fur + '" ' + o + '/>' +
+          '<ellipse cx="32" cy="34.4" rx="7.4" ry="5.2" fill="#ffffff" opacity=".75"/>' +
+          eyes(27.4, 8.2, c.delay) + nose(31.6) + smile(35.2) +
+          '</g>'
+      };
     },
-    coffee: function (g, t) {
-      var tt = t || 0;
-      for (var i = 0; i < 3; i++) {
-        var ph = (tt * 0.75 + i * 0.33) % 1;
-        var yy = 8 - Math.round(ph * 8);
-        g.fillStyle = "rgba(255,253,245," + (0.6 - ph * 0.5).toFixed(2) + ")";
-        g.fillRect(5 + (i % 2), yy, 2, 1);
-      }
-      paint(g, [[2, 9, 12, 12, "#f6e6d2"], [3, 10, 10, 4, "#fff8ec"], [6, 14, 4, 3, "#8a6a4a"]], INK);
-      r(g, 4, 18, 2, 2, "#e2604f"); r(g, 11, 18, 1, 2, "#79c08a");
-      paint(g, [[5, 22, 6, 4, "#fffdf5"], [11, 23, 1, 2, "#fffdf5"]], INK);
-      r(g, 6, 20, 1, 2, "#e8b75e");
+    chick: function (c, o) {
+      return {
+        back: '',
+        body: legs(c.outfit, c.fur2, o) + torso(c.outfit, '', o),
+        head: '<g class="head">' +
+          '<path d="M32 13.6c-1 -6.4 1.4 -9.4 5 -10.6" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path d="M27.8 14.4c-2 -4.6 -0.6 -7.2 2 -8.4" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<ellipse cx="32" cy="29" rx="18.4" ry="16.8" fill="' + c.fur + '" ' + o + '/>' +
+          eyes(26.8, 8.6, c.delay) +
+          '<path d="M29.8 33.4 L34.2 33.4 L32 36.6 Z" fill="#f0a44e" ' + o + '/>' +
+          '</g>'
+      };
     },
-    sofa: function (g) {
-      paint(g, [
-        [2, 2, 28, 6, "#f0bfc8"],
-        [2, 2, 28, 2, "#f9dae0"],
-        [1, 7, 30, 6, "#f5cbd3"],
-        [0, 4, 3, 9, "#e5b0ba"],
-        [29, 4, 3, 9, "#e5b0ba"],
-        [4, 8, 11, 4, "#fce8ec"],
-        [17, 8, 11, 4, "#fce8ec"]
-      ], INK);
-      r(g, 4, 13, 2, 2, "#b98a62"); r(g, 26, 13, 2, 2, "#b98a62");
-      r(g, 14, 9, 3, 3, "#f9dae0");
+    penguin: function (c, o) {
+      return {
+        back: '',
+        body: '<g class="legs">' +
+            '<ellipse cx="24.6" cy="74" rx="6.2" ry="3.4" fill="#f2a24f" ' + o + '/>' +
+            '<ellipse cx="39.4" cy="74" rx="6.2" ry="3.4" fill="#f2a24f" ' + o + '/>' +
+            '</g>' +
+          '<path d="M32 41.5c-9.6 0-15.8 7.2-15.8 15.2v5.6C16.2 69.4 22.8 73 32 73s15.8-3.6 15.8-10.7v-5.6c0-8-6.2-15.2-15.8-15.2z" fill="' + c.fur + '" ' + o + '/>' +
+          '<ellipse cx="32" cy="59" rx="9" ry="9.4" fill="' + c.fur2 + '"/>' +
+          '<ellipse cx="15.4" cy="55.5" rx="4.6" ry="7.6" transform="rotate(16 15.4 55.5)" fill="' + shade(c.fur, -14) + '" ' + o + '/>' +
+          '<ellipse cx="48.6" cy="55.5" rx="4.6" ry="7.6" transform="rotate(-16 48.6 55.5)" fill="' + shade(c.fur, -14) + '" ' + o + '/>',
+        head: '<g class="head">' +
+          '<ellipse cx="32" cy="28.6" rx="18.4" ry="16.6" fill="' + c.fur + '" ' + o + '/>' +
+          '<path d="M32 19.6c-6.6 0-10.8 3.8-10.8 7.8c0 4.8 4.6 9 10.8 9s10.8-4.2 10.8-9c0-4-4.2-7.8-10.8-7.8z" fill="' + c.fur2 + '"/>' +
+          eyes(27.4, 8, c.delay) +
+          '<path d="M29 34 L35 34 L32 37.4 Z" fill="#f0a44e" ' + o + '/>' +
+          '</g>'
+      };
     },
-    mailbox: function (g, t) {
-      var tt = t || 0;
-      var flag = Math.floor(tt * 1.8) % 2;
-      var lit = Math.floor(tt * 2.4) % 2;
-      paint(g, [
-        [6, 17, 3, 7, "#8a6a52"],
-        [1, 3, 16, 14, "#ef8a72"],
-        [1, 3, 16, 3, "#f7a892"],
-        [3, 7, 12, 7, "#f3e2c8"],
-        [2, 17, 14, 1, "#8f4a36"]
-      ], INK);
-      r(g, 5, 9, 8, 3, "#ffffff");
-      r(g, 6, 9, 6, 1, "#c9bda6");
-      paint(g, [[14, 1 + flag, 2, 6, "#5b8f6b"]], INK);
-      r(g, 15, 1 + flag, 3, 2, lit ? "#e2604f" : "#79c08a");
+    hamster: function (c, o) {
+      return {
+        back: '',
+        body: legs(c.outfit, c.fur2, o) + torso(c.outfit, '', o),
+        head: '<g class="head">' +
+          '<circle cx="16" cy="13.4" r="5.8" fill="' + c.fur + '" ' + o + '/><circle cx="16" cy="13.4" r="2.8" fill="#f2b7c4"/>' +
+          '<circle cx="48" cy="13.4" r="5.8" fill="' + c.fur + '" ' + o + '/><circle cx="48" cy="13.4" r="2.8" fill="#f2b7c4"/>' +
+          '<ellipse cx="32" cy="29" rx="19" ry="16.4" fill="' + c.fur + '" ' + o + '/>' +
+          '<ellipse cx="21.6" cy="34.4" rx="7.4" ry="5.2" fill="#ffffff" opacity=".6"/>' +
+          '<ellipse cx="42.4" cy="34.4" rx="7.4" ry="5.2" fill="#ffffff" opacity=".6"/>' +
+          eyes(27.2, 8.2, c.delay) + nose(31.6) +
+          '<rect x="30.2" y="34.6" width="3.6" height="4.4" rx="1.2" fill="#fffdf5" ' + OF + '/>' +
+          '<path d="M32 38.8v1.4" stroke="' + INK + '" stroke-width="1.4" stroke-linecap="round"/>' +
+          '</g>'
+      };
     },
-    window: function (g, t) {
-      paint(g, [[0, 0, 32, 24, "#cfe9f6"], [2, 2, 28, 20, "#e2f3fb"]], INK);
-      r(g, 4, 4, 6, 6, "#ffe6a0"); r(g, 5, 5, 4, 4, "#fff3cf");
-      ell(g, 21, 8, 5, 2, "#ffffff");
-      ell(g, 19, 7, 3, 2, "#ffffff");
-      ell(g, 10, 16, 4, 2, "#ffffff");
-      var tt = t || 0, ph = (tt % 7) / 7;
-      if (ph < 0.4) r(g, 4 + Math.round(ph * 40), 3 + Math.round(ph * 4), 2, 1, "#9a8fa8");
-      r(g, 15, 2, 1, 20, "#e2c39a"); r(g, 2, 11, 28, 1, "#e2c39a");
-      r(g, 1, 21, 30, 2, "#c99a6f");
+    cat: function (c, o) {
+      return {
+        back: '<path d="M45 64c9.4 1 15.4-6.4 14.4-16.2c-6.4 2.4-12.4 7-15.4 12.2z" fill="' + c.fur + '" ' + o + '/>',
+        body: legs(c.outfit, c.fur2, o) + torso(c.outfit, '', o),
+        head: '<g class="head">' +
+          '<path d="M14 20 L12 5.4 L26.6 12.6 Z" fill="' + c.fur + '" ' + o + '/>' +
+          '<path d="M50 20 L52 5.4 L37.4 12.6 Z" fill="' + c.fur + '" ' + o + '/>' +
+          '<path d="M16.4 17 L15.2 9.4 L22.6 13.4 Z" fill="#f7bcc6"/>' +
+          '<path d="M47.6 17 L48.8 9.4 L41.4 13.4 Z" fill="#f7bcc6"/>' +
+          '<ellipse cx="32" cy="29" rx="18.4" ry="16.2" fill="' + c.fur + '" ' + o + '/>' +
+          '<ellipse cx="32" cy="34.6" rx="8.6" ry="6.2" fill="' + c.fur2 + '"/>' +
+          eyes(27.2, 8.2, c.delay) + nose(31.6) + smile(35.2) +
+          '<path d="M7.4 30.4h6M6.6 35h6.4M51 30.4h6M51 35h6.4" stroke="' + INK + '" stroke-width="1.2" stroke-linecap="round"/>' +
+          '</g>'
+      };
     },
-    easel: function (g) {
-      paint(g, [[2, 1, 14, 14, "#fffdf5"], [2, 1, 14, 1, "#e7d8bd"], [4, 16, 2, 7, "#a3764e"], [12, 16, 2, 7, "#a3764e"]], INK);
-      r(g, 5, 4, 8, 1, "#5b6a8c"); r(g, 5, 7, 6, 1, "#c0504a"); r(g, 5, 10, 8, 1, "#8a9a5b");
+    robot: function (c, o) {
+      return {
+        back: '',
+        body: '<g class="legs">' +
+            '<rect x="22.6" y="62" width="8" height="11" rx="4" fill="' + shade(c.fur, -18) + '" ' + o + '/>' +
+            '<rect x="33.4" y="62" width="8" height="11" rx="4" fill="' + shade(c.fur, -18) + '" ' + o + '/>' +
+            '<ellipse cx="26.4" cy="74" rx="5.4" ry="3.2" fill="' + c.fur + '" ' + o + '/>' +
+            '<ellipse cx="37.6" cy="74" rx="5.4" ry="3.2" fill="' + c.fur + '" ' + o + '/>' +
+            '</g>' +
+          '<rect x="18" y="43" width="28" height="27" rx="12" fill="' + c.fur + '" ' + o + '/>' +
+          '<rect x="24" y="51" width="16" height="10" rx="4" fill="' + shade(c.fur, 24) + '" ' + OF + '/>' +
+          '<circle cx="28.4" cy="56" r="1.7" fill="#8fd8c8"/><circle cx="35.6" cy="56" r="1.7" fill="#f0a8b8"/>' +
+          '<rect x="12.4" y="48" width="6.4" height="14" rx="3.2" fill="' + shade(c.fur, -10) + '" ' + o + '/>' +
+          '<rect x="45.2" y="48" width="6.4" height="14" rx="3.2" fill="' + shade(c.fur, -10) + '" ' + o + '/>',
+        head: '<g class="head">' +
+          '<path d="M32 12.4V5.6" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<circle cx="32" cy="4.4" r="3.2" fill="#f6d98a" ' + o + '/>' +
+          '<rect x="12.4" y="12.4" width="39.2" height="33" rx="15" fill="' + c.fur + '" ' + o + '/>' +
+          '<rect x="18.6" y="18.4" width="26.8" height="21" rx="9" fill="#4c4666" ' + o + '/>' +
+          '<rect x="24" y="25" width="5" height="6.4" rx="2.4" fill="#a9ecff"/>' +
+          '<rect x="35" y="25" width="5" height="6.4" rx="2.4" fill="#a9ecff"/>' +
+          '<ellipse cx="22.6" cy="34.6" rx="3.2" ry="2" fill="#f3a7b6" opacity=".7"/>' +
+          '<ellipse cx="41.4" cy="34.6" rx="3.2" ry="2" fill="#f3a7b6" opacity=".7"/>' +
+          '</g>'
+      };
+    },
+    butterfly: function (c, o) {
+      return {
+        back: '<g class="wings">' +
+            '<ellipse cx="14" cy="47" rx="11.4" ry="13.4" transform="rotate(-20 14 47)" fill="' + c.wing + '" ' + o + '/>' +
+            '<ellipse cx="50" cy="47" rx="11.4" ry="13.4" transform="rotate(20 50 47)" fill="' + c.wing + '" ' + o + '/>' +
+            '<ellipse cx="15.6" cy="63" rx="8" ry="9.4" transform="rotate(16 15.6 63)" fill="' + c.wing2 + '" ' + o + '/>' +
+            '<ellipse cx="48.4" cy="63" rx="8" ry="9.4" transform="rotate(-16 48.4 63)" fill="' + c.wing2 + '" ' + o + '/>' +
+            '<circle cx="13.6" cy="45" r="3.2" fill="#fff8ff" opacity=".8"/>' +
+            '<circle cx="50.4" cy="45" r="3.2" fill="#fff8ff" opacity=".8"/>' +
+            '</g>',
+        body: legs(c.outfit, c.fur2, o) + torso(c.outfit, '', o),
+        head: '<g class="head">' +
+          '<path d="M25.4 15.4c-3.6-4.4-6.6-5-8.6-4.4M38.6 15.4c3.6-4.4 6.6-5 8.6-4.4" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>' +
+          '<circle cx="16" cy="10.4" r="2.4" fill="' + c.wing + '" ' + OF + '/>' +
+          '<circle cx="48" cy="10.4" r="2.4" fill="' + c.wing + '" ' + OF + '/>' +
+          '<ellipse cx="32" cy="29" rx="17.6" ry="16" fill="' + c.fur + '" ' + o + '/>' +
+          '<ellipse cx="32" cy="34.2" rx="7" ry="5" fill="#ffffff" opacity=".6"/>' +
+          eyes(27.2, 8, c.delay) + nose(31.4) + smile(34.8) +
+          '</g>'
+      };
+    },
+    pickle: function (c, o) {
+      return {
+        back: '',
+        body: '<path d="M32 20c10.4 0 17 6.8 17 16c0 5 3 7.4 3 13.4C52 60 45 70 38 70c-2.6 0-4-1.8-6-1.8s-3.4 1.8-6 1.8c-7 0-14-10-14-20.6C12 43.4 15 41 15 36c0-9.2 6.6-16 17-16z" fill="' + c.fur + '" ' + o + '/>' +
+          '<ellipse cx="24" cy="47" rx="3.6" ry="2.4" fill="' + c.fur2 + '" opacity=".8"/>' +
+          '<ellipse cx="40.4" cy="56" rx="2.8" ry="2" fill="' + c.fur2 + '" opacity=".8"/>' +
+          '<path d="M32 21.6c0-6.4 3.2-9.6 8-10.4" fill="none" stroke="#6aa84f" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<path d="M33.4 16.6c-2.8-3.2-6.4-3-8.6-1.2c2.2 2.4 5.4 3.2 8.6 1.2z" fill="#8ecb6a" ' + OF + '/>' +
+          '<path d="M39.4 12c2.8-3.4 6.6-3.4 9-1.8c-2.4 2.8-5.8 3.8-9 1.8z" fill="#8ecb6a" ' + OF + '/>',
+        head: '<g class="head">' + eyes(31.4, 7.6, c.delay) + nose(35.6) + smile(39) + '</g>'
+      };
+    },
+    human: function (c, o) {
+      return {
+        back: '',
+        body: '<g class="legs">' +
+            '<ellipse cx="26" cy="74.4" rx="5" ry="3" fill="#6b5a78" ' + o + '/>' +
+            '<ellipse cx="38" cy="74.4" rx="5" ry="3" fill="#6b5a78" ' + o + '/>' +
+            '</g>' +
+          '<path d="M21 44c7-3 15-3 22 0l6.4 28.4c-11.6 2.6-23.2 2.6-34.8 0z" fill="' + c.outfit + '" ' + o + '/>' +
+          '<path d="M26 44.4l6 8.6l6-8.6" fill="#fff8ee" ' + OF + '/>' +
+          '<rect x="23.6" y="57" width="16.8" height="5.4" rx="2.7" fill="' + c.sash + '" ' + o + '/>' +
+          '<ellipse cx="17.6" cy="53.4" rx="5" ry="8" transform="rotate(12 17.6 53.4)" fill="' + c.outfit + '" ' + o + '/>' +
+          '<ellipse cx="46.4" cy="53.4" rx="5" ry="8" transform="rotate(-12 46.4 53.4)" fill="' + c.outfit + '" ' + o + '/>' +
+          '<ellipse cx="17" cy="60.4" rx="3.2" ry="2.8" fill="#f8d8bd" ' + o + '/>' +
+          '<ellipse cx="47" cy="60.4" rx="3.2" ry="2.8" fill="#f8d8bd" ' + o + '/>',
+        head: '<g class="head">' +
+          '<path d="M13.6 30c0-12.6 8.2-21 18.4-21S50.4 17.4 50.4 30v8.4c0 4-3 6.6-6.6 6.6H20.2c-3.6 0-6.6-2.6-6.6-6.6z" fill="' + c.hair + '" ' + o + '/>' +
+          '<ellipse cx="32" cy="30" rx="16.6" ry="15.4" fill="' + c.fur + '" ' + o + '/>' +
+          '<path d="M14.4 27.4c1.6-9.4 8.6-14.4 17.6-14.4s16 5 17.6 14.4c-4.6-3.4-8.6-4.6-12.4-4.4c-2.4 3.4-9.4 5.2-13.6 3.6z" fill="' + c.hair + '"/>' +
+          '<path d="M14.6 31c-1.4 8 0.4 12.6 3.4 14.6M49.4 31c1.4 8-0.4 12.6-3.4 14.6" fill="none" stroke="' + c.hair + '" stroke-width="5.4" stroke-linecap="round"/>' +
+          eyes(29, 7.6, c.delay) +
+          '<path d="M27.6 34.6q4.4 3.4 8.8 0" fill="none" stroke="#b5695f" stroke-width="1.7" stroke-linecap="round"/>' +
+          '<circle cx="32" cy="6.4" r="6.2" fill="' + c.hair + '" ' + o + '/>' +
+          '</g>'
+      };
     }
   };
 
-  function drawProp(canvas, type, t) {
-    var g = canvas.getContext("2d");
-    g.clearRect(0, 0, canvas.width, canvas.height);
-    var fn = PROPS[type];
-    if (!fn) return;
-    fn(g, t);
+  var HAT = {
+    gat: function (o) {
+      return '<g class="hat">' +
+        '<ellipse cx="32" cy="13.6" rx="22.6" ry="4.6" fill="#403a58" ' + o + '/>' +
+        '<path d="M21.4 13.4c0-8 3.6-12.4 10.6-12.4s10.6 4.4 10.6 12.4z" fill="#4b4468" ' + o + '/>' +
+        '<path d="M23.4 10.6h17.2" stroke="#6f679a" stroke-width="1.6"/>' +
+        '</g>';
+    },
+    beret: function (c, o) {
+      return '<g class="hat">' +
+        '<ellipse cx="30.6" cy="10.6" rx="17.6" ry="8.6" transform="rotate(-8 30.6 10.6)" fill="' + c.hatColor + '" ' + o + '/>' +
+        '<circle cx="44.4" cy="5.6" r="2.8" fill="' + c.hatColor + '" ' + o + '/>' +
+        '</g>';
+    },
+    cap: function (c, o) {
+      return '<g class="hat">' +
+        '<path d="M13.6 14.4c1.4-7.6 8-12 18.4-12s17 4.4 18.4 12z" fill="' + c.hatColor + '" ' + o + '/>' +
+        '<path d="M14 14.4H5.6c-2 0-2.6 2.4-0.6 3.4H14z" fill="' + shade(c.hatColor, -20) + '" ' + o + '/>' +
+        '<path d="M32 3.4v11" stroke="' + shade(c.hatColor, -30) + '" stroke-width="1.6"/>' +
+        '</g>';
+    },
+    goggles: function (c, o) {
+      return '<g class="hat">' +
+        '<path d="M11.6 14.4c2.6 6 11.4 8.4 20.4 8.4s17.8-2.4 20.4-8.4" fill="none" stroke="' + INK + '" stroke-width="2.6"/>' +
+        '<circle cx="22.6" cy="14.6" r="6" fill="#cfe6f7" ' + o + '/>' +
+        '<circle cx="41.4" cy="14.6" r="6" fill="#cfe6f7" ' + o + '/>' +
+        '<path d="M28.6 14.6h6.8" stroke="' + INK + '" stroke-width="2.2"/>' +
+        '</g>';
+    }
+  };
+
+  function glasses(o) {
+    return '<g class="glasses">' +
+      '<circle cx="24.2" cy="28.2" r="6.2" fill="#ffffff" opacity=".22" ' + o + '/>' +
+      '<circle cx="39.8" cy="28.2" r="6.2" fill="#ffffff" opacity=".22" ' + o + '/>' +
+      '<path d="M30.4 28.2h3.2" stroke="' + INK + '" stroke-width="1.8"/>' +
+      '</g>';
   }
 
-  /* ---------------- 고양이 ---------------- */
-  var CATS = [
-    { body: "#f2e0c8", patch: "#d98d5f", patch2: "#3a3346", style: "sleep", cushion: "#c9a6b8" },
-    { body: "#a8a6b2", patch: "#8a8896", patch2: "#6f6d7c", style: "walk", cushion: "#a8c4b2" },
-    { body: "#3b3540", patch: "#4e4756", patch2: "#2b2633", style: "sit", cushion: "#d9c39a" }
+  function badge(o) {
+    return '<g class="badge">' +
+      '<path d="M24.4 44.4l7.6 4l7.6-4" fill="none" stroke="#8f7fa8" stroke-width="1.8"/>' +
+      '<rect x="26.6" y="48.6" width="10.8" height="12" rx="2.4" fill="#fffaf0" ' + o + '/>' +
+      '<path d="M29 52.4h6M29 55.4h6M29 58.4h4" stroke="#a898b8" stroke-width="1.4" stroke-linecap="round"/>' +
+      '</g>';
+  }
+
+  function pin(kind, o) {
+    if (kind === "moon") {
+      return '<g class="pin"><path d="M45.6 12.6a7 7 0 1 0 3.4 12.4a5.4 5.4 0 1 1-3.4-12.4z" fill="#f6d98a" ' + o + '/></g>';
+    }
+    if (kind === "star") {
+      return '<g class="pin"><path d="M45 12l1.6 3.4l3.6 0.4l-2.6 2.6l0.8 3.6l-3.4-1.8l-3.4 1.8l0.8-3.6l-2.6-2.6l3.6-0.4z" fill="#f6d98a" ' + o + '/></g>';
+    }
+    return '';
+  }
+
+  var PROP = {
+    scroll: function (o) {
+      return '<rect x="2" y="55" width="13" height="19" rx="2.6" fill="#fffaf0" ' + o + '/>' +
+        '<path d="M5 60h7M5 64h7M5 68h4.6" stroke="#c3aed8" stroke-width="1.6" stroke-linecap="round"/>';
+    },
+    fan: function (o) {
+      return '<path d="M3 72c0-9 5-15 12-16c1 6-1 12-5 16z" fill="#f7e3c8" ' + o + '/>' +
+        '<path d="M8 71l4-13M5.4 71l2-13" stroke="#d4b48e" stroke-width="1.4"/>';
+    },
+    brush: function (o) {
+      return '<rect x="6.6" y="57" width="3.4" height="13" rx="1.7" fill="#c79a6a" ' + o + '/>' +
+        '<path d="M6.6 57l1.7-6l1.7 6z" fill="#6b5a78" ' + o + '/>';
+    },
+    mirror: function (o) {
+      return '<ellipse cx="9" cy="61.4" rx="6.2" ry="7.6" fill="#dff2fb" ' + o + '/>' +
+        '<rect x="7.4" y="68.4" width="3.2" height="6.6" rx="1.6" fill="#c9a97a" ' + o + '/>';
+    },
+    book: function (o) {
+      return '<path d="M2.6 59.4h11.2a2.4 2.4 0 0 1 2.4 2.4v10.4H5a2.4 2.4 0 0 1-2.4-2.4z" fill="#bda8e2" ' + o + '/>' +
+        '<path d="M14 59.4v12.8M5.6 63.4h6M5.6 66.6h6" stroke="#fff6e4" stroke-width="1.5" stroke-linecap="round"/>';
+    },
+    clipboard: function (o) {
+      return '<rect x="2.4" y="52.6" width="13" height="20" rx="2.6" fill="#f8ead2" ' + o + '/>' +
+        '<rect x="6" y="50.6" width="5.8" height="3.4" rx="1.7" fill="#9a8ab0" ' + o + '/>' +
+        '<path d="M5.4 60h6.6M5.4 64h6.6M5.4 68h4" stroke="#b8a2c8" stroke-width="1.5" stroke-linecap="round"/>';
+    },
+    magnifier: function (o) {
+      return '<circle cx="8.6" cy="60.4" r="6.2" fill="#e2f2fb" ' + o + '/>' +
+        '<path d="M13.2 65.4L18 70.6" stroke="' + INK + '" stroke-width="3.2" stroke-linecap="round"/>';
+    },
+    gift: function (o) {
+      return '<rect x="1.8" y="58.4" width="15.4" height="13.4" rx="2.4" fill="#b9a4e0" ' + o + '/>' +
+        '<path d="M9.5 58.4v13.4M1.8 63.4h15.4" stroke="#f6d98a" stroke-width="2.4"/>' +
+        '<path d="M9.5 58c-3.6-4.2-7.6-2-5.2 1.2M9.5 58c3.6-4.2 7.6-2 5.2 1.2" fill="none" stroke="#f6d98a" stroke-width="2"/>';
+    },
+    phone: function (o) {
+      return '<rect x="4.6" y="54.4" width="10.4" height="18" rx="2.8" fill="#efe9f7" ' + o + '/>' +
+        '<rect x="6.6" y="57.4" width="6.4" height="9.6" rx="1.2" fill="#bda8e2"/>' +
+        '<circle cx="9.8" cy="70" r="1.2" fill="#b3a6c6"/>';
+    },
+    megaphone: function (o) {
+      return '<path d="M2.6 58.4l11.4 -7.4v20.4l-11.4 -7.4z" fill="#f2b0a0" ' + o + '/>' +
+        '<rect x="1.4" y="58" width="2.6" height="7.4" rx="1.3" fill="#e09a8a" ' + o + '/>' +
+        '<path d="M16.6 50.6c3.2 3.8 3.2 16.4 0 20.2" fill="none" stroke="#f6d98a" stroke-width="2" stroke-linecap="round"/>';
+    },
+    camera: function (o) {
+      return '<rect x="1.8" y="55.4" width="17" height="12.4" rx="3" fill="#bcd8f0" ' + o + '/>' +
+        '<circle cx="10.2" cy="61.6" r="4.4" fill="#fffaf0" ' + OF + '/>' +
+        '<rect x="6" y="52.6" width="5.4" height="3.4" rx="1.4" fill="#bcd8f0" ' + o + '/>';
+    },
+    pen: function (o) {
+      return '<g transform="rotate(14 9 63)"><rect x="7.2" y="53.6" width="4" height="16" rx="2" fill="#8fc0b4" ' + o + '/><path d="M7.2 69.6l2-5l2 5z" fill="#6b5a78" ' + o + '/></g>';
+    },
+    laptop: function (o) {
+      return '<path d="M1.6 63.4h17.2l-2 7H3.6z" fill="#d6d0e8" ' + o + '/>' +
+        '<rect x="4.6" y="53.4" width="11.2" height="10" rx="1.6" fill="#8a86a8" ' + o + '/>' +
+        '<path d="M6.4 56.4h7.6" stroke="#c8e8d8" stroke-width="1.4"/>';
+    },
+    chart: function (o) {
+      return '<rect x="2.4" y="54" width="14" height="17" rx="2.4" fill="#fffaf0" ' + o + '/>' +
+        '<rect x="5" y="63.4" width="2.6" height="4.6" fill="#bda8e2"/>' +
+        '<rect x="8.6" y="60" width="2.6" height="8" fill="#f2b0a0"/>' +
+        '<rect x="12.2" y="57" width="2.4" height="11" fill="#9ecfb4"/>';
+    },
+    tablet: function (o) {
+      return '<rect x="3.4" y="53.4" width="13" height="18.6" rx="2.6" fill="#efe9f7" ' + o + '/>' +
+        '<rect x="5.4" y="56.4" width="9" height="11.6" rx="1.2" fill="#bcd8f0"/>' +
+        '<path d="M8 70.6h4" stroke="#b3a6c6" stroke-width="1.4" stroke-linecap="round"/>';
+    },
+    ledger: function (o) {
+      return '<path d="M2 58.6q5-3 8 0q3-3 8 0v13q-5-2-8 0q-3-2-8 0z" fill="#fffaf0" ' + o + '/>' +
+        '<path d="M10 58.6v13" stroke="#d0bde0" stroke-width="1.6"/>' +
+        '<rect x="2" y="66" width="5.6" height="7.4" rx="1.4" fill="#cfc9e0" ' + o + '/>' +
+        '<path d="M3.6 68.4h2.4M3.6 70.6h2.4" stroke="#7a728f" stroke-width="1.1"/>';
+    },
+    quill: function (o) {
+      return '<path d="M18 52.4c-8.6 4-13.4 11-16 18.6c6.8-3 13.4-9.6 16-18.6z" fill="#f7e9d2" ' + o + '/>' +
+        '<path d="M18 52.4c-4.6 5.6-7.6 11-9.6 16.4" fill="none" stroke="' + INK + '" stroke-width="1.4"/>';
+    },
+    jar: function (o) {
+      return '<rect x="2" y="57" width="13" height="16" rx="4.4" fill="#eef8dc" ' + o + '/>' +
+        '<rect x="3.4" y="53.4" width="10.2" height="4.6" rx="2.3" fill="#cfe5b5" ' + o + '/>' +
+        '<ellipse cx="6.8" cy="65" rx="2.4" ry="3" fill="#9ed37a"/><ellipse cx="11.2" cy="67" rx="1.8" ry="2.4" fill="#8ec46a"/>';
+    },
+    moon: function (o) {
+      return '<path d="M13.4 52a8.6 8.6 0 1 0 4.2 15.4a6.6 6.6 0 1 1-4.2-15.4z" fill="#f6d98a" ' + o + '/>';
+    },
+    gear: function (o) {
+      return '<circle cx="9.6" cy="64" r="6.4" fill="#d6d0e8" ' + o + '/>' +
+        '<circle cx="9.6" cy="64" r="2.4" fill="#fffaf0" ' + OF + '/>' +
+        '<rect x="8.4" y="53.6" width="2.4" height="4" rx="1.2" fill="#d6d0e8" ' + OF + '/>' +
+        '<rect x="8.4" y="70.4" width="2.4" height="4" rx="1.2" fill="#d6d0e8" ' + OF + '/>' +
+        '<rect x="0" y="62.8" width="4" height="2.4" rx="1.2" fill="#d6d0e8" ' + OF + '/>' +
+        '<rect x="15.2" y="62.8" width="4" height="2.4" rx="1.2" fill="#d6d0e8" ' + OF + '/>';
+    },
+    shield: function (o) {
+      return '<path d="M9.6 52.4l8.2 3v7.2c0 4.8-3.2 8.6-8.2 10.4c-5-1.8-8.2-5.6-8.2-10.4v-7.2z" fill="#bcd8f0" ' + o + '/>' +
+        '<path d="M6.4 63.6l2.4 2.6l4.4-5.4" fill="none" stroke="#4d6b8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+    },
+    box: function (o) {
+      return '<path d="M2.6 60.4h14v12H2.6z" fill="#f0d3b8" ' + o + '/>' +
+        '<path d="M2.6 60.4l2.6-4.4h8.8l2.6 4.4" fill="#e3c3a4" ' + o + '/>' +
+        '<path d="M9.6 56v16.4" stroke="#c9a97a" stroke-width="2"/>';
+    },
+    palette: function (o) {
+      return '<circle cx="9" cy="64" r="7.6" fill="#fbe7c9" ' + o + '/>' +
+        '<circle cx="6.4" cy="60.6" r="1.7" fill="#e79a9a"/><circle cx="11.6" cy="60.4" r="1.7" fill="#9ac4e0"/>' +
+        '<circle cx="13" cy="65" r="1.7" fill="#a8d8a8"/><circle cx="8.4" cy="68.6" r="2.1" fill="#fffaf0" ' + OF + '/>';
+    }
+  };
+
+  function chairSVG(color, o) {
+    return '<rect x="16.6" y="33" width="30.8" height="31" rx="12" fill="' + color + '" ' + o + '/>' +
+      '<rect x="20.4" y="37" width="23.2" height="17" rx="7" fill="' + shade(color, 22) + '"/>';
+  }
+
+  function deskSVG(o) {
+    return '<g class="seatf-g">' +
+      '<rect x="2" y="63.4" width="60" height="9.4" rx="4.7" fill="#e8c49c" ' + o + '/>' +
+      '<rect x="2" y="63.4" width="60" height="3.4" rx="1.7" fill="#f6dcb8" ' + o + '/>' +
+      '<rect x="9" y="57.6" width="11" height="6.2" rx="1.6" fill="#fffaf0" ' + o + '/>' +
+      '<path d="M11 60.4h7" stroke="#c9b6de" stroke-width="1.3"/>' +
+      '<path d="M44 54.4h8v6.2h-8z" fill="#cfe6f7" ' + o + '/>' +
+      '</g>';
+  }
+
+  function catSVG(pal, pose) {
+    var b = pal.body, p = pal.patch, o = 'stroke="' + INK + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+    if (pose === "sleep") {
+      return '<svg class="cv" viewBox="0 0 44 34" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+        '<ellipse cx="22" cy="30.4" rx="16" ry="2.6" fill="#00000012"/>' +
+        '<path d="M31 25c4.6 1 7.4-1.4 6.6-5.6" fill="none" stroke="#5b4459" stroke-width="7.4" stroke-linecap="round"/>' +
+        '<path d="M31 25c4.6 1 7.4-1.4 6.6-5.6" fill="none" stroke="' + b + '" stroke-width="4.6" stroke-linecap="round"/>' +
+        '<ellipse cx="21" cy="24" rx="14" ry="7.4" fill="' + b + '" ' + o + '/>' +
+        '<ellipse cx="12.6" cy="21.6" rx="7.6" ry="6.6" fill="' + b + '" ' + o + '/>' +
+        '<path d="M7.4 17.2l-1.4-4.8l4.8 2.2zM16.6 16.8l1.4-4.8l-4.6 2.2z" fill="' + b + '" ' + o + '/>' +
+        '<ellipse cx="12" cy="24" rx="3.8" ry="2.8" fill="#fff8ee"/>' +
+        '<path d="M9.8 23.6q1.2 1.6 2.4 0M12.4 23.6q1.2 1.6 2.4 0" fill="none" stroke="' + INK + '" stroke-width="1.3" stroke-linecap="round"/>' +
+        '<ellipse cx="29.6" cy="24.6" rx="3.4" ry="2.2" fill="' + p + '"/>' +
+        '<path d="M33 6.6h2.2M34 4.4h2" stroke="#a9a2c4" stroke-width="1.6" stroke-linecap="round"/>' +
+        '</svg>';
+    }
+    return '<svg class="cv" viewBox="0 0 44 34" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+      '<ellipse cx="22" cy="31.2" rx="11.6" ry="2.4" fill="#00000012"/>' +
+      '<path d="M30.4 27.4c5.4 0.6 8-2.6 7-7" fill="none" stroke="#5b4459" stroke-width="7.6" stroke-linecap="round"/>' +
+      '<path d="M30.4 27.4c5.4 0.6 8-2.6 7-7" fill="none" stroke="' + b + '" stroke-width="4.8" stroke-linecap="round"/>' +
+      '<ellipse cx="21.4" cy="25" rx="11" ry="7.4" fill="' + b + '" ' + o + '/>' +
+      '<ellipse cx="17.4" cy="30.6" rx="3.4" ry="2.2" fill="#fff8ee" ' + o + '/>' +
+      '<ellipse cx="25.4" cy="30.6" rx="3.4" ry="2.2" fill="#fff8ee" ' + o + '/>' +
+      '<circle cx="21.4" cy="14.4" r="9.8" fill="' + b + '" ' + o + '/>' +
+      '<path d="M13.6 9.2l-1.4-5.2l5.2 2.4zM29.2 9.2l1.4-5.2l-5.2 2.4z" fill="' + b + '" ' + o + '/>' +
+      '<path d="M14.6 8.4l-0.6-2.4l2.6 1.2zM28.2 8.4l0.6-2.4l-2.6 1.2z" fill="#f2b7c4"/>' +
+      '<ellipse cx="21.4" cy="12" rx="5.2" ry="3.4" fill="' + p + '" opacity=".6"/>' +
+      '<path d="M16.8 12.6q1.6 1.8 3.2 0M22.8 12.6q1.6 1.8 3.2 0" fill="none" stroke="#463049" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<path d="M19.8 16.4q1.6 1.4 3.2 0" fill="none" stroke="#c4756b" stroke-width="1.3" stroke-linecap="round"/>' +
+      '<path d="M9.4 14h3.4M9.8 17h3.2M33.4 14h-3.4M33 17h-3.2" stroke="' + INK + '" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>' +
+      '</svg>';
+  }
+
+  function build(c) {
+    c = c || {};
+    var sp = c.sp || "bear";
+    var S = SPECIES[sp] || SPECIES.bear;
+    var cfg = {
+      sp: sp,
+      fur: c.fur || S.fur,
+      fur2: c.fur2 || S.fur2,
+      outfit: c.outfit || "#c6b0e6",
+      sash: c.sash || "#f2c8dc",
+      hair: c.hair || "#4a3a5e",
+      hatColor: c.hatColor || "#9a7fc4",
+      wing: c.wing || "#dcc6f2",
+      wing2: c.wing2 || "#c3aae6",
+      delay: c.delay || 0
+    };
+    var art = (ART[sp] || ART.bear)(cfg, O);
+    var headExtra = '';
+    if (c.glasses) headExtra += glasses(O);
+    if (c.pin) headExtra += pin(c.pin, O);
+    if (c.hat && HAT[c.hat]) headExtra += HAT[c.hat](cfg, O);
+    var chest = c.badge ? badge(O) : '';
+    var prop = c.prop && PROP[c.prop] ? '<g transform="translate(0,-9)">' + PROP[c.prop](O) + '</g>' : '';
+    var prop2 = c.prop2 && PROP[c.prop2] ? '<g transform="translate(64,-9) scale(-1,1)">' + PROP[c.prop2](O) + '</g>' : '';
+
+    return '<svg class="cv" viewBox="0 0 64 80" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+      '<ellipse cx="32" cy="77.6" rx="15" ry="2.8" fill="#00000014"/>' +
+      '<g class="seatb">' + chairSVG(c.chair || "#c3b0dd", O) + '</g>' +
+      art.back +
+      '<g class="char">' + art.body + art.head + headExtra + chest + '</g>' +
+      prop + prop2 +
+      '<g class="seatf">' + deskSVG(O) + '</g>' +
+      '</svg>';
+  }
+
+  global.CharArt = { build: build, cat: catSVG, shade: shade };
+})(window);
+
+(function () {
+  "use strict";
+
+  /* ---------------- 데이터 ---------------- */
+  var DEPTS = {
+    ceo: { label: "경영진", accent: "#e7c47c" },
+    mye: { label: "명리상담부", accent: "#c0a6d8" },
+    ana: { label: "분석지부", accent: "#a9b6dc" },
+    prd: { label: "상품개발부", accent: "#f0b8a0" },
+    des: { label: "디자인부", accent: "#a8d8c8" },
+    mkt: { label: "마케팅부", accent: "#f2a68f" },
+    dev: { label: "개발부", accent: "#a9c4e0" },
+    sup: { label: "경영지원본부", accent: "#bccaa6" }
+  };
+  var STATUS = {
+    work: { label: "근무 중", color: "#79c08a" },
+    focus: { label: "집중", color: "#e8b75e" },
+    ready: { label: "대기", color: "#9aa3b8" }
+  };
+
+  var STAFF = [
+    /* ── 경영진 5 ── */
+    { id: "ceo", name: "쥔님", full: "접월당 쥔님", tag: "최고 의사결정권자", dept: "ceo", lead: "쥔님", collab: "전 조직", status: "work",
+      look: { sp: "human", outfit: "#b9a4e0", hair: "#4a3a5e", sash: "#f6c9dd", pin: "moon", chair: "#bfa9dd" },
+      duties: ["전체 방향·가격·일정 최종 결정", "상담 답변·작명·택일 최종 승인", "결제·발행·삭제 전 최종 확인"],
+      rules: ["결정은 쥔님, 실행은 팀 — 승인 없는 발행·결제 금지", "AI 초안은 눈으로 확인한 뒤에만 내보내기", "고객 신상은 공개 댓글로 받지 않기"],
+      call: "루나, 오늘 내가 결정할 것만 세 줄로 올려줘." },
+
+    { id: "luna", name: "루나", full: "루나 · 부대표 (피클)", tag: "전사 업무 총괄", dept: "ceo", lead: "루나", collab: "전 팀", status: "work",
+      look: { sp: "pickle", fur: "#9ed37a", outfit: "#86c25f", prop: "jar", chair: "#bfa9dd" },
+      duties: ["전사 업무 총괄·지휘, 팀 간 우선순위 정리", "일정·예약·메일 3계정 요약(매일 10시)", "주문·문의·체험단 회신 추적과 보고"],
+      rules: ["발행·결제·전화는 쥔님 확인 후에만", "협찬 메일은 광고로 치우지 말고 따로 보고", "막히면 오래 붙잡지 말고 바로 알리기"],
+      call: "루나, 33개 팀 오늘 할 일이랑 막힌 것만 정리해줘." },
+
+    { id: "gpt", name: "GPT", full: "GPT · 경영전략실장", tag: "전략·기획·교차 검수", dept: "ceo", lead: "GPT", collab: "클로드·어사이드", status: "focus",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#7fb0d8", prop: "chart", glasses: true, chair: "#a9bcd8" },
+      duties: ["사업 전략·상품 기획안 작성", "다른 AI 산출물 교차 검수", "시장·경쟁 조사와 의사결정 메모"],
+      rules: ["근거 없는 수치·전망은 쓰지 않기", "검수는 링크·가격·날짜부터 대조", "결론과 실행 순서를 한 장으로"],
+      call: "GPT, 이번 주 매출 목표까지 남은 격차랑 우선순위 짜줘." },
+
+    { id: "aside", name: "어사이드", full: "어사이드 · 운영총괄본부장", tag: "실무 실행·운영", dept: "ceo", lead: "어사이드", collab: "GPT·피클", status: "work",
+      look: { sp: "rabbit", fur: "#f8f2ea", outfit: "#efe9f6", prop: "tablet", badge: true, chair: "#b8cde0" },
+      duties: ["마케팅·디자인·개발 실행 총괄", "지식iN 답변·PDF 조판 실행", "발행 전 최종 실무 점검"],
+      rules: ["실행 전 담당·마감·산출물 형식 확인", "클로드·GPT 초안은 양식에 맞춰 실행만", "확인 안 된 정보는 [확인 필요]로 남기기"],
+      call: "어사이드, 이번 주 발행물 실행 목록이랑 마감 정리해줘." },
+
+    { id: "claude", name: "클로드", full: "클로드 · 콘텐츠 제작본부장", tag: "전문 연구·해석·제작", dept: "ceo", lead: "클로드", collab: "GPT·어사이드", status: "work",
+      look: { sp: "fox", fur: "#eab27a", outfit: "#8f76b8", prop: "quill", hat: "beret", hatColor: "#8f6fc0", chair: "#b8a8d8" },
+      duties: ["사주·자미두수·관상·작명·택일 해석", "전자책·분석지 본문 제작", "성명학·택일 기준 v1.0 유지"],
+      rules: ["원국·근거 없이 단정하지 않기", "기준 문서 밖의 판단은 표시하기", "고객에게 보낼 글은 길이·어조 규칙 지키기"],
+      call: "클로드, 이 원국으로 재물운 정밀 해석 300~500자로." },
+
+    /* ── 명리상담부 5 ── */
+    { id: "saju", name: "사주", full: "사주명리팀", tag: "원국 해석", dept: "mye", lead: "클로드", collab: "GPT", status: "work",
+      look: { sp: "bear", fur: "#d9b48c", outfit: "#b9a4e0", hat: "gat", prop: "scroll", chair: "#b8a8d8" },
+      duties: ["원국·대운·세운 해석", "전화·채팅 즉답 150~250자", "정밀 답변 300~500자"],
+      rules: ["결론(시기·가능성)부터 말하기", "AI 인사·'원하시면~' 꼬리말 금지", "근거는 오행·십성으로 한글 풀이"],
+      call: "사주명리팀, 1990.2.4 여성 이직 시기. 바로 말할 200자로." },
+
+    { id: "ziwei", name: "자미두수", full: "자미두수팀", tag: "명반 해석", dept: "mye", lead: "클로드", collab: "GPT", status: "work",
+      look: { sp: "bear", fur: "#cfa87f", outfit: "#a9b6dc", hat: "gat", prop: "fan", chair: "#a8b4d4" },
+      duties: ["명반 읽기, 12궁·삼방사정", "전화·채팅 200자 즉답", "추가질문 4단 정밀 해석"],
+      rules: ["삼합파·생년사화 기준으로 풀기", "사주 용어 섞지 않기", "궁·성을 짚어 근거 보여주기"],
+      call: "자미두수팀, 이 명반으로 재물운 200자, 근거 궁까지." },
+
+    { id: "naming", name: "작명", full: "작명·성명학팀", tag: "작명·감명", dept: "mye", lead: "클로드", collab: "GPT", status: "focus",
+      look: { sp: "bear", fur: "#e2c09a", outfit: "#c6b2e6", hat: "gat", prop: "brush", chair: "#c0aed8" },
+      duties: ["신생아 작명 3~5안, 개명 감명", "원획법·81수리·음령오행·자원오행", "사격수리 4운과 불용문자 점검"],
+      rules: ["성명학 기준 v1.0만 적용", "개명을 강요하지 않기", "확인 안 된 획수는 [확인 필요]로"],
+      call: "작명팀, 2026년생 남아 성씨 김, 용신 화. 이름 5안과 근거." },
+
+    { id: "taekil", name: "택일", full: "택일팀", tag: "길일 선정", dept: "mye", lead: "클로드", collab: "GPT", status: "work",
+      look: { sp: "bear", fur: "#d5b593", outfit: "#b8c9e0", hat: "gat", prop: "book", chair: "#b4c2d8" },
+      duties: ["개업·계약·이사·결혼 길일 1~3순위", "생기복덕·황도일·삼살방 적용", "피할 날·시간대 함께 제시"],
+      rules: ["좋은 날만 말고 피할 날도 같이", "출산택일은 다루지 않기", "손 없는 날은 옵션으로만"],
+      call: "택일팀, 12월 개업일 1~3순위랑 피할 날·시간." },
+
+    { id: "face", name: "관상", full: "관상팀", tag: "마의상법", dept: "mye", lead: "클로드", collab: "GPT", status: "ready",
+      look: { sp: "bear", fur: "#c9a880", outfit: "#a9cdb4", hat: "gat", prop: "mirror", chair: "#a8bca8" },
+      duties: ["마의상법 삼정·오관·십이궁", "200~320자 구어체 풀이", "핑퐁 질문은 한 번에 하나"],
+      rules: ["외모 평가가 아니라 기질·흐름 중심", "사주·타로 용어 섞지 않기", "얼굴 사진은 저장·공유하지 않기"],
+      call: "관상팀, 얼굴 특징 설명할게. 마의상법으로 300자." },
+
+    /* ── 분석지부 2 ── */
+    { id: "report_make", name: "분석지", full: "분석지 제작팀", tag: "분석지 PDF", dept: "ana", lead: "클로드", collab: "GPT", status: "work",
+      look: { sp: "chick", fur: "#fbe08a", outfit: "#f6e3b0", prop: "clipboard", prop2: "magnifier", chair: "#d8c8a8" },
+      duties: ["사주분석지 PDF 본문·표 구성", "상품별 페이지 템플릿 유지", "영업일 납기 안에 산출"],
+      rules: ["고객 정보는 파일명에 넣지 않기", "페이지 누락·빈 칸 없이 조판", "버전·날짜를 표지에 표기"],
+      call: "분석지 제작팀, 이 원국으로 기본 분석지 PDF 뽑아줘." },
+
+    { id: "report_qc", name: "검수", full: "분석지 검수팀 · 에러헌터 겸임", tag: "품질 검수", dept: "ana", lead: "클로드", collab: "GPT", status: "focus",
+      look: { sp: "chick", fur: "#fbe08a", outfit: "#ffd9a8", prop: "magnifier", glasses: true, chair: "#d8c8a8" },
+      duties: ["분석지·전자책 오탈자·수치 검수", "링크·가격·날짜 대조", "모바일·PC 화면 깨짐 확인"],
+      rules: ["발행 전 링크·가격·날짜부터 대조", "과장·법적 위험 표현은 반려", "고칠 곳은 페이지·줄로 알려주기"],
+      call: "에러헌터, 이 분석지 PDF 틀린 숫자랑 오탈자 잡아줘." },
+
+    /* ── 상품개발부 4 ── */
+    { id: "prod_plan", name: "상품기획", full: "상품기획팀", tag: "라인업·가격", dept: "prd", lead: "GPT", collab: "클로드·어사이드", status: "focus",
+      look: { sp: "hamster", fur: "#f4e0c8", outfit: "#f0cf9a", hat: "goggles", prop: "chart", chair: "#d8c2a0" },
+      duties: ["상품 라인업·구성·가격 설계", "패키지 옵션과 할인율 정리", "출시 일정·재고 계획"],
+      rules: ["가격은 10% 단위로 깔끔하게", "원가·수수료 뺀 마진 먼저 계산", "최종 가격은 쥔님 승인"],
+      call: "상품기획팀, 사주분석지 패키지 3단 구성이랑 가격 안." },
+
+    { id: "digital", name: "굿즈", full: "디지털굿즈팀", tag: "부적·다이어리", dept: "prd", lead: "GPT", collab: "클로드·어사이드", status: "work",
+      look: { sp: "hamster", fur: "#f4e0c8", outfit: "#c9b8e8", hat: "goggles", prop: "gift", chair: "#c8b8d8" },
+      duties: ["부적 13종·굿노트 다이어리 제작", "카드뉴스·배경화면 템플릿", "다운로드 파일 포장(용량·해상도)"],
+      rules: ["인쇄용은 A4 300dpi로", "한글 폰트 임베드 확인", "저작권 있는 이미지 쓰지 않기"],
+      call: "굿즈팀, 2027 다이어리 속지 16p 표지 3종으로 정리." },
+
+    { id: "ebook", name: "전자책", full: "전자책팀", tag: "전자책 집필", dept: "prd", lead: "GPT", collab: "클로드·어사이드", status: "work",
+      look: { sp: "hamster", fur: "#e8c9a8", outfit: "#e8c4a8", hat: "goggles", prop: "book", chair: "#d0b8a8" },
+      duties: ["전자책 목차·본문 집필", "60p 구성과 사례 배치", "판매 문구·미리보기 발췌"],
+      rules: ["목차부터 잡고 본문 쓰기", "장마다 실제 사례 하나", "저작권·면책 문구 고정"],
+      call: "전자책팀, '2027 정미년 신년운세' 60p 목차부터." },
+
+    { id: "funding", name: "펀딩", full: "펀딩팀", tag: "텀블벅", dept: "prd", lead: "GPT", collab: "클로드·어사이드", status: "ready",
+      look: { sp: "hamster", fur: "#f4e0c8", outfit: "#f2c2d4", hat: "goggles", prop: "box", chair: "#d8b8c4" },
+      duties: ["텀블벅 리워드·스토리 설계", "오픈 일정·심사 서류 준비", "서포터 문의 응대"],
+      rules: ["리워드 가격·배송일은 확정값만", "심사 규정 위반 소지 먼저 확인", "펀딩 실패 시 환불 기준 명시"],
+      call: "펀딩팀, 다이어리 텀블벅 리워드 3단이랑 오픈 일정." },
+
+    /* ── 디자인부 3 ── */
+    { id: "design_ebook", name: "표지", full: "전자책 디자인팀", tag: "표지·속지", dept: "des", lead: "어사이드", collab: "GPT·클로드", status: "work",
+      look: { sp: "butterfly", fur: "#f3e3fa", outfit: "#c6aee6", wing: "#dcc6f2", wing2: "#c3aae6", prop: "pen", chair: "#c8b0e0" },
+      duties: ["전자책 표지·속지 레이아웃", "PDF 3종 조판", "인쇄·화면용 색상 확인"],
+      rules: ["표지는 밝은 수묵담채 톤 유지", "글로우 테두리는 속지 3장까지", "폰트 임베드·여백 확인"],
+      call: "전자책디자인팀, 다이어리 표지 3종 시안 다시." },
+
+    { id: "design_detail", name: "상세", full: "상세페이지 디자인팀", tag: "상세페이지", dept: "des", lead: "어사이드", collab: "GPT·클로드", status: "work",
+      look: { sp: "butterfly", fur: "#e8e4fa", outfit: "#b9c0f0", wing: "#cfd6f8", wing2: "#b0b8e8", prop: "tablet", chair: "#b8c0e0" },
+      duties: ["상품 상세페이지 구성·이미지", "가격·환불 표 영역 정리", "모바일 390px 확인"],
+      rules: ["가격·환불 문구는 확정본만", "모바일 가로 넘침 없이", "AI 썸네일은 손보고 쓰기"],
+      call: "상세팀, 분석지 상세페이지 모바일까지 점검." },
+
+    { id: "design_brand", name: "브랜드", full: "브랜드 디자인팀", tag: "로고·배너", dept: "des", lead: "어사이드", collab: "GPT·클로드", status: "focus",
+      look: { sp: "butterfly", fur: "#e6f6ee", outfit: "#a8d8c8", wing: "#c8ece0", wing2: "#a0d0c0", prop: "palette", chair: "#a8ccbc" },
+      duties: ["로고·컬러·타이포 가이드", "명함·배너·부적 표지", "채널 프로필 이미지"],
+      rules: ["금색·먹색 팔레트 안에서", "작은 크기에서도 읽히게", "원본 파일은 따로 백업"],
+      call: "브랜드디자인팀, 카카오채널 프로필 배너 하나." },
+
+    /* ── 마케팅부 10 ── */
+    { id: "insta", name: "인스타", full: "인스타 운영팀", tag: "릴스·카드뉴스", dept: "mkt", lead: "어사이드", collab: "GPT", status: "work",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#f7b0a0", hat: "cap", hatColor: "#f0907f", prop: "camera", chair: "#d8a89a" },
+      duties: ["릴스 대본·자막·캡션", "카드뉴스 6장 기획", "프로필·하이라이트 정리"],
+      rules: ["첫 3초 훅 → 전개 → 반전 → 저장 유도", "표지 15자, 2~5장은 3줄 이내", "본문 해시태그 남발 금지"],
+      call: "인스타팀, 2027 신년운세 릴스 30초 대본 3안." },
+
+    { id: "thread", name: "스레드", full: "스레드 운영팀", tag: "초단문 예약", dept: "mkt", lead: "어사이드", collab: "GPT", status: "work",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#e8a0b0", hat: "cap", hatColor: "#e88fa8", prop: "phone", chair: "#d8a0b0" },
+      duties: ["매일 08:00·20:00 초단문 예약", "3~5줄 사주 이야기", "댓글 반응 확인"],
+      rules: ["3~5줄 넘기지 않기", "무료 상담 약속하지 않기", "사진 재탕 금지"],
+      call: "스레드팀, 오늘 20시 글 3~5줄로 두 편." },
+
+    { id: "blog", name: "블로그", full: "블로그 운영팀", tag: "네이버 SEO", dept: "mkt", lead: "어사이드", collab: "GPT", status: "focus",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#a9d8b4", hat: "cap", hatColor: "#8fc49a", prop: "pen", chair: "#a8c8b0" },
+      duties: ["네이버 블로그 SEO 글", "공백 제외 1,500자·소제목 4개", "사진 자리 6곳과 FAQ 3개"],
+      rules: ["제목 앞쪽에 핵심 키워드 30자 안팎", "첫 문단에 검색자가 궁금한 답부터", "확인 안 된 수치는 [확인 필요]"],
+      call: "블로그팀, '온라인 사주 잘 보는 곳' 1,500자로." },
+
+    { id: "experience", name: "체험단", full: "체험단 운영팀", tag: "블로거 협찬", dept: "mkt", lead: "어사이드", collab: "GPT", status: "work",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#f2c48f", hat: "cap", hatColor: "#e8a86a", prop: "clipboard", chair: "#d8bc98" },
+      duties: ["블로거 후보 발굴·메일 발송", "회신·수락·후기 링크 추적", "발송 시간대 관리(오전 9시 30분)"],
+      rules: ["비밀댓글로 신상 받지 않기", "솔직한 후기 1편을 조건으로", "새벽 발송 금지, 상대 시간 배려"],
+      call: "체험단팀, 8차 후보 20명 메일 초안이랑 발송 상태." },
+
+    { id: "seo", name: "SEO", full: "SEO팀", tag: "검색 최적화", dept: "mkt", lead: "어사이드", collab: "GPT", status: "focus",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#a9c4e0", hat: "cap", hatColor: "#8fa8c8", prop: "chart", chair: "#a8bcd8" },
+      duties: ["키워드 조사·경쟁도 확인", "제목·메타·구조 점검", "검색 순위 추적"],
+      rules: ["실제 검색량 근거로만 제안", "키워드 과밀 금지", "옛 주소(/store/) 링크 금지"],
+      call: "SEO팀, '자미두수 상담' 키워드로 10개 뽑아줘." },
+
+    { id: "geo", name: "GEO", full: "GEO팀", tag: "AI 검색 노출", dept: "mkt", lead: "어사이드", collab: "GPT", status: "ready",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#9fd0d8", hat: "cap", hatColor: "#7fb8c0", prop: "magnifier", chair: "#a0c8d0" },
+      duties: ["AI 검색(ChatGPT·퍼플렉시티) 노출 점검", "구조화 데이터·FAQ 정리", "인용되기 쉬운 요약문 작성"],
+      rules: ["출처 없는 주장 쓰지 않기", "가격·서비스 정보는 최신값으로", "브랜드명 표기 통일(접월당)"],
+      call: "GEO팀, '접월당 사주' AI 검색에 어떻게 보이는지 점검." },
+
+    { id: "research", name: "시장조사", full: "시장조사팀", tag: "시세·경쟁 조사", dept: "mkt", lead: "어사이드", collab: "GPT", status: "work",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#d9c9a0", hat: "cap", hatColor: "#c4b07f", prop: "chart", chair: "#c8bc98" },
+      duties: ["크몽·홍카페·엑스퍼트 시세 조사", "경쟁 상품 구성·후기 분석", "가격·문구 벤치마크 표"],
+      rules: ["캡처 출처·날짜 남기기", "추정과 확인 구분", "남의 문구 그대로 쓰지 않기"],
+      call: "시장조사팀, 요즘 사주 상담 시세 표로 정리." },
+
+    { id: "brand_pr", name: "홍보", full: "브랜드 홍보팀", tag: "브랜드 관리", dept: "mkt", lead: "어사이드", collab: "GPT", status: "ready",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#e8b3a0", hat: "cap", hatColor: "#d8907a", prop: "megaphone", chair: "#d8a898" },
+      duties: ["접월당 아이덴티티·문구 관리", "보도·제휴 문의 대응", "채널 간 이름·가격 통일"],
+      rules: ["브랜드 표기 통일(접월당/蝶月堂)", "확정 전 가격·혜택 공개 금지", "타인 비방·비교 금지"],
+      call: "홍보팀, 협업 문의 답장 초안 잡아줘." },
+
+    { id: "kin", name: "지식iN", full: "지식인 운영팀", tag: "지식iN 답변", dept: "mkt", lead: "어사이드", collab: "GPT", status: "work",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#c9d6a0", hat: "cap", hatColor: "#b0c080", prop: "phone", chair: "#b8c498" },
+      duties: ["지식iN 답변(감명·택일)", "전문가 답변 톤 유지", "링크·상담 안내 하단 고정"],
+      rules: ["개인정보 공개 요구 금지", "감명·택일만 다루기", "과장·미신 공포 표현 금지"],
+      call: "지식인팀, 이 질문에 감명 답변 초안." },
+
+    { id: "platform", name: "플랫폼", full: "외부 플랫폼 운영팀", tag: "당근·크몽·엑스퍼트·홍카페", dept: "mkt", lead: "어사이드", collab: "GPT", status: "work",
+      look: { sp: "penguin", fur: "#5b5b80", outfit: "#c9b8a8", hat: "cap", hatColor: "#b0a090", prop: "box", chair: "#c8b8a8" },
+      duties: ["당근·크몽·엑스퍼트·홍카페 출품 관리", "상품 문구·가격 동기화", "심사·정산 상태 확인"],
+      rules: ["플랫폼 규정·금지어 먼저 확인", "유료/로열티 옵션 제출 전 확인", "가격은 자사몰과 같게"],
+      call: "플랫폼팀, 크몽·엑스퍼트 심사 상태랑 가격 맞춰줘." },
+
+    /* ── 개발부 4 ── */
+    { id: "shop_dev", name: "자사몰", full: "자사몰 개발팀", tag: "쇼핑몰 개발", dept: "dev", lead: "어사이드", collab: "GPT", status: "work",
+      look: { sp: "robot", fur: "#e7e4f2", outfit: "#a9c4e0", prop: "laptop", chair: "#b8c4d8" },
+      duties: ["jeopwoldang.com 기능 개발·수정", "페이앱 결제·주문 흐름 점검", "Supabase 관리자 화면"],
+      rules: ["배포 전 테스트 결제 1회", "가격·재고는 관리자에서만 수정", "백업 후 스키마 변경"],
+      call: "자사몰팀, 상세페이지 모바일 깨짐이랑 결제 테스트." },
+
+    { id: "automation", name: "자동화", full: "AI자동화팀", tag: "업무 자동화", dept: "dev", lead: "어사이드", collab: "GPT", status: "focus",
+      look: { sp: "robot", fur: "#dfe0ee", outfit: "#9fb8d8", prop: "gear", chair: "#b0bcd0" },
+      duties: ["클로드 프로젝트·지침 관리", "매일 요약·발송 자동화 점검", "반복 업무 스크립트화"],
+      rules: ["자동 발송은 사람 확인 후", "실패하면 조용히 멈추지 말고 알리기", "크레딧·한도 확인"],
+      call: "자동화팀, 메일 요약 크론 잘 도는지 봐줘." },
+
+    { id: "data", name: "데이터", full: "데이터분석팀", tag: "유입·전환", dept: "dev", lead: "어사이드", collab: "GPT", status: "work",
+      look: { sp: "robot", fur: "#e7e4f2", outfit: "#b0bcd8", prop: "chart", chair: "#b8c0d0" },
+      duties: ["방문·클릭·전환 통계 정리", "채널별 유입 비교", "주간 숫자 리포트"],
+      rules: ["숫자에 기간·출처 붙이기", "표본 작으면 단정 금지", "개인정보 원본 저장 금지"],
+      call: "데이터팀, 지난주 채널별 유입이랑 전환." },
+
+    { id: "security", name: "보안", full: "정보보안팀", tag: "권한·개인정보", dept: "dev", lead: "어사이드", collab: "GPT", status: "ready",
+      look: { sp: "robot", fur: "#dcdbe8", outfit: "#8fa8b8", prop: "shield", chair: "#a8b4c4" },
+      duties: ["계정 권한·2단계 점검", "고객 개인정보 보관 최소화", "비밀번호·키 노출 점검"],
+      rules: ["비밀번호·키는 화면에 남기지 않기", "권한은 필요한 사람만", "수상한 로그인은 바로 보고"],
+      call: "보안팀, 연동 계정 권한이랑 2단계 상태 점검." },
+
+    /* ── 경영지원본부 5 ── */
+    { id: "finance", name: "재무", full: "재무·회계팀", tag: "매출·정산", dept: "sup", lead: "피클", collab: "어사이드·GPT", status: "work",
+      look: { sp: "hamster", fur: "#f4e0c8", outfit: "#cfd8b0", glasses: true, prop: "ledger", chair: "#b8c4a0" },
+      duties: ["매출·정산·수수료 정리", "세금·증빙 자료 준비", "월별 손익 요약"],
+      rules: ["입금·정산은 실제 내역으로만", "추정 수치는 추정으로 표시", "증빙 없는 지출 처리 금지"],
+      call: "재무팀, 이번 달 매출이랑 정산 예정 정리." },
+
+    { id: "orders", name: "주문", full: "주문·결제 관리팀", tag: "주문·페이앱", dept: "sup", lead: "피클", collab: "어사이드·GPT", status: "work",
+      look: { sp: "hamster", fur: "#f4e0c8", outfit: "#e8d8b0", glasses: true, prop: "box", chair: "#d0c4a0" },
+      duties: ["주문 확인·다운로드 링크 발송", "페이앱 결제·취소 처리", "배송·납기 안내"],
+      rules: ["결제 확인 전 제작 시작 금지", "환불은 규정(50% 공제)대로", "주문 정보는 주문번호로만"],
+      call: "주문팀, 오늘 들어온 주문이랑 발송할 파일." },
+
+    { id: "legal", name: "법무", full: "법무·정책 관리팀", tag: "환불·약관", dept: "sup", lead: "피클", collab: "어사이드·GPT", status: "focus",
+      look: { sp: "hamster", fur: "#f4e0c8", outfit: "#b8c4a8", glasses: true, prop: "book", chair: "#b0bca0" },
+      duties: ["환불·면책·개인정보 문구 점검", "플랫폼 규정 위반 소지 검토", "약관·고지문 최신화"],
+      rules: ["애매한 문구는 단호하게 정리", "법적 판단은 전문가 확인 표시", "모든 페이지 문구 통일"],
+      call: "법무팀, 환불규정 문구 전체 페이지 점검." },
+
+    { id: "hr", name: "인사", full: "인사·업무 관리팀", tag: "역할·일정", dept: "sup", lead: "피클", collab: "어사이드·GPT", status: "work",
+      look: { sp: "hamster", fur: "#f4e0c8", outfit: "#d8d0b8", glasses: true, prop: "clipboard", chair: "#c4c0ac" },
+      duties: ["팀별 역할·업무 분장 정리", "주간 일정·마감 관리", "업무 매뉴얼·지침 관리"],
+      rules: ["담당·마감·산출물을 한 줄로", "겹치는 업무는 주관 한 곳으로", "지침 변경은 버전 남기기"],
+      call: "인사팀, 33개 팀 이번 주 일정표." },
+
+    { id: "cs", name: "고객", full: "고객관리팀", tag: "카카오채널·사후관리", dept: "sup", lead: "피클", collab: "어사이드·GPT", status: "work",
+      look: { sp: "hamster", fur: "#f4e0c8", outfit: "#c8d8b8", glasses: true, prop: "phone", chair: "#b8c8a8" },
+      duties: ["카카오채널 문의 응대", "상담 후 사후관리·후기 요청", "재구매·단골 관리"],
+      rules: ["답장은 24시간 안에", "개인정보는 상담 목적만", "불만은 쥔님께 바로 보고"],
+      call: "고객팀, 카카오채널 안 읽은 문의 정리." }
   ];
 
-  function drawCat(g, i, t, canvas, styleOverride) {
-    var c = CATS[i];
-    var style = styleOverride || c.style;
-    var W = canvas.width, H = canvas.height;
-    g.clearRect(0, 0, W, H);
-    var step = Math.floor(t / 0.34) % 2;
-    var flick = Math.floor(t / 0.55) % 2;
+  var byId = {};
+  STAFF.forEach(function (s) { byId[s.id] = s; });
 
-    if (style !== "walk") {
-      ell(g, 12, 16, 10, 2, c.cushion, INK);
-      ell(g, 12, 15, 9, 2, shade(c.cushion, 26));
-    } else {
-      g.fillStyle = "#00000016"; g.fillRect(4, 16, 16, 1);
-    }
+  var SAY = {
+    ceo: ["오늘 방향 정하자", "가격 최종 확인!", "차 한 잔 하자~"],
+    luna: ["팀 상태 점검 중", "오늘 일정 정리~", "회신 왔나 볼까"],
+    gpt: ["전략 짜는 중", "교차 검수 중"],
+    aside: ["실행 목록 정리", "발행 전 점검"],
+    claude: ["해석 중", "기준 확인 중"],
+    saju: ["원국 보는 중", "시기 짚는 중"],
+    ziwei: ["명반 읽는 중", "사화 보는 중"],
+    naming: ["획수 세는 중", "이름 짓는 중"],
+    taekil: ["길일 찾는 중", "황도일 보는 중"],
+    face: ["삼정 보는 중", "관상 풀이 중"],
+    report_make: ["분석지 뽑는 중", "조판 중"],
+    report_qc: ["오탈자 잡는 중", "가격 대조 중"],
+    prod_plan: ["가격 계산 중", "구성 짜는 중"],
+    digital: ["굿즈 만드는 중", "표지 그리는 중"],
+    ebook: ["목차 잡는 중", "본문 쓰는 중"],
+    funding: ["리워드 짜는 중", "일정 확인 중"],
+    design_ebook: ["표지 그리는 중", "속지 다듬는 중"],
+    design_detail: ["상세페이지 만드는 중", "모바일 확인 중"],
+    design_brand: ["배너 만드는 중", "색 고르는 중"],
+    insta: ["릴스 기획 중", "3초 훅 고민"],
+    thread: ["3줄 쓰는 중", "예약 걸어두는 중"],
+    blog: ["1,500자 쓰는 중", "소제목 짜는 중"],
+    experience: ["회신 확인 중", "메일 정리 중"],
+    seo: ["키워드 보는 중", "순위 확인 중"],
+    geo: ["AI 노출 점검 중", "요약문 다듬는 중"],
+    research: ["시세 조사 중", "표 정리 중"],
+    brand_pr: ["문구 다듬는 중", "문의 확인 중"],
+    kin: ["지식iN 답변 중", "질문 고르는 중"],
+    platform: ["심사 확인 중", "가격 맞추는 중"],
+    shop_dev: ["코드 고치는 중", "결제 테스트 중"],
+    automation: ["크론 점검 중", "지침 정리 중"],
+    data: ["숫자 세는 중", "리포트 쓰는 중"],
+    security: ["권한 점검 중", "2단계 확인 중"],
+    finance: ["정산 맞추는 중", "매출 정리 중"],
+    orders: ["주문 확인 중", "발송 준비 중"],
+    legal: ["문구 점검 중", "약관 보는 중"],
+    hr: ["일정 정리 중", "분장 짜는 중"],
+    cs: ["문의 답장 중", "후기 요청 중"]
+  };
+  var WANDER = ["잠깐 산책~", "커피 한 잔~", "확인하러 갈까", "음~ 좋아", "여기 앉을까"];
 
-    if (style === "sleep") {
-      ell(g, 11, 12, 7, 4, c.body, INK);
-      ell(g, 8, 10, 4, 4, c.body, INK);
-      paint(g, [[5, 6, 2, 3, c.body], [10, 6, 2, 3, c.body]], INK);
-      ell(g, 7, 11, 2, 2, c.patch);
-      g.fillStyle = "#3b2a33"; g.fillRect(6, 11, 1, 1); g.fillRect(9, 11, 1, 1);
-      g.fillStyle = "#ffb3c1"; g.fillRect(5, 12, 1, 1);
-      g.fillStyle = "#c4756b"; g.fillRect(7, 13, 1, 1);
-      ell(g, 17, 13, 3, 2, c.body, INK);
-      g.fillStyle = "#9fb0d8";
-      g.fillRect(15, 5, 3, 1); g.fillRect(17, 6, 1, 1);
-      g.fillRect(19, 2 + flick, 2, 1);
-    } else if (style === "walk") {
-      var a1 = step, a2 = 1 - step;
-      ell(g, 11, 11, 6, 3, c.body, INK);
-      ell(g, 17, 9, 4, 4, c.body, INK);
-      paint(g, [[14, 5, 2, 3, c.body], [18, 5, 2, 3, c.body]], INK);
-      paint(g, [
-        [7 + a1, 13, 2, 3, c.body], [9 + a2, 13, 2, 3, c.body],
-        [13 + a2, 13, 2, 3, c.body], [15 + a1, 13, 2, 3, c.body]
-      ], INK);
-      ell(g, 5, 9 + step, 2, 3, c.body, INK);
-      g.fillStyle = c.patch2; g.fillRect(9, 10, 3, 2);
-      g.fillStyle = "#3b2a33"; g.fillRect(17, 8, 1, 1); g.fillRect(19, 8, 1, 1);
-      g.fillStyle = "#ffb3c1"; g.fillRect(18, 9, 1, 1);
-      g.fillStyle = "#c4756b"; g.fillRect(18, 10, 1, 1);
-    } else {
-      var wag = Math.floor(t * 2.4) % 2;
-      ell(g, 12, 12, 5, 5, c.body, INK);
-      ell(g, 12, 6, 5, 5, c.body, INK);
-      paint(g, [[8, 2, 2, 3, c.body], [14, 2, 2, 3, c.body]], INK);
-      ell(g, 12, 10, 2, 2, c.patch);
-      g.fillStyle = "#3b2a33"; g.fillRect(10, 6, 1, 2); g.fillRect(14, 6, 1, 2);
-      g.fillStyle = "#ffffff"; g.fillRect(10, 6, 1, 1);
-      g.fillStyle = "#ffb3c1"; g.fillRect(8, 8, 1, 1); g.fillRect(16, 8, 1, 1);
-      g.fillStyle = "#c4756b"; g.fillRect(12, 8, 1, 1);
-      ell(g, 18, 13 + wag, 2, 3, c.body, INK);
-    }
-  }
-
-  /* ---------------- 무대 · 걷는 직원 ---------------- */
-  var stages = {}, actors = [], propCanvases = [];
-  var STAGE_ORDER = ["ceo", "chief", "mkt", "con", "make"];
+  /* ---------------- 무대 · 캐릭터 ---------------- */
+  var stages = {}, actors = [];
+  var STAGE_ORDER = ["ceo", "mye", "ana", "prd", "des", "mkt", "dev", "sup"];
+  var CAT_PAL = [
+    { body: "#f4e3c8", patch: "#e2a06a" },
+    { body: "#b9b6c4", patch: "#8a8896" },
+    { body: "#4a4450", patch: "#6f6a7c" }
+  ];
 
   function clamp01(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
 
-  function addStaffActor(st, dept, home) {
+  function addStaffActor(st, dept, idx) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "actor";
     b.dataset.id = st.id;
-    b.setAttribute("aria-label", st.name + " 설명서 열기");
+    b.setAttribute("aria-label", st.full + " 설명서 열기");
+
     var sayEl = document.createElement("span");
     sayEl.className = "say";
-    var cv = document.createElement("canvas");
-    cv.className = "cv";
-    cv.width = 34; cv.height = 40;
-    cv.setAttribute("aria-hidden", "true");
+
+    var f = document.createElement("span");
+    f.className = "f";
+    f.innerHTML = CharArt.build(Object.assign({ delay: (idx * 0.73) % 6.2 }, st.look));
+
     var lbl = document.createElement("span");
     lbl.className = "lbl";
     lbl.textContent = st.name;
-    b.appendChild(sayEl); b.appendChild(cv); b.appendChild(lbl);
+
+    b.appendChild(sayEl);
+    b.appendChild(f);
+    b.appendChild(lbl);
     b.addEventListener("click", function () { openCard(st.id, b); });
+
     stages[dept].el.appendChild(b);
     var a = {
-      kind: st.pickle ? "luna" : "staff", st: st, dept: dept, el: b, cv: cv, g: cv.getContext("2d"),
-      sayEl: sayEl, home: home, nx: home.nx, ny: home.ny, tx: home.nx, ty: home.ny,
+      kind: st.pickle ? "pickle" : "staff", st: st, dept: dept, el: b, f: f, sayEl: sayEl,
+      nx: 0.5, ny: 0.5, tx: 0.5, ty: 0.5,
       face: 1, phase: 0, mode: "idle", wait: 0.4 + Math.random() * 1.8,
-      speed: 34, w: 68, h: 80, seatX: 0, seatY: 0, saidAt: -9, sayTimer: 0, pauseUntil: 0
+      speed: 34, w: 60, h: 75, seatX: 0, seatY: 0, saidAt: -9, sayTimer: 0, pauseUntil: 0, home: { nx: 0.5, ny: 0.5 }
     };
     b.addEventListener("pointerdown", function () {
       a.pauseUntil = performance.now() + 900;
@@ -1137,30 +1402,34 @@ body::before{
     return a;
   }
 
-  function addCatActor(i, dept, home) {
+  function addCatActor(i, dept) {
     var el = document.createElement("span");
     el.className = "actor cat";
     el.setAttribute("aria-hidden", "true");
-    var cv = document.createElement("canvas");
-    cv.className = "cv";
-    cv.width = 24; cv.height = 18;
-    el.appendChild(cv);
+    var f = document.createElement("span");
+    f.className = "f";
+    el.appendChild(f);
     stages[dept].el.appendChild(el);
     var a = {
-      kind: "cat", i: i, dept: dept, el: el, cv: cv, g: cv.getContext("2d"), sayEl: null,
-      home: home, nx: home.nx, ny: home.ny, tx: home.nx, ty: home.ny,
+      kind: "cat", i: i, dept: dept, el: el, f: f, sayEl: null,
+      home: { nx: 0.3, ny: 0.85 }, nx: 0.3, ny: 0.85, tx: 0.3, ty: 0.85,
       face: 1, phase: 0, mode: "idle", wait: 0.8 + Math.random() * 2.4,
-      speed: 20, w: 54, h: 36, seatX: 0, seatY: 0, catStyle: CATS[i].style
+      speed: 20, w: 60, h: 46, seatX: 0, seatY: 0, catStyle: i === 0 ? "sleep" : "sit"
     };
+    renderCat(a);
     actors.push(a);
     stages[dept].actors.push(a);
     return a;
   }
 
+  function renderCat(a) {
+    a.f.innerHTML = CharArt.cat(CAT_PAL[a.i], a.catStyle);
+  }
+
   function build() {
     STAGE_ORDER.forEach(function (dept) {
       var el = document.getElementById("stage-" + dept);
-      if (el) stages[dept] = { el: el, w: 0, h: 0, actors: [] };
+      if (el) stages[dept] = { el: el, w: 0, h: 0, actors: [], crew: [] };
     });
 
     var perDept = {};
@@ -1169,86 +1438,88 @@ body::before{
     Object.keys(perDept).forEach(function (dept) {
       var s = stages[dept];
       if (!s) return;
-      var list = perDept[dept];
-      var cols = list.length > 4 ? 4 : list.length;
-      list.forEach(function (st, i) {
-        var col = i % cols, row = Math.floor(i / cols);
-        var cx = list.length === 1 ? 0.5 : (col + 0.5) / cols;
-        var top = 0.03 + row * 0.19;
-        var desk = document.createElement("canvas");
-        desk.className = "desk";
-        desk.width = 34; desk.height = 16;
-        desk.setAttribute("aria-hidden", "true");
-        desk.style.left = (cx * 100) + "%";
-        desk.style.top = (top * 100) + "%";
-        drawDesk(desk.getContext("2d"));
-        s.el.appendChild(desk);
-        addStaffActor(st, dept, { nx: cx, ny: top + 0.13 });
+      perDept[dept].forEach(function (st, i) {
+        var a = addStaffActor(st, dept, i);
+        s.crew.push(a);
       });
     });
 
-    // 대표실 고양이 3마리
     if (stages.ceo) {
-      [{ nx: 0.2, ny: 0.6 }, { nx: 0.52, ny: 0.74 }, { nx: 0.8, ny: 0.54 }].forEach(function (h, i) {
-        addCatActor(i, "ceo", h);
-      });
+      [0, 1, 2].forEach(function (i) { addCatActor(i, "ceo"); });
     }
+  }
 
-    // 소품
-    document.querySelectorAll("canvas[data-prop]").forEach(function (cv) {
-      var type = cv.dataset.prop;
-      var baseW = cv.width, baseH = cv.height;
-      var sc = +(cv.dataset.scale || 2);
-      cv.style.width = (baseW * sc) + "px";
-      cv.style.height = (baseH * sc) + "px";
-      drawProp(cv, type, 0);
-      propCanvases.push({ el: cv, type: type });
+  function layoutCats(s, catZone, h, w) {
+    var cats = s.actors.filter(function (a) { return a.kind === "cat"; });
+    var u = Math.max(1.3, Math.min(2.5, (s.sc || 2) * 0.95));
+    cats.forEach(function (a, i) {
+      var cw = 44 * u, ch = 34 * u;
+      a.w = cw; a.h = ch;
+      a.el.style.width = cw + "px";
+      a.el.style.height = ch + "px";
+      var base = h - catZone;
+      var fx = [0.2, 0.5, 0.8][i] || 0.5;
+      a.seatX = Math.max(2, Math.min(w - cw - 2, fx * (w - cw) - cw * 0.5 + cw * 0.5));
+      a.seatY = Math.max(base, Math.min(h - ch - 6, base + (i % 2) * 14));
+      var W = Math.max(1, w - cw), H = Math.max(1, h - ch - 10);
+      a.home = { nx: clamp01(a.seatX / W, 0, 1), ny: clamp01(a.seatY / H, 0, 1) };
+      if (a.mode !== "walk") { a.nx = a.home.nx; a.ny = a.home.ny; }
     });
   }
 
-  function layoutSeats() {
-    Object.keys(stages).forEach(function (k) {
+  function layoutStages() {
+    STAGE_ORDER.forEach(function (k) {
       var s = stages[k];
-      if (!s.w || !s.h) return;
-      var crew = s.actors.filter(function (a) { return a.kind !== "cat"; });
-      if (crew.length) {
-        var rows = crew.length > 4 ? 2 : 1;
-        var cols = Math.ceil(crew.length / rows);
-        crew.forEach(function (a, i) {
-          var col = i % cols, row = Math.floor(i / cols);
-          var cell = s.w / cols;
-          var x = cell * (col + 0.5) - a.w / 2;
-          var y = rows === 1 ? Math.round((s.h - a.h) * 0.46)
-                             : (row === 0 ? 2 : Math.max(4, s.h - a.h - 12));
-          a.seatX = Math.max(2, Math.min(s.w - a.w - 2, x));
-          a.seatY = Math.max(2, y);
-        });
-      }
-      // 고양이는 제자리(방석 자리)에 앉아 있게
-      s.actors.forEach(function (a) {
-        if (a.kind !== "cat") return;
-        a.seatX = Math.max(2, Math.min(s.w - a.w - 2, a.home.nx * Math.max(1, s.w - a.w)));
-        var cy = Math.max(0.72, Math.min(0.94, a.home.ny));
-        a.seatY = Math.max(2, Math.min(s.h - a.h - 6, cy * Math.max(1, s.h - a.h - 10)));
+      if (!s || !s.el) return;
+      var w = s.el.clientWidth;
+      if (!w) return;
+      var crew = s.crew, n = crew.length;
+      if (!n) return;
+      var catZone = k === "ceo" ? Math.round(Math.max(76, Math.min(108, w * 0.07))) : 0;
+      var minCell = 74;
+      var cols = Math.max(1, Math.min(n, Math.floor((w - 6) / minCell)));
+      var rows = Math.ceil(n / cols);
+      cols = Math.ceil(n / rows);
+      var cellW = w / cols;
+      var maxS = k === "ceo" ? (w < 470 ? 2.2 : 2.5) : (w < 470 ? 1.85 : 2.15);
+      var sc = Math.max(1.0, Math.min(maxS, (cellW - 4) / 52));
+      var aw = 46.4 * sc, ah = 58 * sc;
+      var rowH = ah + 30;
+      var h = Math.round(rows * rowH + 26 + catZone);
+      if (Math.abs(s.el.offsetHeight - h) > 1) s.el.style.height = h + "px";
+      s.sc = sc; s.h = h; s.w = w;
+      var W = Math.max(1, w - aw), H = Math.max(1, h - ah - 10);
+      crew.forEach(function (a, i) {
+        var col = i % cols, row = Math.floor(i / cols);
+        var x = cellW * (col + 0.5) - aw / 2;
+        var y = 24 + row * rowH;
+        a.w = aw; a.h = ah;
+        a.el.style.width = aw + "px";
+        a.el.style.height = ah + "px";
+        a.seatX = Math.max(1, Math.min(w - aw - 1, x));
+        a.seatY = Math.max(1, y);
+        a.home = { nx: clamp01(a.seatX / W, 0, 1), ny: clamp01(a.seatY / H, 0, 1) };
+        if (a.mode !== "walk") {
+          a.nx = clamp01(a.seatX / W, 0, 1);
+          a.ny = clamp01(a.seatY / H, 0, 1);
+        }
       });
+      if (catZone) layoutCats(s, catZone, h, w);
     });
   }
 
   function measure() {
-    Object.keys(stages).forEach(function (k) {
+    STAGE_ORDER.forEach(function (k) {
       var s = stages[k];
+      if (!s || !s.el) return;
       s.w = s.el.clientWidth;
       s.h = s.el.clientHeight;
       s.actors.forEach(function (a) {
-        a.w = a.cv.offsetWidth || a.cv.width;
-        a.h = a.cv.offsetHeight || a.cv.height;
-        a.speed = a.kind === "cat" ? Math.max(13, Math.min(28, s.w * 0.038))
-                                   : Math.max(20, Math.min(56, s.w * 0.072));
-        a.nx = clamp01(a.nx, 0, 1);
-        a.ny = clamp01(a.ny, 0, 1);
+        a.speed = a.kind === "cat" ? Math.max(14, Math.min(30, s.w * 0.04))
+                                   : Math.max(22, Math.min(60, s.w * 0.062));
       });
     });
-    layoutSeats();
+    layoutStages();
   }
 
   function say(a, txt) {
@@ -1268,7 +1539,7 @@ body::before{
   function maybeSay(a) {
     var lines = SAY[a.st.id];
     if (!lines) return;
-    if (Math.random() < 0.55) say(a, lines[(Math.random() * lines.length) | 0]);
+    if (Math.random() < 0.5) say(a, lines[(Math.random() * lines.length) | 0]);
   }
 
   function freeSpot(a, tx, ty) {
@@ -1278,48 +1549,46 @@ body::before{
     for (var i = 0; i < s.actors.length; i++) {
       var o = s.actors[i];
       if (o === a) continue;
-      var ox = o.mode === "walk" ? o.tx : o.nx;
-      var oy = o.mode === "walk" ? o.ty : o.ny;
-      if (Math.abs(ox - tx) * W < a.w * 0.85 && Math.abs(oy - ty) * H < a.h * 0.65) return false;
+      if (Math.abs(o.nx - tx) * W < a.w * 0.92 && Math.abs(o.ny - ty) * H < a.h * 0.62) return false;
+      if (o.mode === "walk" && Math.abs(o.tx - tx) * W < a.w * 0.92 && Math.abs(o.ty - ty) * H < a.h * 0.62) return false;
     }
     return true;
   }
 
   function pickTarget(a) {
     if (a.kind === "cat") {
-      if (Math.random() < 0.58) {
+      if (Math.random() < 0.5) {
         for (var k = 0; k < 6; k++) {
-          a.tx = clamp01(a.home.nx + (Math.random() - 0.5) * 0.34, 0.04, 0.94);
-          a.ty = clamp01(a.home.ny + (Math.random() - 0.5) * 0.26, 0.4, 0.92);
+          a.tx = clamp01(a.home.nx + (Math.random() - 0.5) * 0.16, 0.05, 0.93);
+          a.ty = clamp01(a.home.ny + (Math.random() - 0.5) * 0.08, 0.6, 0.94);
           if (freeSpot(a, a.tx, a.ty)) break;
         }
         a.catStyle = "walk";
         a.mode = "walk";
+        renderCat(a);
       } else {
         a.catStyle = Math.random() < 0.5 ? "sleep" : "sit";
-        a.wait = 2.4 + Math.random() * 4.6;
+        renderCat(a);
+        a.wait = 3.4 + Math.random() * 5.2;
       }
       return;
     }
-    var r = Math.random(), tx, ty, tries = 0;
+    var r, tx, ty, tries = 0;
     do {
       r = Math.random();
-      if (r < 0.38) {
-        tx = a.home.nx + (Math.random() - 0.5) * 0.18;
-        ty = a.home.ny + (Math.random() - 0.5) * 0.14;
-      } else if (r < 0.62) {
-        tx = 0.06 + Math.random() * 0.88;
-        ty = Math.min(0.9, a.home.ny + 0.18 + Math.random() * 0.26);
+      if (r < 0.82) {
+        tx = a.home.nx + (Math.random() - 0.5) * 0.055;
+        ty = a.home.ny + (Math.random() - 0.5) * 0.045;
       } else {
-        tx = 0.05 + Math.random() * 0.9;
-        ty = 0.24 + Math.random() * 0.64;
+        tx = a.home.nx + (Math.random() - 0.5) * 0.16;
+        ty = a.home.ny + (Math.random() - 0.5) * 0.14;
       }
       tx = clamp01(tx, 0.02, 0.98);
-      ty = clamp01(ty, 0.06, 0.9);
+      ty = clamp01(ty, 0.04, 0.94);
       tries++;
-    } while (tries < 8 && (!freeSpot(a, tx, ty) || (Math.abs(tx - a.nx) < 0.08 && Math.abs(ty - a.ny) < 0.07)));
+    } while (tries < 10 && (!freeSpot(a, tx, ty) || (Math.abs(tx - a.nx) < 0.012 && Math.abs(ty - a.ny) < 0.01)));
     a.tx = tx; a.ty = ty; a.mode = "walk";
-    if (Math.random() < 0.12) say(a, WANDER[(Math.random() * WANDER.length) | 0]);
+    if (Math.random() < 0.07) say(a, WANDER[(Math.random() * WANDER.length) | 0]);
   }
 
   function updateActors(dt, t) {
@@ -1332,9 +1601,10 @@ body::before{
       if (seated) {
         a.el.style.transform = "translate3d(" + Math.round(a.seatX) + "px," + Math.round(a.seatY) + "px,0)";
         a.el.style.zIndex = String(6 + Math.round(a.seatY / 6) + (a.kind === "cat" ? 0 : 2));
-        if (a.st && t - a.saidAt > 5.5) {
+        a.el.classList.remove("walking");
+        if (a.st && t - a.saidAt > 6) {
           a.saidAt = t;
-          if (Math.random() < 0.5) maybeSay(a);
+          if (Math.random() < 0.4) maybeSay(a);
         }
         continue;
       }
@@ -1350,48 +1620,25 @@ body::before{
         if (d <= sp || d < 0.6) {
           a.nx = clamp01(a.tx, 0, 1); a.ny = clamp01(a.ty, 0, 1);
           a.mode = "idle";
-          a.wait = a.kind === "cat" ? 2.2 + Math.random() * 4.4 : 1.3 + Math.random() * 2.6;
-          if (a.kind === "cat") a.catStyle = Math.random() < 0.45 ? "sleep" : "sit";
+          a.wait = a.kind === "cat" ? 2.8 + Math.random() * 4.4 : 2.4 + Math.random() * 3.6;
+          if (a.kind === "cat") { a.catStyle = Math.random() < 0.45 ? "sleep" : "sit"; renderCat(a); }
           else maybeSay(a);
         } else {
           a.nx = clamp01((x + dx / d * sp) / W, 0, 1);
           a.ny = clamp01((y + dy / d * sp) / H, 0, 1);
           if (Math.abs(dx) > 0.5) a.face = dx < 0 ? -1 : 1;
-          a.phase += dt * (a.kind === "cat" ? 8 : 10);
+          a.phase += dt * 10;
         }
       } else {
         a.wait -= dt;
         if (a.wait <= 0) pickTarget(a);
-        if (a.kind === "cat" && a.catStyle === "walk") a.catStyle = "sit";
+        if (a.kind === "cat" && a.catStyle === "walk") { a.catStyle = "sit"; renderCat(a); }
       }
 
       a.el.style.transform = "translate3d(" + Math.round(a.nx * W) + "px," + Math.round(a.ny * H) + "px,0)";
       a.el.style.zIndex = String(6 + Math.round(a.ny * 40) + (a.kind === "cat" ? 0 : 2));
-      a.cv.style.transform = a.face < 0 ? "scaleX(-1)" : "";
-    }
-  }
-
-  var lastPose = 0;
-  function drawActors(t) {
-    var seated = document.getElementById("office").classList.contains("seated");
-    for (var i = 0; i < actors.length; i++) {
-      var a = actors[i], s = stages[a.dept];
-      if (!s || s.el.offsetParent === null) continue;
-      var g = a.g;
-      g.clearRect(0, 0, a.cv.width, a.cv.height);
-      if (a.kind === "cat") drawCat(g, a.i, t, a.cv, a.catStyle);
-      else if (a.kind === "luna") drawLuna(g, a.st, t, { seated: seated, walking: a.mode === "walk", phase: a.phase });
-      else drawChibi(g, a.st, t, { seated: seated, walking: a.mode === "walk", phase: a.phase });
-    }
-  }
-
-  function drawProps(t) {
-    for (var i = 0; i < propCanvases.length; i++) {
-      var p = propCanvases[i];
-      if (!p.el.offsetParent) continue;
-      if (p.type === "coffee" || p.type === "mailbox" || p.type === "window" || p.type === "whiteboard" || p.type === "plant") {
-        drawProp(p.el, p.type, t);
-      }
+      a.el.classList.toggle("walking", a.mode === "walk" && !paused);
+      a.el.classList.toggle("right", a.face < 0);
     }
   }
 
@@ -1405,16 +1652,16 @@ body::before{
     actors.forEach(function (a) {
       var s = stages[a.dept];
       if (seated) {
-        a.cv.style.transform = "";
-        if (a.kind === "cat") a.catStyle = Math.random() < 0.5 ? "sleep" : "sit";
+        a.face = 1;
+        a.el.classList.remove("right", "walking");
+        if (a.kind === "cat") { a.catStyle = Math.random() < 0.5 ? "sleep" : "sit"; renderCat(a); }
         return;
       }
-      if (a.kind === "cat") { a.mode = "idle"; a.wait = 0.5 + Math.random() * 1.6; a.catStyle = "sit"; return; }
+      if (a.kind === "cat") { a.mode = "idle"; a.wait = 0.5 + Math.random() * 1.6; return; }
       if (s && s.w) {
         var W = Math.max(1, s.w - a.w), H = Math.max(1, s.h - a.h - 10);
         a.nx = clamp01(a.seatX / W, 0, 1);
         a.ny = clamp01(a.seatY / H, 0, 1);
-        a.cv.style.transform = "";
       }
       a.mode = "idle"; a.wait = 0.2 + Math.random() * 1.1;
     });
@@ -1433,27 +1680,30 @@ body::before{
     if (!st) return;
     var status = STATUS[st.status];
     document.getElementById("sheetTop").style.setProperty("--accent", DEPTS[st.dept].accent);
-    document.getElementById("mKind").textContent = KIND[st.kind].label;
     document.getElementById("mDept").textContent = DEPTS[st.dept].label;
-    document.getElementById("mName").textContent = st.name;
+    document.getElementById("mLead").textContent = "주관 · " + st.lead;
+    document.getElementById("mCollab").textContent = "협업 · " + st.collab;
+    document.getElementById("mName").textContent = st.full;
     document.getElementById("mStatus").textContent = status.label + " · " + st.tag;
     document.getElementById("mDot").style.background = status.color;
+
     var ul = document.getElementById("mDuties");
     ul.innerHTML = "";
     st.duties.forEach(function (d) { var li = document.createElement("li"); li.textContent = d; ul.appendChild(li); });
     var ol = document.getElementById("mRules");
     ol.innerHTML = "";
     st.rules.forEach(function (d) { var li = document.createElement("li"); li.textContent = d; ol.appendChild(li); });
-    document.getElementById("mCallTitle").textContent = st.callLabel;
+
+    document.getElementById("mCallTitle").textContent =
+      (st.id === "ceo" || st.id === "luna") ? "루나에게 이렇게 말하세요" : st.lead + " 호출 예시";
     document.getElementById("mCall").textContent = st.call;
     var copy = document.getElementById("mCopy");
     copy.textContent = "복사";
     copy.classList.remove("done");
-    // 아바타
+
     var av = document.getElementById("mAvatar");
-    var g = av.getContext("2d");
-    g.clearRect(0, 0, av.width, av.height);
-    if (st.pickle) drawLunaAvatar(g); else drawAvatar(g, st);
+    av.innerHTML = CharArt.build(Object.assign({ delay: 0 }, st.look));
+
     lastFocus = from || null;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -1504,19 +1754,44 @@ body::before{
   }
 
   /* ---------------- 필터 ---------------- */
-  var NOTES = { all: "전체 오피스 · 22명 출근", mkt: "마케팅팀만 보기 · 4명", con: "상담실만 보기 · 7명", make: "작명·제작실만 보기 · 8명" };
-  var ROOMS = { ceo: "room-ceo", chief: "room-chief", lounge: "room-lounge", mkt: "room-mkt", con: "room-con", make: "room-make" };
+  var ROOM_IDS = {
+    ceo: "room-ceo", mye: "room-mye", ana: "room-ana", prd: "room-prd", des: "room-des",
+    mkt: "room-mkt", dev: "room-dev", sup: "room-sup", lng: "room-lng"
+  };
+  var FILTER_ROOMS = {
+    all: ["ceo", "mye", "ana", "prd", "des", "mkt", "dev", "sup", "lng"],
+    exec: ["ceo"],
+    counsel: ["mye", "ana"],
+    goods: ["prd", "des"],
+    mkt: ["mkt"],
+    ops: ["dev", "sup"]
+  };
+  var NOTES = {
+    all: "전체 오피스 · 38명 출근",
+    exec: "경영진만 보기 · 5명",
+    counsel: "명리상담부 + 분석지부 · 7팀",
+    goods: "상품개발부 + 디자인부 · 7팀",
+    mkt: "마케팅부만 보기 · 10팀",
+    ops: "개발부 + 경영지원본부 · 9팀"
+  };
+  function countStaff(rooms) {
+    return STAFF.filter(function (s) { return rooms.indexOf(s.dept) !== -1; }).length;
+  }
   function applyFilter(key) {
+    var show = FILTER_ROOMS[key] || FILTER_ROOMS.all;
     document.querySelectorAll(".tab").forEach(function (t) {
       t.setAttribute("aria-pressed", String(t.dataset.filter === key));
     });
     var office = document.getElementById("office");
     office.classList.toggle("filtered", key !== "all");
-    Object.keys(ROOMS).forEach(function (k) {
-      var room = document.getElementById(ROOMS[k]);
-      room.hidden = key !== "all" && k !== key;
+    Object.keys(ROOM_IDS).forEach(function (k) {
+      document.getElementById(ROOM_IDS[k]).hidden = show.indexOf(k) === -1;
     });
     document.getElementById("filterNote").textContent = NOTES[key] || NOTES.all;
+    requestAnimationFrame(function () {
+      measure();
+      setTimeout(measure, 60);
+    });
     if (key !== "all") window.scrollTo({ top: 0, behavior: "smooth" });
   }
   document.getElementById("tabs").addEventListener("click", function (e) {
@@ -1541,48 +1816,34 @@ body::before{
   function loop(now) {
     var dt = Math.min(0.06, Math.max(0, (now - lastFrame) / 1000));
     lastFrame = now;
-    var t = (now - start) / 1000;
-    updateActors(dt, t);
-    if (now - lastPose > 80) {
-      lastPose = now;
-      drawActors(t);
-      drawProps(t);
-    }
+    updateActors(dt, (now - start) / 1000);
     requestAnimationFrame(loop);
-  }
-
-  /* ---------------- 로고 ---------------- */
-  function drawLogo() {
-    var cv = document.getElementById("logo");
-    var g = cv.getContext("2d");
-    g.clearRect(0, 0, 23, 23);
-    // 달 (크림 배경 위 노란 초승달)
-    g.fillStyle = "#f2c56f";
-    g.beginPath(); g.arc(11, 11, 9, 0, Math.PI * 2); g.fill();
-    g.globalCompositeOperation = "destination-out";
-    g.beginPath(); g.arc(16, 8, 7.5, 0, Math.PI * 2); g.fill();
-    g.globalCompositeOperation = "source-over";
-    // 나비 · 별
-    g.fillStyle = "#e8a7c4"; g.fillRect(16, 15, 3, 3); g.fillRect(19, 13, 2, 2);
-    g.fillStyle = "#9fd8c4"; g.fillRect(13, 16, 2, 2);
-    g.fillStyle = "#fff6e3"; g.fillRect(18, 3, 2, 2); g.fillRect(3, 4, 1, 1);
   }
 
   /* ---------------- 시작 ---------------- */
   build();
-  drawLogo();
+
+  // 탭 숫자는 데이터에서 계산
+  document.querySelectorAll(".tab").forEach(function (t) {
+    var k = t.dataset.filter;
+    var n = countStaff(FILTER_ROOMS[k] || []);
+    var span = t.querySelector(".n");
+    if (span) span.textContent = n;
+  });
+
   tickClock();
   setInterval(tickClock, 15000);
   measure();
   if (window.ResizeObserver) {
     var ro = new ResizeObserver(function () { measure(); });
-    Object.keys(stages).forEach(function (k) { ro.observe(stages[k].el); });
+    STAGE_ORDER.forEach(function (k) { if (stages[k]) ro.observe(stages[k].el); });
   } else {
     window.addEventListener("resize", measure);
   }
   window.addEventListener("orientationchange", function () { setTimeout(measure, 300); });
   requestAnimationFrame(loop);
 })();
+
 </script>
 </body>
 </html>
