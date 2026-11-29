@@ -1487,7 +1487,7 @@ body::before{
       cols = Math.ceil(n / rows);
       var cellW = w / cols;
       var maxS = k === "ceo" ? (w < 470 ? 2.2 : 2.5) : (w < 470 ? 1.85 : 2.15);
-      var sc = Math.max(1.0, Math.min(maxS, (cellW - 4) / 52));
+      var sc = w < 470 ? Math.min(maxS, (cellW - 4) / 52) : Math.min(maxS, (cellW - 22) / 50);
       var aw = 46.4 * sc, ah = 58 * sc;
       var rowH = ah + 30;
       var h = Math.round(rows * rowH + 26 + catZone);
